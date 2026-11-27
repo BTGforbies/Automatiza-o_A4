@@ -21,9 +21,11 @@ Acesse `http://localhost:8000`. Os módulos JavaScript precisam de um servidor l
 1. Clique em **Testar com dados do modelo** para usar os textos e números da referência, ou envie o PDF de origem, seu QR code e o link.
 2. Revise os títulos, textos, métricas e os três argumentos de cada proposta.
 3. Clique em **Atualizar prévia A4**.
-4. Clique em **Salvar PDF** e selecione **Salvar como PDF** na janela de impressão. Use A4, escala 100%, margens nenhuma e gráficos de fundo habilitados.
+4. Ao final da prévia, clique em **Salvar PDF automaticamente** para baixar o arquivo A4. O botão mostra o progresso e fica indisponível enquanto o arquivo é preparado.
 
-O texto inicial e a metodologia ficam fixos. Os demais textos quebram linhas e os blocos crescem conforme o conteúdo. Quando falta espaço, o conteúdo continua em outra página sem ser cortado. Os dados do modelo formam quatro páginas; textos maiores podem gerar mais páginas. A impressão usa o mesmo layout da prévia, com texto selecionável.
+A opção **Salvar PDF** acima da prévia também permite usar a impressão do navegador. Nesse caso, selecione **Salvar como PDF**, A4, escala 100%, margens nenhuma e gráficos de fundo habilitados.
+
+O texto inicial e a metodologia ficam fixos. Os demais textos quebram linhas e os blocos crescem conforme o conteúdo. Quando falta espaço, o conteúdo continua em outra página sem ser cortado. Os dados do modelo formam quatro páginas; textos maiores podem gerar mais páginas. O download automático usa imagens de alta resolução da prévia, com os links dos QR codes preservados. A opção de impressão mantém o texto selecionável.
 
 Os argumentos mantêm barras horizontais e percentuais. Todos os gráficos do relatório compartilham a mesma escala. O QR code ocupa o retângulo branco no cabeçalho e aponta para o link informado. O exemplo inclui o QR code e o link do documento de referência; ao enviar seus arquivos, eles são substituídos pelos seus dados.
 
@@ -39,10 +41,12 @@ assets/js/report-parser.js  Extração de métricas e propostas
 assets/js/report-content.js Texto inicial e metodologia fixos
 assets/js/report-model.js   Preparação dos dados de saída
 assets/js/report-renderer.js Montagem e paginação pelo tamanho real dos textos
+assets/js/pdf-download.js   Download direto das páginas A4
 assets/js/utils.js          Formatação e limpeza de texto
 assets/templates/           Cabeçalho e rodapé do modelo aprovado
 assets/fonts/               Fonte Inter e licença OFL
 assets/data/                Dados demonstrativos do modelo
+assets/vendor/              Bibliotecas locais de exportação e licenças
 tests/                     Verificações de extração e layout
 ```
 
@@ -56,6 +60,8 @@ Confira os números exibidos abaixo do formulário após gerar o arquivo, pois a
 
 Com Node.js instalado, execute `npm test` para verificar a extração e a preparação dos dados.
 
-Para verificar o layout real no Chrome, instale `playwright` e execute `python tests/check-layout.py`. A variável `CHROME_PATH` permite informar outro executável do Chrome/Chromium. O teste verifica quatro páginas com os dados de referência, continuação de textos longos, conteúdo preservado, QR code, gráficos e o fluxo de edição. As provas são gravadas em `output/pdf/`.
+Para verificar o layout real no Chrome, instale `playwright`, `pymupdf` e `pillow` e execute `python tests/check-layout.py`. A variável `CHROME_PATH` permite informar outro executável do Chrome/Chromium. O teste verifica quatro páginas com os dados de referência, continuação de textos longos, conteúdo preservado, cabeçalho, QR code, gráficos, edição e download real sem janela de impressão. As provas são gravadas em `output/pdf/`.
 
 O cabeçalho de impressão foi renderizado em alta resolução a partir do SVG aprovado para preservar seus filtros e transparências na exportação. O SVG original recortado e o rodapé vetorial permanecem em `assets/templates/`.
+
+O número da edição é sobreposto como texto transparente, sem uma faixa sobre a imagem do Congresso. Para renderizar novamente o SVG, execute `python scripts/render-header.py`. O QR code demonstrativo é gerado a partir do link original com bordas brancas; sua preparação requer `qrcode`.

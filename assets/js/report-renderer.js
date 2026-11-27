@@ -2,7 +2,7 @@ import { fmt, short } from './utils.js';
 import { INTRODUCTION, METHODOLOGY } from './report-content.js';
 import { normalizeReport, safeReportUrl } from './report-model.js';
 
-const headerAsset = new URL('../templates/header-print.png', import.meta.url).href;
+const headerAsset = new URL('../templates/header-print.png?v=2', import.meta.url).href;
 const footerAsset = new URL('../templates/footer.svg', import.meta.url).href;
 const shortDetail = (value) => {
   const divisor = value >= 1000000 ? 1000000 : value >= 1000 ? 1000 : 1;

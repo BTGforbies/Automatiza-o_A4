@@ -64,4 +64,6 @@
     #editor-form .actions { margin-top:24px; }
     #page-count { font-size:13px; color:var(--muted); }
     #output { background:#e0e7e4; }
+    .download-actions { display:flex; flex-direction:column; align-items:center; gap:12px; padding:8px 20px 36px; background:#e0e7e4; }
+    .download-actions p { margin:0; text-align:center; color:var(--muted); font-size:14px; }
     @media(max-width:560px) { .editor-grid,.proposal-editor { grid-template-columns:1fr; } }

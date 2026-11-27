@@ -3,6 +3,7 @@ import json
 import sys
 from pathlib import Path
 import pymupdf
+import qrcode
 
 doc = pymupdf.open(sys.argv[1])
 
@@ -42,5 +43,6 @@ for i, title in enumerate(titles):
 destination = Path('assets/data')
 destination.mkdir(exist_ok=True)
 (destination/'example-report.json').write_text(json.dumps(demo,ensure_ascii=False,indent=2),encoding='utf-8')
-doc[0].get_pixmap(matrix=pymupdf.Matrix(4,4),clip=pymupdf.Rect(498,11,564,74)).save(str(destination/'example-qr.png'))
+# Re-encode the original link with a clean quiet zone; a PDF crop includes frame pixels.
+qrcode.make('https://cd.leg.br/CDRedes1_Semana47', box_size=8, border=4).save(destination/'example-qr.png')
 print([(item['title'],len(item['context'])) for item in demo['details']])

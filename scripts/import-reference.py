@@ -16,7 +16,8 @@ destination.mkdir(parents=True, exist_ok=True)
 
 
 def export(name, indices, viewbox, width, height):
-    root = ET.Element(source.tag, width=str(width), height=str(height), viewBox=viewbox)
+    root = ET.Element(source.tag, width=str(width), height=str(height), viewBox=viewbox,
+                      fill=source.get('fill', 'none'))
     for index in indices:
         root.append(copy.deepcopy(source[index]))
     # Copy only definitions that are referenced by this piece of the artwork.
@@ -33,8 +34,10 @@ def export(name, indices, viewbox, width, height):
     for key, node in definitions.items():
         if key in needed:
             defs.append(copy.deepcopy(node))
-    ET.ElementTree(root).write(destination / name, encoding='utf-8', xml_declaration=True)
+    artwork = ET.tostring(root, encoding='unicode').replace('\r\n', '\n').replace('\r', '\n')
+    (destination / name).write_text(artwork, encoding='utf-8', newline='\n')
 
 
-export('header.svg', [0, 1, 2, 3, 4, 5, 14, 173, 174, 175, 176], '0 0 1229 178', 1229, 178)
+# Edition is live text in the report. Do not bake it into the background artwork.
+export('header.svg', [0, 1, 2, 3, 4, 14, 173, 174, 175, 176], '0 0 1229 178', 1229, 178)
 export('footer.svg', range(67, 170), '0 1680 1229 59', 1229, 59)

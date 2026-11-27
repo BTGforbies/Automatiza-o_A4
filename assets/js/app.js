@@ -1,10 +1,11 @@
 import { readPdf, imageData } from './pdf-reader.js';
 import { normalizeReport, safeReportUrl } from './report-model.js';
 import { extractReport } from './report-parser.js';
-import { renderReport } from './report-renderer.js';
+import { renderReport } from './report-renderer.js?v=2';
+import { downloadReportPdf, reportFilename } from './pdf-download.js';
 
 const $ = (id) => document.getElementById(id);
-let currentReport, qrData = '', reportUrl = '';
+let currentReport, previewReport, qrData = '', reportUrl = '', downloading = false;
 const status = (message, type = '') => {
   $('status').textContent = message;
   $('status').className = 'status ' + type;
@@ -43,6 +44,8 @@ function openEditor(input) {
   });
   $('editor').hidden = false;
   $('output').hidden = true;
+  $('download-actions').hidden = true;
+  $('download-pdf').disabled = true;
   $('print').disabled = true;
   $('editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -84,7 +87,7 @@ $('load-example').addEventListener('click', async () => {
   try {
     const response = await fetch('assets/data/example-report.json');
     if (!response.ok) throw new Error('Não foi possível abrir os dados do modelo.');
-    qrData = new URL('../data/example-qr.png', import.meta.url).href;
+    qrData = new URL('../data/example-qr.png?v=2', import.meta.url).href;
     reportUrl = 'https://cd.leg.br/CDRedes1_Semana47';
     openEditor(await response.json());
     status('Exemplo carregado com os textos do PDF de referência. Edite e visualize a saída.', 'ok');
@@ -95,17 +98,48 @@ $('editor-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   $('render').disabled = true;
   $('print').disabled = true;
+  $('download-pdf').disabled = true;
+  $('download-actions').hidden = true;
   try {
     $('output').hidden = false;
-    const { pageCount } = await renderReport($('output'), readEditor(), { qrData, url: reportUrl });
+    const { pageCount, report } = await renderReport($('output'), readEditor(), { qrData, url: reportUrl });
+    previewReport = report;
     $('page-count').textContent = `${pageCount} páginas A4`;
     $('print').disabled = false;
+    $('download-actions').hidden = false;
+    $('download-pdf').disabled = false;
+    $('download-status').textContent = 'Baixe o relatório A4 para o seu dispositivo.';
     $('output').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    status('Saída pronta. Use “Salvar PDF” e escolha “Salvar como PDF” na janela de impressão.', 'ok');
+    status('Saída pronta. Ao final da prévia, use “Salvar PDF automaticamente” para baixar o arquivo.', 'ok');
   } catch (error) { $('output').hidden = true; status(error.message, 'error'); }
   finally { $('render').disabled = false; }
 });
 
-$('editor-fields').addEventListener('input', () => { $('print').disabled = true; $('page-count').textContent = 'Atualize a prévia após editar'; });
+$('editor-fields').addEventListener('input', () => {
+  $('print').disabled = true;
+  $('download-pdf').disabled = true;
+  $('download-status').textContent = 'Atualize a prévia para salvar as alterações.';
+  $('page-count').textContent = 'Atualize a prévia após editar';
+});
+$('download-pdf').addEventListener('click', async () => {
+  if (downloading || $('download-pdf').disabled) return;
+  downloading = true;
+  const controls = [...document.querySelectorAll('#editor-form input, #editor-form textarea, #editor-form button, #generator-form input, #generator-form button, #download-pdf')];
+  const disabled = controls.map(control => control.disabled);
+  controls.forEach(control => { control.disabled = true; });
+  $('download-pdf').textContent = 'Preparando PDF…';
+  try {
+    await downloadReportPdf($('output'), {
+      filename: reportFilename(previewReport),
+      onProgress: (page, total) => { $('download-status').textContent = `Preparando página ${page} de ${total}…`; }
+    });
+    $('download-status').textContent = 'Download iniciado. Confira o arquivo na pasta de downloads.';
+  } catch (error) { $('download-status').textContent = error.message || 'Não foi possível salvar o PDF. Tente novamente.'; }
+  finally {
+    controls.forEach((control, index) => { control.disabled = disabled[index]; });
+    $('download-pdf').textContent = 'Salvar PDF automaticamente';
+    downloading = false;
+  }
+});
 $('print').addEventListener('click', () => window.print());
 if (location.protocol === 'file:') status('Abra o projeto por um servidor local. Consulte as instruções do README.', 'error');
