@@ -1,0 +1,8 @@
+{
+  "name": "automatizador-a4",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

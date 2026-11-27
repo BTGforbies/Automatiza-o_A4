@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerador de resumo | Câmara nas Redes</title>
+  <meta name="description" content="Transforme o relatório Câmara nas Redes em um resumo PDF com QR code e link para a versão completa.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main class="shell">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◫</span> Gerador de relatórios</div>
+    <section class="hero" aria-labelledby="title">
+      <div><p class="eyebrow">Câmara nas Redes · resumo executivo</p><h1 id="title">Do relatório completo ao PDF de leitura rápida.</h1><p class="lede">Anexe o relatório original, a imagem do QR code e o endereço da versão digital. O resumo é gerado em quatro páginas, inspirado no modelo enviado.</p></div>
+      <div class="hero-art" aria-hidden="true"><div class="sheet"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="bars"><i></i><i></i><i></i><i></i></div></div><div class="qr-art"></div></div>
+    </section>
+    <section class="panel" aria-labelledby="form-title">
+      <div class="panel-head"><div><h2 id="form-title">Gerar PDF de saída</h2><p>Os três campos abaixo são obrigatórios.</p></div><span class="step">01 / Envio</span></div>
+      <form id="generator-form">
+        <div class="field"><label for="source">PDF de origem</label><span class="hint">Relatório Câmara nas Redes, com texto selecionável.</span><input id="source" type="file" accept="application/pdf,.pdf" required></div>
+        <div class="field"><label for="qr">Imagem do QR code</label><span class="hint">PNG ou JPEG. O QR deve apontar para a página informada.</span><input id="qr" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" required></div>
+        <div class="field full"><label for="url">Link da página web</label><input id="url" type="url" placeholder="https://exemplo.com/relatorio-completo" required></div>
+        <div class="actions"><button id="generate" type="submit">Gerar e baixar PDF</button><p class="privacy">O processamento ocorre no seu navegador. Nenhum arquivo é enviado por este formulário.</p></div>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="review" class="review" aria-live="polite"><h2>Dados identificados no relatório</h2><p>Confira os números do PDF gerado. O extrator foi preparado para o formato do relatório de exemplo.</p><div id="review-grid" class="review-grid"></div></div>
+    </section>
+    <footer>Para funcionar, esta página precisa de conexão com a internet: as bibliotecas PDF.js e pdfmake são carregadas por CDN.</footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.23/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.23/vfs_fonts.min.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
