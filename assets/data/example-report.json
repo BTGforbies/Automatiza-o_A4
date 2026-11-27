@@ -1,0 +1,143 @@
+{
+  "week": "47",
+  "period": "16 Nov a 22 Nov • 2026",
+  "edition": "1ª Edição",
+  "totalEngagement": 4853973,
+  "totalPosts": 56555,
+  "totalReach": 259243153,
+  "growth": "73,3%",
+  "evolution": "O engajamento da semana chegou a 4,9 milhões — alta de 73,3% em relação à semana anterior e resultado acima da mediana anual, o que coloca o período entre os de maior participação do ano.",
+  "panorama": "O PLP 299/2026, com 46,2% do total, liderou o debate. Aprovado no Senado por ampla maioria e enviado à Câmara, o projeto mobilizou críticas sobre o impacto em empresas, estados e saúde pública — a divisão na base do governo ampliou o alcance da discussão. Em seguida, o PL 5858/2026 reuniu 18,8% do engajamento: o cálculo das férias em dias úteis teve apoio majoritário, com o argumento de que fins de semana e feriados não devem reduzir o descanso; empresários se posicionaram contra. A tributação de lucros e dividendos gerou reação intensa — a pressão foi tão forte que os autores retiraram os projetos para novos estudos. Já o Imposto sobre Grandes Fortunas dividiu opiniões entre apoio à redução da desigualdade e críticas sobre impacto na classe média. Com menor repercussão, o PL 5870/2026 teve amplo apoio à regulamentação de contratos com artistas, com o argumento de prioridade para saúde, educação e saneamento.",
+  "details": [
+    {
+      "title": "PLP 299/2026",
+      "description": "Amplia instrumentos federais de gestão econômica.",
+      "context": "A proposta foi aprovada no Senado por ampla maioria e seguiu para a Câmara. O debate nas  redes foi intenso, com críticas ao impacto sobre empresas, estados e a saúde pública. O  Instagram concentrou o maior volume de pontos de engajamento. Poucos perfis lideraram a  mobilização. A divisão dentro da base do governo ampliou o alcance do debate para além dos  grupos habituais.",
+      "engagement": 2242052,
+      "posts": 24368,
+      "authors": 16513,
+      "reach": 120899039,
+      "percent": "46,2%",
+      "analyzed": "244 Postagens Analisadas",
+      "arguments": [
+        {
+          "label": "Ajuste onera setor produtivo",
+          "percent": 19.7
+        },
+        {
+          "label": "Juros da dívida blindados",
+          "percent": 15.2
+        },
+        {
+          "label": "Ajuste necessário p/ meta fiscal",
+          "percent": 13.9
+        }
+      ],
+      "related": ""
+    },
+    {
+      "title": "PL 5858/2026",
+      "description": "Determina o cálculo das férias anuais em dias úteis.",
+      "context": "A proposta gerou ampla repercussão nas redes, com o Instagram como principal canal de  alcance. O debate foi puxado por poucos perfis de grande audiência, mas se espalhou por  veículos de todo o país. A maioria das postagens apoiou a ideia, com destaque para o  argumento de que fins de semana e feriados não deveriam reduzir as férias. Empresários  foram a principal voz contrária.",
+      "engagement": 913835,
+      "posts": 3802,
+      "authors": 3676,
+      "reach": 21651532,
+      "percent": "18,8%",
+      "analyzed": "82 Postagens Analisadas",
+      "arguments": [
+        {
+          "label": "Dias úteis ampliam descanso efetivo",
+          "percent": 46.3
+        },
+        {
+          "label": "Custo elevado p/ empresas/empregadores",
+          "percent": 12.2
+        },
+        {
+          "label": "Feriados/fins de semana já são direito",
+          "percent": 11
+        }
+      ],
+      "related": ""
+    },
+    {
+      "title": "Imposto sobre Lucros e Dividendos",
+      "description": "Tributa lucros e dividendos distribuídos por empresas.",
+      "context": "A proposta gerou forte reação nas redes, com críticas concentradas no impacto para  pequenos empresários e na cobrança dupla sobre o mesmo lucro. O Instagram liderou os  pontos de engajamento, seguido pelo Facebook. Poucos perfis concentraram o maior  alcance. Os autores apresentaram requerimentos de retirada das proposições no dia 19 de  novembro.",
+      "engagement": 561263,
+      "posts": 5592,
+      "authors": 4694,
+      "reach": 50115675,
+      "percent": "11,6%",
+      "analyzed": "243 Posts e 49 Comentários Analisados",
+      "arguments": [
+        {
+          "label": "Bitributação sobre lucros distribuídos",
+          "percent": 18.5
+        },
+        {
+          "label": "Impacto em pequenos empresários e MEI",
+          "percent": 17.5
+        },
+        {
+          "label": "Alíquota progressiva até 25% dividendos",
+          "percent": 15.1
+        }
+      ],
+      "related": "PL 5854/2026  |  PL 5889/2026"
+    },
+    {
+      "title": "Imposto sobre Grandes Fortunas",
+      "description": "Institui o Imposto sobre Grandes Fortunas.",
+      "context": "O debate sobre tributação de grandes fortunas gerou forte mobilização nas redes,  impulsionado pelo ajuste fiscal do governo. O Facebook liderou o alcance, com apoio  expressivo do Instagram. Perfis de jornalistas e veículos de comunicação concentraram o  maior engajamento. A discussão dividiu opiniões entre apoiadores da medida e críticos que  alertam sobre impacto na classe média.",
+      "engagement": 317377,
+      "posts": 5224,
+      "authors": 4545,
+      "reach": 18570258,
+      "percent": "6,5%",
+      "analyzed": "152 Postagens Analisadas",
+      "arguments": [
+        {
+          "label": "IGF reduz desigualdade social",
+          "percent": 27.6
+        },
+        {
+          "label": "Congresso bloqueia o IGF",
+          "percent": 15.8
+        },
+        {
+          "label": "IGF financia políticas sociais",
+          "percent": 14.5
+        }
+      ],
+      "related": "PL 5852/2026  |  PLP 307/2026  |  PLP 297/2026"
+    },
+    {
+      "title": "PL 5870/2026",
+      "description": "Regulamenta a contratação de artistas pelo poder público.",
+      "context": "A população apoiou amplamente a proposta. A maioria defende que saúde, educação e  saneamento devem vir antes de shows pagos com dinheiro público. Parte dos cidadãos  associa esses contratos à corrupção. Há críticas sobre metas difíceis de cumprir e risco de  fraude nos índices. Alguns pedem exceção para festas tradicionais e alertam sobre restrições  aos artistas.",
+      "engagement": 236331,
+      "posts": 1089,
+      "authors": 1000,
+      "reach": 8179509,
+      "percent": "4,9%",
+      "analyzed": "25 Posts e 921 Comentários Analisados",
+      "arguments": [
+        {
+          "label": "Apoio direto à proposta",
+          "percent": 40.9
+        },
+        {
+          "label": "Prioridade do básico sobre shows",
+          "percent": 20.9
+        },
+        {
+          "label": "Shows públicos como desvio/corrupção",
+          "percent": 10.3
+        }
+      ],
+      "related": ""
+    }
+  ]
+}

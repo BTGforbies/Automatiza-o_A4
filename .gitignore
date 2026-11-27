@@ -2,3 +2,8 @@
 Thumbs.db
 *.pdf
 node_modules/
+.cache/
+.tools/
+tmp/
+output/
+__pycache__/

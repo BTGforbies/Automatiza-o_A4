@@ -48,6 +48,20 @@
     .review-card { border:1px solid var(--line); border-radius:12px; padding:12px; background:#f8fbf9; font-size:12px; }
     .review-card strong { display:block; font-size:13px; min-height:38px; line-height:1.2; }
     .review-card span { display:block; margin-top:6px; color:var(--muted); }
-    footer { margin-top:24px; font-size:12px; color:#71827e; }
+    .shell > footer { margin-top:24px; font-size:12px; color:#71827e; }
     @media (max-width:800px) { .hero{grid-template-columns:1fr}.hero-art{min-height:220px}.review-grid{grid-template-columns:repeat(2,1fr)} }
     @media (max-width:560px) { .shell{padding:23px 15px 50px}.brand{margin-bottom:30px}.panel{padding:20px}.panel-head{display:block}.step{display:inline-block;margin-top:12px}form{grid-template-columns:1fr}.field.full,.actions{grid-column:1}.review-grid{grid-template-columns:1fr 1fr} }
+    [hidden] { display:none !important; }
+    .secondary { color:var(--ink); background:#e5efea; }
+    .editor { margin-top:24px; }
+    #editor-form { display:block; }
+    .editor-grid,.proposal-editor { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .editor-grid .full { grid-column:1/-1; }
+    .proposal-editor { border:1px solid var(--line); border-radius:14px; padding:20px; min-width:0; }
+    .proposal-editor legend { font-weight:750; padding:0 8px; }
+    .editor input,.editor textarea { width:100%; min-width:0; border:1px solid #b9cec7; border-radius:8px; padding:10px; font:inherit; background:#fbfdfc; color:var(--ink); }
+    .editor textarea { resize:vertical; }
+    #editor-form .actions { margin-top:24px; }
+    #page-count { font-size:13px; color:var(--muted); }
+    #output { background:#e0e7e4; }
+    @media(max-width:560px) { .editor-grid,.proposal-editor { grid-template-columns:1fr; } }

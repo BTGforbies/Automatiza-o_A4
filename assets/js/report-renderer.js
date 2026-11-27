@@ -1,0 +1,204 @@
+import { fmt, short } from './utils.js';
+import { INTRODUCTION, METHODOLOGY } from './report-content.js';
+import { normalizeReport, safeReportUrl } from './report-model.js';
+
+const headerAsset = new URL('../templates/header-print.png', import.meta.url).href;
+const footerAsset = new URL('../templates/footer.svg', import.meta.url).href;
+const shortDetail = (value) => {
+  const divisor = value >= 1000000 ? 1000000 : value >= 1000 ? 1000 : 1;
+  const number = Math.trunc(value / divisor * 10) / 10;
+  return number.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + (divisor === 1000000 ? ' mi' : divisor === 1000 ? ' mil' : '');
+};
+const el = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+
+function section(title, text, className = '') {
+  const node = el('section', `report-section ${className}`);
+  node.append(el('h2', 'report-section-title', title), el('div', 'report-section-copy', text));
+  return node;
+}
+
+function metric(label, value, note = '', dark = false, featured = false) {
+  const node = el('div', `report-stat${dark ? ' dark' : ''}${featured ? ' featured' : ''}`);
+  node.append(el('span', 'report-stat-label', label), el('span', 'report-stat-value', value));
+  if (note) node.append(el('span', 'report-stat-note', note));
+  return node;
+}
+
+function overviewCards(report) {
+  const cards = el('section', 'report-overview-cards');
+  for (const [index, item] of report.details.entries()) {
+    const card = el('article', 'report-overview-card');
+    const heading = el('div', 'report-card-heading');
+    const title = /^(?:PLP?|PEC)\s+\d/.test(item.title) ? item.title.replace(/^(\S+)\s+/, '$1\n') : item.title;
+    heading.append(el('span', 'report-card-rank', index + 1), el('strong', 'report-card-title', title));
+    const metrics = el('div', 'report-card-metrics');
+    metrics.append(el('span', 'report-card-metric-label', 'Engajamento'), el('span', 'report-card-metric-value', fmt(item.engagement)), el('span', 'report-card-metric-label', '(%) do total'), el('span', 'report-card-metric-value', item.percent || '—'));
+    card.append(heading, el('p', 'report-card-description', item.description), metrics);
+    cards.append(card);
+  }
+  return cards;
+}
+
+function proposalHeading(item, continued = false) {
+  const group = el('div', 'report-proposal-heading');
+  const title = el('h2', 'report-section-title report-proposal-title');
+  title.append(el('strong', '', item.title));
+  title.append(el('span', 'report-title-description', continued ? 'Continuação' : item.description));
+  group.append(title);
+  if (item.related && !continued) {
+    const related = el('div', 'report-related', 'Propostas Relacionadas: ');
+    related.append(el('strong', '', item.related));
+    group.append(related);
+  }
+  return group;
+}
+
+function argumentChart(item, domain) {
+  const node = el('section', 'report-arguments');
+  const heading = el('h3', 'report-arguments-heading', 'Principais Argumentos');
+  if (item.analyzed) heading.append(el('span', 'report-analyzed', item.analyzed));
+  const chart = el('div', 'report-chart');
+  chart.setAttribute('role', 'img');
+  chart.setAttribute('aria-label', item.arguments.map((argument) => `${argument.label}: ${argument.percent}%`).join('; ') || 'Argumentos não informados');
+  // Shared scale across all proposals, with room for percentages after the bars.
+  for (const argument of item.arguments) {
+    const row = el('div', 'report-chart-row');
+    const track = el('div', 'report-chart-track');
+    const bar = el('span', 'report-chart-bar');
+    bar.style.width = `${argument.percent / domain * 78}%`;
+    track.append(bar, el('span', 'report-chart-percent', argument.percent.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%'));
+    row.append(el('span', 'report-chart-label', argument.label), track);
+    chart.append(row);
+  }
+  if (!item.arguments.length) chart.append(el('div', 'report-empty', 'Argumentos não informados.'));
+  node.append(heading, chart);
+  return node;
+}
+
+function detail(item, domain) {
+  const node = el('article', `report-detail${item.related ? ' has-related' : ''}`);
+  const stats = el('div', 'report-stats report-detail-stats');
+  stats.append(metric('Engajamento', shortDetail(item.engagement), item.percent ? `${item.percent} do total da semana` : '', true), metric('Postagens', fmt(item.posts)), metric('Autores das postagens', fmt(item.authors)), metric('Alcance estimado', fmt(item.reach)));
+  node.append(proposalHeading(item), stats, section('Contexto', item.context || 'Contexto não informado.', 'report-context'), argumentChart(item, domain));
+  return node;
+}
+
+function methodology() {
+  const node = el('section', 'report-section report-methodology');
+  const copy = el('div', 'report-methodology-copy');
+  for (const paragraph of METHODOLOGY) copy.append(el('p', '', paragraph));
+  node.append(el('h2', 'report-section-title', 'Metodologia'), copy);
+  return node;
+}
+
+function createPage(container, report, qrData, url) {
+  const page = el('article', 'report-page');
+  const header = el('header', 'report-header');
+  const art = el('img', 'report-header-art');
+  art.src = headerAsset; art.alt = 'Câmara nas Redes';
+  const period = [report.week ? `${report.week}ª Semana` : '', report.period].filter(Boolean).join(' | ');
+  header.append(art, el('div', 'report-period', period), el('div', 'report-edition', report.edition));
+  if (qrData) {
+    const qr = el(url ? 'a' : 'div', 'report-qr');
+    if (url) { qr.href = url; qr.target = '_blank'; qr.rel = 'noopener noreferrer'; }
+    const image = el('img'); image.src = qrData; image.alt = 'QR code do relatório completo';
+    qr.append(image); header.append(qr);
+  }
+  const body = el('div', 'report-body');
+  const footer = el('footer', 'report-footer');
+  const footerArt = el('img', 'report-footer-art'); footerArt.src = footerAsset;
+  footerArt.alt = 'Coordenação de Relacionamento, Inteligência e Participação; Diretoria Executiva de Comunicação e Mídias Digitais; Câmara dos Deputados';
+  footer.append(footerArt);
+  page.append(header, body, el('div', 'report-page-number'), footer);
+  container.append(page);
+  return body;
+}
+
+const fits = (body) => !body.lastElementChild || body.lastElementChild.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom + .5;
+
+/** Render in the live DOM: actual font metrics determine page breaks. Never truncate prose. */
+export async function renderReport(container, input, { qrData = '', url = '' } = {}) {
+  const report = normalizeReport(input);
+  url = safeReportUrl(url);
+  container.replaceChildren();
+  container.classList.add('report-preview');
+  await document.fonts.load('300 12pt Inter');
+  await document.fonts.load('600 12pt Inter');
+  let body;
+  const nextPage = () => (body = createPage(container, report, qrData, url));
+  nextPage();
+
+  function append(node, continuation) {
+    const continuePage = () => {
+      nextPage();
+      if (continuation) body.append(continuation());
+    };
+    body.append(node);
+    if (fits(body)) return;
+    node.remove();
+    if (body.childElementCount) continuePage();
+    body.append(node);
+    if (fits(body)) return;
+    // Very long editorial text is split across pages by measured word boundaries.
+    const copy = node.querySelector('.report-section-copy');
+    if (copy && !node.classList.contains('report-detail')) {
+      const words = copy.textContent.split(/\s+/);
+      node.remove();
+      while (words.length) {
+        const fragment = node.cloneNode(true);
+        const target = fragment.querySelector('.report-section-copy');
+        body.append(fragment);
+        let low = 1, high = words.length, best = 0;
+        while (low <= high) {
+          const mid = Math.floor((low + high) / 2);
+          target.textContent = words.slice(0, mid).join(' ');
+          if (fits(body)) { best = mid; low = mid + 1; } else high = mid - 1;
+        }
+        if (!best) throw new Error('O conteúdo não cabe na área da página. Revise os dados informados.');
+        target.textContent = words.splice(0, best).join(' ');
+        if (words.length) continuePage();
+      }
+      return;
+    }
+    throw new Error('Este bloco excede uma página. Revise os títulos ou a quantidade de dados.');
+  }
+
+  const stats = el('div', 'report-stats');
+  const engagement = metric('Engajamento', short(report.totalEngagement), '', true, true);
+  if (report.growth) {
+    const note = el('span', 'report-stat-note');
+    const decreasing = report.growth.startsWith('-');
+    note.append(el('span', 'report-growth-symbol', decreasing ? '↓' : '↑'), el('strong', '', report.growth), document.createTextNode(` ${decreasing ? 'inferior' : 'superior'} à semana anterior`));
+    engagement.append(note);
+  }
+  stats.append(engagement, metric('Postagens', fmt(report.totalPosts), '', true), metric('Alcance estimado', fmt(report.totalReach), '', true));
+  // Only the engagement label is larger in the overview.
+  stats.children[1].classList.add('report-overview-secondary'); stats.children[2].classList.add('report-overview-secondary');
+  for (const block of [el('div', 'report-intro', INTRODUCTION), stats, section('Evolução', report.evolution, 'report-evolution'), overviewCards(report), section('Panorama', report.panorama, 'report-panorama')]) append(block);
+
+  nextPage();
+  const chartDomain = Math.max(60, ...report.details.flatMap(item => item.arguments.map(argument => argument.percent)));
+  for (const item of report.details) {
+    const block = detail(item, chartDomain);
+    body.append(block);
+    if (fits(body)) continue;
+    block.remove();
+    if (body.childElementCount) nextPage();
+    body.append(block);
+    if (fits(body)) continue;
+    // Preserve the proposal's metrics, context, and chart in order on continuation pages.
+    block.remove();
+    const parts = [...block.children];
+    for (const part of parts) append(part, () => proposalHeading(item, true));
+  }
+  append(methodology());
+  const pages = [...container.querySelectorAll('.report-page')];
+  pages.forEach((page, index) => { page.querySelector('.report-page-number').textContent = `${index + 1} de ${pages.length}`; });
+  await Promise.all([...container.querySelectorAll('img')].map((image) => image.decode()));
+  return { report, pageCount: pages.length };
+}

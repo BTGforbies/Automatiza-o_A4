@@ -3,34 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gerador de resumo | Câmara nas Redes</title>
+  <title>A4 nas Redes | Gerador de relatórios</title>
   <meta name="description" content="Transforme o relatório Câmara nas Redes em um resumo PDF com QR code e link para a versão completa.">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/report.css">
 </head>
 <body>
   <main class="shell">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">◫</span> Gerador de relatórios</div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">A4</span> A4 nas Redes</div>
     <section class="hero" aria-labelledby="title">
-      <div><p class="eyebrow">Câmara nas Redes · resumo executivo</p><h1 id="title">Do relatório completo ao PDF de leitura rápida.</h1><p class="lede">Anexe o relatório original, a imagem do QR code e o endereço da versão digital. O resumo é gerado em quatro páginas, inspirado no modelo enviado.</p></div>
+      <div><p class="eyebrow">Câmara nas Redes · resumo executivo</p><h1 id="title">Seu relatório no modelo A4.</h1><p class="lede">Revise os textos, confira as páginas e salve o PDF com o design do modelo. O conteúdo se ajusta ao espaço e continua em novas páginas quando necessário.</p></div>
       <div class="hero-art" aria-hidden="true"><div class="sheet"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="bars"><i></i><i></i><i></i><i></i></div></div><div class="qr-art"></div></div>
     </section>
     <section class="panel" aria-labelledby="form-title">
-      <div class="panel-head"><div><h2 id="form-title">Gerar PDF de saída</h2><p>Os três campos abaixo são obrigatórios.</p></div><span class="step">01 / Envio</span></div>
+      <div class="panel-head"><div><h2 id="form-title">Preparar o relatório</h2><p>Anexe os arquivos ou teste a saída com os dados do modelo.</p></div><span class="step">01 / Dados</span></div>
       <form id="generator-form">
         <div class="field"><label for="source">PDF de origem</label><span class="hint">Relatório Câmara nas Redes, com texto selecionável.</span><input id="source" type="file" accept="application/pdf,.pdf" required></div>
         <div class="field"><label for="qr">Imagem do QR code</label><span class="hint">PNG ou JPEG. O QR deve apontar para a página informada.</span><input id="qr" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" required></div>
         <div class="field full"><label for="url">Link da página web</label><input id="url" type="url" placeholder="https://exemplo.com/relatorio-completo" required></div>
-        <div class="actions"><button id="generate" type="submit">Gerar e baixar PDF</button><p class="privacy">O processamento ocorre no seu navegador. Nenhum arquivo é enviado por este formulário.</p></div>
+        <div class="actions"><button id="generate" type="submit">Preparar dados</button><button id="load-example" class="secondary" type="button">Testar com dados do modelo</button><p class="privacy">O processamento ocorre no seu navegador. Nenhum arquivo é enviado por este formulário.</p></div>
       </form>
       <p id="status" class="status" role="status" aria-live="polite"></p>
-      <div id="review" class="review" aria-live="polite"><h2>Dados identificados no relatório</h2><p>Confira os números do PDF gerado. O extrator foi preparado para o formato do relatório de exemplo.</p><div id="review-grid" class="review-grid"></div></div>
     </section>
-    <footer>Para funcionar, esta página precisa de conexão com a internet: as bibliotecas PDF.js e pdfmake são carregadas por CDN.</footer>
+    <section id="editor" class="panel editor" hidden aria-labelledby="editor-title">
+      <div class="panel-head"><div><h2 id="editor-title">Revisar textos e números</h2><p>O texto inicial e a metodologia são fixos. Os demais campos compõem a saída.</p></div><span class="step">02 / Revisão</span></div>
+      <form id="editor-form"><div id="editor-fields" class="editor-grid"></div><div class="actions"><button id="render" type="submit">Atualizar prévia A4</button><button id="print" class="secondary" type="button" disabled>Salvar PDF</button><span id="page-count" role="status"></span></div></form>
+    </section>
+    <footer>Para ler o PDF de origem, a página carrega PDF.js pela internet. A prévia usa os arquivos do próprio projeto.</footer>
   </main>
+  <div id="output" class="report-print-root" hidden aria-label="Prévia das páginas do relatório"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.23/pdfmake.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.23/vfs_fonts.min.js"></script>
   <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>

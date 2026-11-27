@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Verificação do modelo A4</title>
+<link rel="stylesheet" href="../assets/css/report.css">
+<style>body{margin:0;background:#dce5e0}#result{white-space:pre-wrap}@media print{#result{display:none}}</style>
+<pre id="result">Aguardando renderização</pre>
+<div id="output" class="report-print-root"></div>
+<script type="module">
+import { renderReport } from '../assets/js/report-renderer.js';
+import { INTRODUCTION, METHODOLOGY } from '../assets/js/report-content.js';
+try {
+  const data = await (await fetch('../assets/data/example-report.json')).json();
+  const mode = new URLSearchParams(location.search).get('mode');
+  if (mode === 'long') {
+    data.evolution = (data.evolution + ' ').repeat(12);
+    data.panorama = (data.panorama + ' ').repeat(6);
+    data.details[0].context = (data.details[0].context + ' ').repeat(14);
+    data.details[2].title += ' — proposta com título mais extenso para verificar a quebra de linha';
+    data.details[1].arguments[0].label += ' com uma explicação mais extensa sobre o período de descanso';
+  }
+  if (mode === 'hostile') data.details[0].context = '<img src=x onerror=alert(1)> Texto & sinais < > devem permanecer como texto.';
+  const result = await renderReport(document.getElementById('output'), data, { qrData: new URL('../assets/data/example-qr.png', location.href).href, url: 'https://cd.leg.br/CDRedes1_Semana47' });
+  const pages = [...document.querySelectorAll('.report-page')];
+  const overflows = pages.flatMap((page, index) => {
+    const body = page.querySelector('.report-body');
+    const box = body.getBoundingClientRect();
+    return [...body.children].filter(node => node.getBoundingClientRect().bottom > box.bottom + 1 || node.getBoundingClientRect().right > box.right + 1).map(node => ({ page: index + 1, block: node.className }));
+  });
+  const text = document.getElementById('output').textContent.replace(/\s+/g, ' ');
+  const normalized = value => value.replace(/\s+/g, ' ').trim();
+  const checkText = value => text.includes(normalized(value));
+  const prose = selector => normalized([...document.querySelectorAll(selector)].map(node=>node.textContent).join(' '));
+  const checks = { pageCount: result.pageCount, overflows, fixedIntroduction: checkText(INTRODUCTION), fixedMethodology: METHODOLOGY.every(checkText), evolutionComplete: prose('.report-evolution .report-section-copy') === normalized(data.evolution), panoramaComplete: prose('.report-panorama .report-section-copy') === normalized(data.panorama), contextsComplete: prose('.report-context .report-section-copy') === normalized(data.details.map(item=>item.context).join(' ')), qrCodes: document.querySelectorAll('.report-qr img').length, chartRows: document.querySelectorAll('.report-chart-row').length, textEscaped: !document.querySelector('.report-section-copy img'), emptyPages: pages.filter(page=>!page.querySelector('.report-body').childElementCount).length };
+  checks.blocks = pages.map(page => [...page.querySelector('.report-body').children].map(node=>({class:node.className,height:node.getBoundingClientRect().height,top:node.offsetTop})));
+  document.getElementById('result').textContent = JSON.stringify(checks, null, 2);
+  document.body.dataset.ready = 'true';
+} catch (error) { document.getElementById('result').textContent = error.stack; document.body.dataset.ready = 'error'; }
+</script>
+</html>
