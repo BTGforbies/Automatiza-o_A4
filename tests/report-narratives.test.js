@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { composeLocalNarratives, generateNarratives, narrativeData } from '../assets/js/report-narratives.js';
 import { growthInfo } from '../assets/js/report-growth.js';
 import { inlineValue, parseEditedNumber, setReportField } from '../assets/js/report-editing.js';
+import { COVER_TEXT_LIMITS, limitCoverText } from '../assets/js/cover-text.js';
 
 const example = () => JSON.parse(readFileSync(new URL('../assets/data/example-report.json', import.meta.url)));
 
@@ -67,6 +68,30 @@ test('integração opcional envia os prompts e só os dados necessários', async
 
 test('a falha do serviço configurado é informada sem trocar silenciosamente a geração', async () => {
   await assert.rejects(() => generateNarratives(example(), { endpoint: 'https://example.com/generate', fetchImpl: async () => ({ ok: false }) }), /serviço de geração/);
+});
+
+test('aplica os limites de caracteres à geração local, mesmo com argumentos extensos', () => {
+  const input = example();
+  input.details.forEach(item => item.arguments.forEach(argument => { argument.label = argument.label.toUpperCase().repeat(30); }));
+  const result = composeLocalNarratives(input);
+  assert.ok(result.evolution.length <= COVER_TEXT_LIMITS.evolution.maxChars);
+  assert.ok(result.panorama.length <= COVER_TEXT_LIMITS.panorama.maxChars);
+  input.details.forEach(item => assert.ok(result.panorama.includes(item.title)));
+});
+
+test('limita também textos longos retornados pelo serviço de IA', async () => {
+  const result = await generateNarratives(example(), { endpoint: 'https://example.com/generate', fetchImpl: async () => ({ ok: true, json: async () => ({ evolution: 'Uma evolução muito longa. '.repeat(60), panorama: 'Um panorama muito longo. '.repeat(180) }) }) });
+  assert.ok(result.evolution.length <= 300);
+  assert.ok(result.panorama.length <= 900);
+});
+
+test('a redução respeita palavras e indica o resumo do texto', () => {
+  const original = 'Palavras completas com espaços. '.repeat(100);
+  const limited = limitCoverText(original, 'evolution');
+  assert.ok(limited.length <= 300);
+  assert.ok(limited.endsWith('…'));
+  assert.ok(original.startsWith(limited.slice(0, -1)));
+  assert.equal(original[limited.length - 1], ' ');
 });
 
 test('lê métricas e percentuais corrigidos na folha A4', () => {

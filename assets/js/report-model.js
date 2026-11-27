@@ -1,5 +1,5 @@
 import { growthInfo } from './report-growth.js';
-import { composeLocalNarratives } from './report-narratives.js';
+import { composeLocalNarratives } from './report-narratives.js?v=4';
 
 const text = (value) => String(value ?? '').trim();
 const numeric = (value) => Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0;

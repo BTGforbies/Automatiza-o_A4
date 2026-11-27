@@ -28,18 +28,18 @@ with sync_playwright() as playwright:
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     results = {}
-    for mode in ['normal', 'long', 'hostile']:
+    for mode in ['normal', 'long', 'hostile', 'uppercase', 'wide']:
         page.emulate_media(media='screen')
         page.goto(base + '/tests/layout.html' + (f'?mode={mode}' if mode != 'normal' else ''))
         page.wait_for_function("document.body.dataset.ready !== undefined")
         result = json.loads(page.locator('#result').inner_text())
         assert not result['overflows'], result
-        for key in ['fixedIntroduction', 'fixedMethodology', 'evolutionComplete', 'panoramaComplete', 'contextsComplete', 'textEscaped']:
+        for key in ['fixedIntroduction', 'fixedMethodology', 'evolutionMatchesBoundedText', 'panoramaMatchesBoundedText', 'contextsComplete', 'textEscaped', 'coverOnFirstPage', 'coverCharsWithinLimits', 'coverFitsRules']:
             assert result[key], (mode, key, result)
         assert not result['emptyPages'], result
         assert result['chartRows'] == 15, result
         assert result['qrCodes'] == result['pageCount'], result
-        if mode == 'normal':
+        if mode in ['normal', 'uppercase', 'wide']:
             assert result['pageCount'] == 4, result
         page.emulate_media(media='print')
         page.pdf(path=str(output / ('previa-modelo-a4.pdf' if mode == 'normal' else f'teste-{mode}.pdf')), print_background=True, prefer_css_page_size=True)
@@ -55,8 +55,27 @@ with sync_playwright() as playwright:
     assert page.locator('#output .report-page').count() == 4
     assert 'concentrou a maior participação' in page.locator('.report-evolution .report-section-copy').inner_text()
     assert 'mediana' not in page.locator('.report-evolution .report-section-copy').inner_text()
+    assert 'PL 5870/2026' in page.locator('.report-panorama .report-section-copy').inner_text()
     assert page.locator('.report-evolution .report-section-copy').get_attribute('contenteditable') == 'plaintext-only'
     assert not page.locator('.report-intro [contenteditable], .report-methodology [contenteditable]').count()
+    assert page.locator('[data-key="evolution"]').get_attribute('maxlength') == '300'
+    assert page.locator('[data-key="panorama"]').get_attribute('maxlength') == '900'
+    # Paste through the in-report editor: both character and physical limits apply immediately.
+    page.locator('#output [data-field="evolution"]').fill('TEXTO MUITO LARGO PARA EVOLUÇÃO. ' * 40)
+    page.locator('#output [data-field="panorama"]').fill('ARGUMENTOS LONGOS EM CAIXA ALTA PARA TESTAR O ESPAÇO DO PANORAMA. ' * 60)
+    limits = page.evaluate('''() => ['evolution','panorama'].map(field => {
+      const node=document.querySelector(`#output [data-field="${field}"]`);
+      const range=document.createRange(); range.selectNodeContents(node);
+      return { field, length:node.textContent.length, bottom:range.getBoundingClientRect().bottom, ruleEnd:node.getBoundingClientRect().bottom, onFirstPage:node.closest('.report-page')===document.querySelector('#output .report-page') };
+    })''')
+    for item in limits:
+        assert item['length'] <= (300 if item['field']=='evolution' else 900), item
+        assert item['bottom'] <= item['ruleEnd'] + 1, item
+        assert item['onFirstPage'], item
+    page.locator('#apply-preview').click()
+    page.wait_for_function("!document.getElementById('print').disabled")
+    assert page.locator('#output .report-page').count() == 4
+    assert page.locator('#output [data-field="panorama"]').inner_text() == page.locator('[data-key="panorama"]').input_value()
     edition = page.locator('.report-edition').first
     assert edition.evaluate("node => getComputedStyle(node).backgroundColor") == 'rgba(0, 0, 0, 0)'
     assert edition.bounding_box()['width'] < page.locator('.report-header').first.bounding_box()['width'] * .4
@@ -130,6 +149,7 @@ with sync_playwright() as playwright:
     assert page.locator('#output').is_hidden()
     assert not page.locator('#output .report-page').count()
     assert not page.locator('#export-stage .report-page').count()
+    assert 'PL 5870/2026' in page.locator('[data-key="panorama"]').input_value()
     direct = pymupdf.open(output / 'relatorio-sem-visualizar.pdf')
     assert len(direct) == 4
     assert len(direct[0].get_images()) > 0
@@ -155,7 +175,7 @@ with sync_playwright() as playwright:
     assert 'queda de 15,2%' in page.locator('.report-evolution .report-section-copy').inner_text()
     assert 'ORIGINAL NAO COPIAR' not in page.locator('#output').inner_text()
     assert not errors, errors
-    results['application'] = {'exampleLoaded': True, 'newNarratives': True, 'inlineEditing': True, 'manualCorrectionsPreserved': True, 'negativeArrowRed': True, 'saveWithoutPreview': True, 'uploadFlow': True, 'headerUncovered': True, 'qrCornersClean': True, 'downloadAtEnd': True, 'automaticDownload': download.suggested_filename, 'downloadPages': 4, 'printDialogOpened': False, 'browserErrors': errors}
+    results['application'] = {'exampleLoaded': True, 'newNarratives': True, 'inlineEditing': True, 'coverLimitsEnforced': True, 'overviewStaysOnFirstPage': True, 'manualCorrectionsPreserved': True, 'negativeArrowRed': True, 'saveWithoutPreview': True, 'uploadFlow': True, 'headerUncovered': True, 'qrCornersClean': True, 'downloadAtEnd': True, 'automaticDownload': download.suggested_filename, 'downloadPages': 4, 'printDialogOpened': False, 'browserErrors': errors}
     print(json.dumps(results, ensure_ascii=False, indent=2))
     (output / 'checks.json').write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')
     browser.close()

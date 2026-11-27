@@ -37,8 +37,8 @@
 .report-section { margin: 0; min-width: 0; }
 .report-section-title { margin: 0; min-height: 21pt; padding: 3pt 25pt; background: linear-gradient(115deg, #3d665b, #092e36 40%); border-radius: 18pt 0 18pt 0; color: white; font-size: 12pt; font-weight: 700; line-height: 1.25; }
 .report-section-copy { border-left: .6pt solid #3d665b; padding: 5pt 7pt 3pt; font-size: 12pt; line-height: 1.21; font-weight: 300; text-align: justify; overflow-wrap: anywhere; white-space: pre-line; }
-.report-evolution .report-section-copy { min-height: 76pt; }
-.report-panorama .report-section-copy { min-height: 149pt; }
+.report-evolution .report-section-copy { height: var(--cover-evolution-height, 76pt); min-height: var(--cover-evolution-height, 76pt); max-height: var(--cover-evolution-height, 76pt); overflow: hidden; }
+.report-panorama .report-section-copy { height: var(--cover-panorama-height, 149pt); min-height: var(--cover-panorama-height, 149pt); max-height: var(--cover-panorama-height, 149pt); overflow: hidden; }
 .report-overview-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6pt; }
 .report-overview-card { min-height: 158pt; display: flex; flex-direction: column; border: .7pt solid #3d665b; border-radius: 18pt 0 18pt 0; background: var(--gray); padding: 4pt 6pt 8pt; min-width: 0; }
 .report-card-heading { display: flex; gap: 3pt; align-items: flex-start; }

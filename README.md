@@ -27,13 +27,17 @@ O painel **Ajustar dados e textos antes de gerar** oferece os mesmos campos em u
 
 A opção **Imprimir / Salvar PDF** acima da prévia também permite usar a impressão do navegador. Nesse caso, selecione **Salvar como PDF**, A4, escala 100%, margens nenhuma e gráficos de fundo habilitados.
 
-O texto inicial e a metodologia ficam fixos. Os demais textos quebram linhas e os blocos crescem conforme o conteúdo. Quando falta espaço, o conteúdo continua em outra página sem ser cortado. Os dados do modelo formam quatro páginas; textos maiores podem gerar mais páginas. O download automático usa imagens de alta resolução da prévia, com os links dos QR codes preservados. A opção de impressão mantém o texto selecionável.
+O texto inicial e a metodologia ficam fixos. Evolução e Panorama têm áreas fixas na página de destaques: seus textos terminam antes do final da linha vertical e não continuam em outra página. Os contextos das propostas podem crescer e continuar nas páginas seguintes. Os dados do modelo formam quatro páginas; contextos maiores podem gerar mais páginas. O download automático usa imagens de alta resolução da prévia, com os links dos QR codes preservados. A opção de impressão mantém o texto selecionável.
 
 Os argumentos mantêm barras horizontais e percentuais. Todos os gráficos do relatório compartilham a mesma escala. O QR code ocupa o retângulo branco no cabeçalho e aponta para o link informado. O exemplo inclui o QR code e o link do documento de referência; ao enviar seus arquivos, eles são substituídos pelos seus dados.
 
 ## Evolução e Panorama
 
 Os dois textos da página de destaques são produzidos novamente com os dados, contextos e argumentos das propostas. Os parágrafos de Evolução e Panorama do PDF original não são usados como entrada. Os prompts editoriais definidos a partir dos exemplos ficam em `assets/js/narrative-prompts.js`.
+
+Os tetos são **300 caracteres para Evolução** e **900 para Panorama**, contando espaços. A área útil tem altura fixa de **76 pt** e **149 pt**, respectivamente. O navegador verifica o encaixe real com a fonte do relatório: letras largas, caixa alta e quebras de linha podem exigir textos menores que o teto de caracteres. O excedente é reduzido antes de gerar a prévia, imprimir ou baixar; a edição no A4 aplica a mesma verificação. A interface mostra contadores e informa quando um texto precisou ser ajustado. Os limites estão centralizados em `assets/js/cover-text.js` e são incluídos nos prompts de geração.
+
+Na síntese local, o sistema tenta uma versão mais concisa com frases completas e prioriza manter as propostas antes de reduzir os detalhes. Uma correção manual não é substituída por um texto novo: se ela ultrapassar os limites, o excedente é retirado em um limite de palavra e indicado por reticências.
 
 Como não há um serviço de IA configurado, o site usa **síntese local por regras**, identificada na interface. Ela ordena as propostas pelo engajamento, reúne os argumentos mais recorrentes e usa fatos de tramitação identificados nos contextos. Esse modo funciona no GitHub Pages e não chama um modelo de IA.
 
@@ -63,6 +67,7 @@ assets/js/narrative-prompts.js Prompts e endpoint opcional
 assets/js/report-growth.js  Variações positivas, negativas e estáveis
 assets/js/report-renderer.js Montagem e paginação pelo tamanho real dos textos
 assets/js/report-editing.js Edição diretamente no relatório A4
+assets/js/cover-text.js     Limites de caracteres e encaixe na página de destaques
 assets/js/pdf-download.js   Download direto das páginas A4
 assets/js/utils.js          Formatação e limpeza de texto
 assets/templates/           Cabeçalho e rodapé do modelo aprovado

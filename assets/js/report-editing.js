@@ -1,4 +1,5 @@
 import { growthInfo } from './report-growth.js';
+import { fitCoverText } from './cover-text.js';
 
 const fieldPattern = /^(?:week|period|edition|growth|annualMedian|totalEngagement|totalPosts|totalReach|evolution|panorama|details\.\d+\.(?:title|description|context|related|analyzed|engagement|posts|authors|reach|percent|arguments\.\d+\.(?:label|percent)))$/;
 
@@ -40,10 +41,17 @@ export function inlineValue(type, text) {
   return type === 'multiline' ? text.trim() : text.replace(/\s+/g, ' ').trim();
 }
 
-export function attachReportEditing(container, { onChange, onDirty, onError, onLeave }) {
+export function attachReportEditing(container, { onChange, onDirty, onError, onLeave, onLimit = () => {} }) {
   const commitField = (node) => {
     try {
       const path = node.dataset.field;
+      const adjustment = fitCoverText(node, path, { editing: true });
+      if (adjustment && node.ownerDocument.activeElement === node) {
+        const range = node.ownerDocument.createRange();
+        range.selectNodeContents(node); range.collapse(false);
+        const selection = node.ownerDocument.defaultView.getSelection();
+        selection.removeAllRanges(); selection.addRange(range);
+      }
       const text = node.dataset.valueType === 'multiline'
         ? [...container.querySelectorAll('[data-field]')].filter(item => item.dataset.field === path).map(item => item.innerText.trim()).join('\n')
         : node.innerText;
@@ -52,6 +60,7 @@ export function attachReportEditing(container, { onChange, onDirty, onError, onL
       node.removeAttribute('data-edit-error');
       onChange(path, value);
       onDirty();
+      if (adjustment) onLimit(adjustment);
     } catch (error) {
       node.setAttribute('aria-invalid', 'true');
       node.dataset.editError = error.message;
@@ -65,6 +74,11 @@ export function attachReportEditing(container, { onChange, onDirty, onError, onL
     }
   });
   container.addEventListener('input', (event) => {
+    if (event.isComposing) return;
+    const node = event.target.closest('[contenteditable="plaintext-only"][data-field]');
+    if (node) commitField(node);
+  });
+  container.addEventListener('compositionend', (event) => {
     const node = event.target.closest('[contenteditable="plaintext-only"][data-field]');
     if (node) commitField(node);
   });

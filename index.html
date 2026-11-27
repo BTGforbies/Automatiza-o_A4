@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A4 nas Redes | Gerador de relatórios</title>
   <meta name="description" content="Transforme o relatório Câmara nas Redes em um resumo PDF com QR code e link para a versão completa.">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
-  <link rel="stylesheet" href="assets/css/report.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/report.css?v=4">
 </head>
 <body>
   <main class="shell">
@@ -37,6 +37,7 @@
   </main>
   <section id="preview-actions" class="preview-actions" hidden aria-label="Correção do relatório A4">
     <p id="preview-edit-status" role="status" aria-live="polite">Clique nos textos e números do A4 para corrigir.</p>
+    <p id="cover-limit-status" class="hint" aria-live="polite"></p>
     <div class="actions"><button id="apply-preview" class="secondary" type="button" disabled>Aplicar correções no A4</button><button id="print" class="secondary" type="button" disabled>Imprimir / Salvar PDF</button></div>
   </section>
   <div id="output" class="report-print-root" hidden aria-label="Prévia editável das páginas do relatório"></div>
@@ -47,6 +48,6 @@
   </section>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script type="module" src="assets/js/app.js?v=3"></script>
+  <script type="module" src="assets/js/app.js?v=4"></script>
 </body>
 </html>

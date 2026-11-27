@@ -1,7 +1,9 @@
 import { fmt, short } from './utils.js';
 import { INTRODUCTION, METHODOLOGY } from './report-content.js';
-import { normalizeReport, safeReportUrl } from './report-model.js?v=3';
+import { normalizeReport, safeReportUrl } from './report-model.js?v=4';
 import { growthInfo } from './report-growth.js';
+import { COVER_TEXT_LIMITS, fitCoverText, coverTextFits } from './cover-text.js';
+import { composeLocalNarratives } from './report-narratives.js?v=4';
 
 const headerAsset = new URL('../templates/header-print.png?v=2', import.meta.url).href;
 const footerAsset = new URL('../templates/footer.svg', import.meta.url).href;
@@ -138,12 +140,13 @@ function createPage(container, report, qrData, url) {
 
 const fits = (body) => !body.lastElementChild || body.lastElementChild.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom + .5;
 
-/** Render in the live DOM: actual font metrics determine page breaks. Never truncate prose. */
-export async function renderReport(container, input, { qrData = '', url = '', editable = false } = {}) {
+/** The overview is bounded; proposal contexts can continue on subsequent pages. */
+export async function renderReport(container, input, { qrData = '', url = '', editable = false, summarizeCover = [] } = {}) {
   const report = normalizeReport(input);
   url = safeReportUrl(url);
   container.replaceChildren();
   container.classList.add('report-preview');
+  for (const [field, limit] of Object.entries(COVER_TEXT_LIMITS)) container.style.setProperty(`--cover-${field}-height`, `${limit.heightPt}pt`);
   await document.fonts.load('300 12pt Inter');
   await document.fonts.load('600 12pt Inter');
   let body;
@@ -198,7 +201,27 @@ export async function renderReport(container, input, { qrData = '', url = '', ed
   stats.append(engagement, metric('Postagens', fmt(report.totalPosts), '', true, false, { path: 'totalPosts', value: report.totalPosts }), metric('Alcance estimado', fmt(report.totalReach), '', true, false, { path: 'totalReach', value: report.totalReach }));
   // Only the engagement label is larger in the overview.
   stats.children[1].classList.add('report-overview-secondary'); stats.children[2].classList.add('report-overview-secondary');
-  for (const block of [el('div', 'report-intro', INTRODUCTION), stats, section('Evolução', report.evolution, 'report-evolution', 'evolution'), overviewCards(report), section('Panorama', report.panorama, 'report-panorama', 'panorama')]) append(block);
+  // These five blocks belong to one overview page. Never send Panorama to page 2.
+  body.append(el('div', 'report-intro', INTRODUCTION), stats,
+    section('Evolução', report.evolution, 'report-evolution', 'evolution'), overviewCards(report),
+    section('Panorama', report.panorama, 'report-panorama', 'panorama'));
+  const coverAdjustments = [];
+  for (const field of Object.keys(COVER_TEXT_LIMITS)) {
+    const node = body.querySelector(`[data-field="${field}"]`);
+    const original = node.textContent;
+    // Re-summarize generated copy with complete sentences before falling back to a cut.
+    // Manual corrections are never replaced with a newly generated paragraph.
+    if (summarizeCover.includes(field)) {
+      for (let budget = Math.min(original.length, COVER_TEXT_LIMITS[field].maxChars); budget >= 100; budget -= 40) {
+        if (node.textContent.length <= COVER_TEXT_LIMITS[field].maxChars && coverTextFits(node)) break;
+        node.textContent = composeLocalNarratives(report, { [`${field}MaxChars`]: budget })[field];
+      }
+    }
+    fitCoverText(node, field);
+    if (original !== node.textContent) coverAdjustments.push({ field, label: COVER_TEXT_LIMITS[field].label, before: original.length, after: node.textContent.length });
+    report[field] = node.textContent;
+  }
+  if (!fits(body)) throw new Error('Os títulos ou descrições dos cartões excedem o espaço da página de destaques. Reduza esses textos antes de salvar.');
 
   nextPage();
   const chartDomain = Math.max(60, ...report.details.flatMap(item => item.arguments.map(argument => argument.percent)));
@@ -229,5 +252,5 @@ export async function renderReport(container, input, { qrData = '', url = '', ed
     }
   }
   await Promise.all([...container.querySelectorAll('img')].map((image) => image.decode()));
-  return { report, pageCount: pages.length };
+  return { report, pageCount: pages.length, coverAdjustments };
 }

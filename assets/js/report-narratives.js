@@ -1,5 +1,6 @@
 import { growthInfo } from './report-growth.js';
-import { NARRATIVE_PROMPTS, GENERATION_CONFIG } from './narrative-prompts.js';
+import { NARRATIVE_PROMPTS, GENERATION_CONFIG } from './narrative-prompts.js?v=4';
+import { COVER_TEXT_LIMITS, limitCoverText } from './cover-text.js';
 
 const clean = value => String(value ?? '').replace(/\s+/g, ' ').trim();
 const count = value => Math.max(0, Number(value) || 0);
@@ -33,7 +34,9 @@ function proceduralFact(context) {
 }
 
 /** Deterministic synthesis for the static site, explicitly identified as local. */
-export function composeLocalNarratives(report) {
+export function composeLocalNarratives(report, { evolutionMaxChars = COVER_TEXT_LIMITS.evolution.maxChars, panoramaMaxChars = COVER_TEXT_LIMITS.panorama.maxChars } = {}) {
+  evolutionMaxChars = Math.min(COVER_TEXT_LIMITS.evolution.maxChars, evolutionMaxChars);
+  panoramaMaxChars = Math.min(COVER_TEXT_LIMITS.panorama.maxChars, panoramaMaxChars);
   const data = narrativeData(report), change = growthInfo(data.growth), first = data.proposals[0];
   let evolution = `O engajamento da semana chegou a ${quantity(data.totalEngagement)}`;
   if (change.direction === 'positive') evolution += ` — alta de ${change.magnitude} em relação à semana anterior`;
@@ -46,10 +49,11 @@ export function composeLocalNarratives(report) {
   evolution += '.';
   if (first?.title && first.engagement > 0) {
     const leader = data.proposals[1]?.engagement === first.engagement ? 'esteve entre os destaques' : 'concentrou a maior participação';
-    evolution += ` ${article(first.title).toUpperCase()} ${first.title} ${leader}${first.percent ? `, com ${first.percent} do total` : ''}.`;
+    const detail = ` ${article(first.title).toUpperCase()} ${first.title} ${leader}${first.percent ? `, com ${first.percent} do total` : ''}.`;
+    if (evolution.length + detail.length <= evolutionMaxChars) evolution += detail;
   }
 
-  const panorama = data.proposals.map((item, index) => {
+  const parts = data.proposals.map((item, index) => {
     const share = item.percent ? `${item.percent} do engajamento` : 'participação no debate';
     let opening;
     if (!index) opening = `${article(item.title).toUpperCase()} ${item.title} ${data.proposals[1]?.engagement === item.engagement ? 'esteve entre os destaques' : 'liderou a participação'}, com ${share}.`;
@@ -59,9 +63,22 @@ export function composeLocalNarratives(report) {
     const argumentsList = [...item.arguments].sort((a, b) => b.percent - a.percent).slice(0, 2).map(argument => `“${argument.label}”`);
     const transitions = ['O debate destacou', 'Entre os argumentos recorrentes, apareceram', 'As manifestações abordaram', 'A discussão reuniu argumentos sobre', 'Também ganharam destaque'];
     const focus = argumentsList.length ? `${transitions[index % transitions.length]} ${argumentsList.join(' e ')}.` : item.description ? `O tema em discussão: ${item.description}` : '';
-    return [opening, fact, focus].filter(Boolean).join(' ');
-  }).join(' ');
-  return { evolution, panorama: panorama || 'Não há propostas informadas para compor o panorama.', narrativeSource: 'local' };
+    return { opening, fact, focus };
+  });
+  const join = items => items.map(item => [item.opening, item.fact, item.focus].filter(Boolean).join(' ')).join(' ');
+  let panorama = join(parts);
+  if (panorama.length > panoramaMaxChars) {
+    // Keep the five proposals before spending the available space on supporting facts.
+    const compact = parts.map(part => ({ opening: part.opening, fact: '', focus: '' }));
+    for (const field of ['fact', 'focus']) {
+      for (let index = 0; index < parts.length; index++) {
+        compact[index][field] = parts[index][field];
+        if (join(compact).length > panoramaMaxChars) compact[index][field] = '';
+      }
+    }
+    panorama = join(compact);
+  }
+  return { evolution: limitCoverText(evolution, 'evolution', evolutionMaxChars), panorama: limitCoverText(panorama || 'Não há propostas informadas para compor o panorama.', 'panorama', panoramaMaxChars), narrativeSource: 'local' };
 }
 
 export async function generateNarratives(report, { endpoint = GENERATION_CONFIG.endpoint, fetchImpl = globalThis.fetch } = {}) {
@@ -77,6 +94,6 @@ export async function generateNarratives(report, { endpoint = GENERATION_CONFIG.
     if (!response.ok) throw new Error('O serviço de geração não respondeu. Revise a configuração e tente novamente.');
     const result = await response.json();
     if (![result.evolution, result.panorama].every(value => typeof value === 'string' && value.trim() && value.length <= 12000)) throw new Error('O serviço de geração retornou textos inválidos.');
-    return { evolution: result.evolution.trim(), panorama: result.panorama.trim(), narrativeSource: 'ai' };
+    return { evolution: limitCoverText(result.evolution, 'evolution'), panorama: limitCoverText(result.panorama, 'panorama'), narrativeSource: 'ai' };
   } finally { clearTimeout(timeout); }
 }

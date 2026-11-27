@@ -1,10 +1,11 @@
 import { readPdf, imageData } from './pdf-reader.js';
-import { normalizeReport, safeReportUrl } from './report-model.js?v=3';
+import { normalizeReport, safeReportUrl } from './report-model.js?v=4';
 import { extractReport } from './report-parser.js?v=3';
-import { renderReport } from './report-renderer.js?v=3';
+import { renderReport } from './report-renderer.js?v=4';
 import { downloadReportPdf, reportFilename } from './pdf-download.js?v=3';
-import { generateNarratives } from './report-narratives.js';
-import { attachReportEditing, setReportField } from './report-editing.js';
+import { generateNarratives } from './report-narratives.js?v=4';
+import { attachReportEditing, setReportField } from './report-editing.js?v=4';
+import { COVER_TEXT_LIMITS, limitCoverText } from './cover-text.js';
 
 const $ = id => document.getElementById(id);
 let currentReport, previewReport, qrData = '', reportUrl = '', busy = false, previewDirty = false;
@@ -46,13 +47,35 @@ function field(container, label, key, value, multiline = false, numeric = false)
   input.dataset.key = key; input.value = value ?? '';
   if (multiline) input.rows = key.endsWith('context') ? 5 : 3;
   wrapper.append(caption, input); container.append(wrapper);
+  if (COVER_TEXT_LIMITS[key]) {
+    input.maxLength = COVER_TEXT_LIMITS[key].maxChars;
+    const counter = document.createElement('span');
+    counter.className = 'hint'; counter.dataset.counterFor = key; counter.id = key + '-counter';
+    input.setAttribute('aria-describedby', counter.id);
+    wrapper.append(counter);
+  }
+}
+
+function refreshCoverCounters() {
+  const summaries = [];
+  for (const [field, limit] of Object.entries(COVER_TEXT_LIMITS)) {
+    const length = String(currentReport?.[field] || '').length;
+    for (const counter of document.querySelectorAll('[data-counter-for]')) {
+      if (counter.dataset.counterFor === field) counter.textContent = `${length}/${limit.maxChars} caracteres, incluindo espaços. O texto também deve caber na área da linha vertical.`;
+    }
+    summaries.push(`${limit.label}: ${length}/${limit.maxChars}`);
+  }
+  $('cover-limit-status').textContent = summaries.join(' • ') + ' caracteres';
 }
 
 function syncField(path, value) {
+  if (COVER_TEXT_LIMITS[path] && String(value).length > COVER_TEXT_LIMITS[path].maxChars) value = limitCoverText(value, path);
   setReportField(currentReport, path, value);
   for (const input of $('editor-fields').querySelectorAll('[data-key]')) {
     if (input.dataset.key === path) input.value = value ?? '';
   }
+  refreshCoverCounters();
+  return value;
 }
 
 function changed(path, value) {
@@ -65,6 +88,7 @@ function changed(path, value) {
   previewDirty = true;
   $('preview-edit-status').textContent = 'Correções pendentes. Aplique as correções ou salve para atualizar as páginas.';
   $('page-count').textContent = 'Há alterações para aplicar';
+  if (COVER_TEXT_LIMITS[path] && String(value).length > COVER_TEXT_LIMITS[path].maxChars) $('preview-edit-status').textContent = `${COVER_TEXT_LIMITS[path].label} foi ajustado ao limite de caracteres.`;
   updateControls();
 }
 
@@ -93,6 +117,7 @@ function openEditor(input) {
   $('output').replaceChildren();
   for (const id of ['output', 'preview-actions', 'download-actions']) $(id).hidden = true;
   $('narrative-status').textContent = currentReport.narrativeSource === 'ai' ? 'Textos de destaques gerados pelo serviço de IA.' : 'Textos de destaques gerados por síntese local a partir das propostas.';
+  refreshCoverCounters();
   updateControls();
 }
 
@@ -131,11 +156,15 @@ async function showPreview(scroll = true) {
   validateInlineEdits();
   const input = await ensureNarratives();
   $('output').hidden = false;
-  const { pageCount, report } = await renderReport($('output'), input, { qrData, url: reportUrl, editable: true });
+  const summarizeCover = input.narrativeSource === 'local' ? Object.keys(COVER_TEXT_LIMITS).filter(field => !manualNarratives.has(field)) : [];
+  const { pageCount, report, coverAdjustments } = await renderReport($('output'), input, { qrData, url: reportUrl, editable: true, summarizeCover });
   currentReport = report; previewReport = report; previewDirty = false;
+  for (const field of Object.keys(COVER_TEXT_LIMITS)) syncField(field, report[field]);
   $('page-count').textContent = `${pageCount} páginas A4`;
   for (const id of ['preview-actions', 'download-actions']) $(id).hidden = false;
-  $('preview-edit-status').textContent = 'Clique nos textos e números do A4 para corrigir. O texto inicial e a metodologia são fixos.';
+  $('preview-edit-status').textContent = coverAdjustments.length
+    ? `${coverAdjustments.map(item => item.label).join(' e ')} ajustado ao espaço da linha vertical. Revise os textos antes de salvar.`
+    : 'Clique nos textos e números do A4 para corrigir. Evolução e Panorama têm limites fixos. O texto inicial e a metodologia são fixos.';
   $('download-status').textContent = 'As correções feitas no relatório serão incluídas no PDF.';
   if (scroll) $('preview-actions').scrollIntoView({ behavior: 'smooth', block: 'start' });
   status('Prévia pronta. Corrija diretamente no A4 e salve o relatório.', 'ok');
@@ -150,7 +179,10 @@ async function saveReport(withoutPreview = false) {
       for (const id of ['output', 'preview-actions', 'download-actions']) $(id).hidden = true;
       previewReport = undefined;
       target = $('export-stage');
-      await renderReport(target, report, { qrData, url: reportUrl });
+      const summarizeCover = report.narrativeSource === 'local' ? Object.keys(COVER_TEXT_LIMITS).filter(field => !manualNarratives.has(field)) : [];
+      const rendered = await renderReport(target, report, { qrData, url: reportUrl, summarizeCover });
+      report = rendered.report;
+      for (const field of Object.keys(COVER_TEXT_LIMITS)) syncField(field, report[field]);
     } else {
       if (previewDirty) await showPreview(false);
       report = previewReport;
@@ -213,6 +245,7 @@ attachReportEditing($('output'), {
   onChange: changed,
   onDirty: () => { previewDirty = true; updateControls(); },
   onError: message => { previewDirty = true; $('preview-edit-status').textContent = message; updateControls(); },
+  onLimit: adjustment => { $('preview-edit-status').textContent = `${adjustment.label} foi ajustado para terminar dentro da linha vertical.`; },
   onLeave: () => { if (!busy && previewDirty && !$('output').querySelector('[aria-invalid="true"]')) run(() => showPreview(false)); }
 });
 $('apply-preview').addEventListener('click', () => run(() => showPreview(false)));
