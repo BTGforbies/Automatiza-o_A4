@@ -22,3 +22,8 @@ test('avisa quando faltam páginas de propostas', () => {
   const pages = [cover, analysis, ...[1, 2, 3, 4].map(proposal)];
   assert.throws(() => extractReport(pages), /cinco propostas/);
 });
+
+test('preserva o sinal negativo na variação extraída do PDF', () => {
+  const pages = [cover + '\n-15,2%\nO engajamento diminuiu em relação à semana anterior.', analysis, ...[1, 2, 3, 4, 5].map(proposal)];
+  assert.equal(extractReport(pages).growth, '-15,2%');
+});

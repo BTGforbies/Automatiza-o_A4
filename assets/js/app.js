@@ -1,15 +1,41 @@
 import { readPdf, imageData } from './pdf-reader.js';
-import { normalizeReport, safeReportUrl } from './report-model.js';
-import { extractReport } from './report-parser.js';
-import { renderReport } from './report-renderer.js?v=2';
-import { downloadReportPdf, reportFilename } from './pdf-download.js';
+import { normalizeReport, safeReportUrl } from './report-model.js?v=3';
+import { extractReport } from './report-parser.js?v=3';
+import { renderReport } from './report-renderer.js?v=3';
+import { downloadReportPdf, reportFilename } from './pdf-download.js?v=3';
+import { generateNarratives } from './report-narratives.js';
+import { attachReportEditing, setReportField } from './report-editing.js';
 
-const $ = (id) => document.getElementById(id);
-let currentReport, previewReport, qrData = '', reportUrl = '', downloading = false;
-const status = (message, type = '') => {
+const $ = id => document.getElementById(id);
+let currentReport, previewReport, qrData = '', reportUrl = '', busy = false, previewDirty = false;
+let narrativeInputsDirty = false;
+const manualNarratives = new Set();
+
+function status(message, type = '') {
   $('status').textContent = message;
   $('status').className = 'status ' + type;
-};
+}
+
+function updateControls() {
+  document.querySelectorAll('#generator-form input, #generator-form button, #editor-form input, #editor-form textarea, #editor-form button, #preview-actions button, #download-actions button').forEach(node => { node.disabled = busy; });
+  for (const id of ['render', 'save-no-preview', 'regenerate-texts']) $(id).disabled = busy || !currentReport;
+  for (const id of ['print', 'download-pdf']) $(id).disabled = busy || !previewReport;
+  $('apply-preview').disabled = busy || !previewReport || !previewDirty;
+  $('output').setAttribute('aria-busy', String(busy));
+  $('output').querySelectorAll('[data-field]').forEach(node => { node.contentEditable = busy ? 'false' : 'plaintext-only'; });
+}
+
+async function run(action) {
+  if (busy) return;
+  busy = true; updateControls();
+  try { await action(); }
+  catch (error) {
+    const message = error.message || 'Não foi possível preparar o relatório.';
+    status(message, 'error');
+    $('download-status').textContent = message;
+    $('preview-edit-status').textContent = message;
+  } finally { busy = false; updateControls(); }
+}
 
 function field(container, label, key, value, multiline = false, numeric = false) {
   const wrapper = document.createElement('label');
@@ -22,11 +48,32 @@ function field(container, label, key, value, multiline = false, numeric = false)
   wrapper.append(caption, input); container.append(wrapper);
 }
 
+function syncField(path, value) {
+  setReportField(currentReport, path, value);
+  for (const input of $('editor-fields').querySelectorAll('[data-key]')) {
+    if (input.dataset.key === path) input.value = value ?? '';
+  }
+}
+
+function changed(path, value) {
+  syncField(path, value);
+  for (const node of $('output').querySelectorAll('[data-field]')) {
+    if (node.dataset.field === path) { node.removeAttribute('aria-invalid'); node.removeAttribute('data-edit-error'); }
+  }
+  if (['evolution', 'panorama'].includes(path)) manualNarratives.add(path);
+  else if (/^(?:totalEngagement|growth|annualMedian|details\.)/.test(path)) narrativeInputsDirty = true;
+  previewDirty = true;
+  $('preview-edit-status').textContent = 'Correções pendentes. Aplique as correções ou salve para atualizar as páginas.';
+  $('page-count').textContent = 'Há alterações para aplicar';
+  updateControls();
+}
+
 function openEditor(input) {
   currentReport = normalizeReport(input);
+  previewReport = undefined; previewDirty = false; narrativeInputsDirty = false; manualNarratives.clear();
   const editor = $('editor-fields'); editor.replaceChildren();
   for (const [label, key] of [['Semana', 'week'], ['Período', 'period'], ['Edição', 'edition'], ['Variação (%)', 'growth']]) field(editor, label, key, currentReport[key]);
-  for (const [label, key] of [['Engajamento geral', 'totalEngagement'], ['Postagens', 'totalPosts'], ['Alcance estimado', 'totalReach']]) field(editor, label, key, currentReport[key], false, true);
+  for (const [label, key] of [['Engajamento geral', 'totalEngagement'], ['Postagens', 'totalPosts'], ['Alcance estimado', 'totalReach'], ['Mediana anual do engajamento (opcional)', 'annualMedian']]) field(editor, label, key, currentReport[key], false, true);
   field(editor, 'Evolução', 'evolution', currentReport.evolution, true);
   field(editor, 'Panorama', 'panorama', currentReport.panorama, true);
   currentReport.details.forEach((item, index) => {
@@ -43,103 +90,143 @@ function openEditor(input) {
     editor.append(group);
   });
   $('editor').hidden = false;
-  $('output').hidden = true;
-  $('download-actions').hidden = true;
-  $('download-pdf').disabled = true;
-  $('print').disabled = true;
-  $('editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('output').replaceChildren();
+  for (const id of ['output', 'preview-actions', 'download-actions']) $(id).hidden = true;
+  $('narrative-status').textContent = currentReport.narrativeSource === 'ai' ? 'Textos de destaques gerados pelo serviço de IA.' : 'Textos de destaques gerados por síntese local a partir das propostas.';
+  updateControls();
 }
 
 function readEditor() {
   const result = structuredClone(currentReport);
   for (const input of $('editor-fields').querySelectorAll('[data-key]')) {
-    const keys = input.dataset.key.split('.');
-    let target = result;
-    keys.slice(0, -1).forEach((key, index) => {
-      if (target[key] === undefined) target[key] = /^\d+$/.test(keys[index + 1]) ? [] : {};
-      target = target[key];
-    });
-    target[keys.at(-1)] = input.type === 'number' ? Number(input.value) : input.value;
+    const value = input.type === 'number' ? input.value === '' && input.dataset.key === 'annualMedian' ? null : Number(input.value) : input.value;
+    setReportField(result, input.dataset.key, value);
   }
-  result.details.forEach((item) => { item.arguments = item.arguments.filter((argument) => argument.label.trim()); });
-  return result;
+  result.details.forEach(item => { item.arguments = item.arguments.filter(argument => argument.label.trim()); });
+  return normalizeReport(result);
 }
 
-$('generator-form').addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const button = $('generate'); button.disabled = true;
+async function ensureNarratives(force = false) {
+  let report = readEditor();
+  if (force || narrativeInputsDirty) {
+    status('Gerando os textos de Evolução e Panorama a partir das propostas…');
+    const generated = await generateNarratives(report);
+    for (const path of ['evolution', 'panorama']) {
+      if (force || !manualNarratives.has(path)) syncField(path, generated[path]);
+    }
+    currentReport.narrativeSource = generated.narrativeSource;
+    narrativeInputsDirty = false;
+    if (force) manualNarratives.clear();
+    report = readEditor();
+  }
+  return report;
+}
+
+function validateInlineEdits() {
+  const invalid = $('output').querySelector('[aria-invalid="true"]');
+  if (invalid) throw new Error(invalid.dataset.editError || 'Corrija o campo destacado antes de salvar.');
+}
+
+async function showPreview(scroll = true) {
+  validateInlineEdits();
+  const input = await ensureNarratives();
+  $('output').hidden = false;
+  const { pageCount, report } = await renderReport($('output'), input, { qrData, url: reportUrl, editable: true });
+  currentReport = report; previewReport = report; previewDirty = false;
+  $('page-count').textContent = `${pageCount} páginas A4`;
+  for (const id of ['preview-actions', 'download-actions']) $(id).hidden = false;
+  $('preview-edit-status').textContent = 'Clique nos textos e números do A4 para corrigir. O texto inicial e a metodologia são fixos.';
+  $('download-status').textContent = 'As correções feitas no relatório serão incluídas no PDF.';
+  if (scroll) $('preview-actions').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  status('Prévia pronta. Corrija diretamente no A4 e salve o relatório.', 'ok');
+}
+
+async function saveReport(withoutPreview = false) {
+  validateInlineEdits();
+  let target = $('output'), report;
   try {
+    if (withoutPreview) {
+      report = await ensureNarratives();
+      for (const id of ['output', 'preview-actions', 'download-actions']) $(id).hidden = true;
+      previewReport = undefined;
+      target = $('export-stage');
+      await renderReport(target, report, { qrData, url: reportUrl });
+    } else {
+      if (previewDirty) await showPreview(false);
+      report = previewReport;
+    }
+    await downloadReportPdf(target, {
+      filename: reportFilename(report),
+      onProgress: (page, total) => {
+        const message = `Preparando página ${page} de ${total}…`;
+        status(message); $('download-status').textContent = message;
+      }
+    });
+    const message = 'Download iniciado. Confira o arquivo na pasta de downloads.';
+    status(message, 'ok'); $('download-status').textContent = message;
+  } finally { $('export-stage').replaceChildren(); }
+}
+
+$('generator-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const withoutPreview = event.submitter?.dataset.mode === 'direct';
+  run(async () => {
     const source = $('source').files[0], qr = $('qr').files[0];
     reportUrl = safeReportUrl($('url').value.trim());
     if (!source || !qr || !reportUrl) throw new Error('Informe o PDF, a imagem do QR code e um link http ou https.');
     if (!/\.pdf$/i.test(source.name) && source.type !== 'application/pdf') throw new Error('Selecione um PDF de origem.');
     if (!['image/png', 'image/jpeg'].includes(qr.type)) throw new Error('Selecione um QR code em PNG ou JPEG.');
-    status('Preparando os dados para revisão…');
+    status('Lendo os dados das propostas…');
     const [pages, image] = await Promise.all([readPdf(source), imageData(qr)]);
     qrData = image;
-    openEditor(extractReport(pages));
-    status('Dados preparados. Revise os textos e visualize a saída.', 'ok');
-  } catch (error) { status(error.message || 'Falha ao preparar os dados.', 'error'); }
-  finally { button.disabled = false; }
+    const report = normalizeReport(extractReport(pages));
+    const generated = await generateNarratives(report);
+    openEditor({ ...report, ...generated });
+    if (withoutPreview) await saveReport(true); else await showPreview();
+  });
 });
 
-$('load-example').addEventListener('click', async () => {
-  try {
-    const response = await fetch('assets/data/example-report.json');
-    if (!response.ok) throw new Error('Não foi possível abrir os dados do modelo.');
-    qrData = new URL('../data/example-qr.png?v=2', import.meta.url).href;
-    reportUrl = 'https://cd.leg.br/CDRedes1_Semana47';
-    openEditor(await response.json());
-    status('Exemplo carregado com os textos do PDF de referência. Edite e visualize a saída.', 'ok');
-  } catch (error) { status(error.message, 'error'); }
-});
+$('load-example').addEventListener('click', () => run(async () => {
+  const response = await fetch('assets/data/example-report.json');
+  if (!response.ok) throw new Error('Não foi possível abrir os dados do modelo.');
+  qrData = new URL('../data/example-qr.png?v=2', import.meta.url).href;
+  reportUrl = 'https://cd.leg.br/CDRedes1_Semana47';
+  const report = normalizeReport(await response.json());
+  const generated = await generateNarratives(report);
+  openEditor({ ...report, ...generated });
+  $('editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  status('Dados do modelo carregados com novos textos de destaques. Escolha visualizar ou salvar diretamente.', 'ok');
+}));
 
-$('editor-form').addEventListener('submit', async (event) => {
+$('editor-form').addEventListener('submit', (event) => {
   event.preventDefault();
-  $('render').disabled = true;
-  $('print').disabled = true;
-  $('download-pdf').disabled = true;
-  $('download-actions').hidden = true;
-  try {
-    $('output').hidden = false;
-    const { pageCount, report } = await renderReport($('output'), readEditor(), { qrData, url: reportUrl });
-    previewReport = report;
-    $('page-count').textContent = `${pageCount} páginas A4`;
-    $('print').disabled = false;
-    $('download-actions').hidden = false;
-    $('download-pdf').disabled = false;
-    $('download-status').textContent = 'Baixe o relatório A4 para o seu dispositivo.';
-    $('output').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    status('Saída pronta. Ao final da prévia, use “Salvar PDF automaticamente” para baixar o arquivo.', 'ok');
-  } catch (error) { $('output').hidden = true; status(error.message, 'error'); }
-  finally { $('render').disabled = false; }
+  run(() => event.submitter?.dataset.mode === 'direct' ? saveReport(true) : showPreview());
 });
 
-$('editor-fields').addEventListener('input', () => {
-  $('print').disabled = true;
-  $('download-pdf').disabled = true;
-  $('download-status').textContent = 'Atualize a prévia para salvar as alterações.';
-  $('page-count').textContent = 'Atualize a prévia após editar';
+$('editor-fields').addEventListener('input', (event) => {
+  const input = event.target.closest('[data-key]');
+  if (!input) return;
+  changed(input.dataset.key, input.type === 'number' ? input.value === '' && input.dataset.key === 'annualMedian' ? null : Number(input.value) : input.value);
 });
-$('download-pdf').addEventListener('click', async () => {
-  if (downloading || $('download-pdf').disabled) return;
-  downloading = true;
-  const controls = [...document.querySelectorAll('#editor-form input, #editor-form textarea, #editor-form button, #generator-form input, #generator-form button, #download-pdf')];
-  const disabled = controls.map(control => control.disabled);
-  controls.forEach(control => { control.disabled = true; });
-  $('download-pdf').textContent = 'Preparando PDF…';
-  try {
-    await downloadReportPdf($('output'), {
-      filename: reportFilename(previewReport),
-      onProgress: (page, total) => { $('download-status').textContent = `Preparando página ${page} de ${total}…`; }
-    });
-    $('download-status').textContent = 'Download iniciado. Confira o arquivo na pasta de downloads.';
-  } catch (error) { $('download-status').textContent = error.message || 'Não foi possível salvar o PDF. Tente novamente.'; }
-  finally {
-    controls.forEach((control, index) => { control.disabled = disabled[index]; });
-    $('download-pdf').textContent = 'Salvar PDF automaticamente';
-    downloading = false;
-  }
+
+attachReportEditing($('output'), {
+  onChange: changed,
+  onDirty: () => { previewDirty = true; updateControls(); },
+  onError: message => { previewDirty = true; $('preview-edit-status').textContent = message; updateControls(); },
+  onLeave: () => { if (!busy && previewDirty && !$('output').querySelector('[aria-invalid="true"]')) run(() => showPreview(false)); }
 });
-$('print').addEventListener('click', () => window.print());
+$('apply-preview').addEventListener('click', () => run(() => showPreview(false)));
+$('download-pdf').addEventListener('click', () => run(() => saveReport()));
+$('print').addEventListener('click', () => run(async () => {
+  validateInlineEdits();
+  if (previewDirty) await showPreview(false);
+  window.print();
+}));
+$('regenerate-texts').addEventListener('click', () => run(async () => {
+  await ensureNarratives(true);
+  previewDirty = true;
+  if (previewReport) await showPreview(false);
+  status('Evolução e Panorama gerados novamente a partir dos dados e argumentos das propostas.', 'ok');
+}));
 if (location.protocol === 'file:') status('Abra o projeto por um servidor local. Consulte as instruções do README.', 'error');
+updateControls();

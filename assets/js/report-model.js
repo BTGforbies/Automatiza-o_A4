@@ -1,4 +1,5 @@
-import { short } from './utils.js';
+import { growthInfo } from './report-growth.js';
+import { composeLocalNarratives } from './report-narratives.js';
 
 const text = (value) => String(value ?? '').trim();
 const numeric = (value) => Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0;
@@ -6,7 +7,9 @@ const numeric = (value) => Number.isFinite(Number(value)) ? Math.max(0, Number(v
 export function normalizeReport(input = {}) {
   const report = {
     week: text(input.week), edition: text(input.edition) || '1ª Edição',
-    period: text(input.period), growth: text(input.growth),
+    period: text(input.period), growth: growthInfo(input.growth).percent,
+    annualMedian: input.annualMedian !== '' && input.annualMedian != null && Number.isFinite(Number(input.annualMedian)) && Number(input.annualMedian) >= 0 ? Number(input.annualMedian) : null,
+    narrativeSource: text(input.narrativeSource),
     totalEngagement: numeric(input.totalEngagement), totalPosts: numeric(input.totalPosts),
     totalReach: numeric(input.totalReach), details: (input.details || []).map((item) => ({
       title: text(item.title), description: text(item.description), context: text(item.context),
@@ -23,9 +26,9 @@ export function normalizeReport(input = {}) {
       item.percent = (item.engagement / report.totalEngagement * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
     }
   }
-  report.evolution = text(input.evolution) || `O engajamento da semana chegou a ${short(report.totalEngagement)}${report.growth ? `, com variação de ${report.growth} em relação à semana anterior` : ''}.`;
-  // Do not infer editorial analysis. The user can supply the complete approved prose.
-  report.panorama = text(input.panorama) || report.details.map((item) => `${item.title}: ${item.percent || 'percentual não informado'} do engajamento. ${item.description}`).join(' ');
+  const generated = composeLocalNarratives(report);
+  report.evolution = text(input.evolution) || generated.evolution;
+  report.panorama = text(input.panorama) || generated.panorama;
   return report;
 }
 

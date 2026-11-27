@@ -47,6 +47,8 @@ export async function downloadReportPdf(container, { filename = 'A4-nas-Redes.pd
       windowWidth: Math.max(document.documentElement.clientWidth, 1100),
       onclone: (document) => {
         document.querySelectorAll('.report-page').forEach(node => { node.style.boxShadow = 'none'; });
+        document.querySelectorAll('[contenteditable]').forEach(node => { node.removeAttribute('contenteditable'); });
+        document.querySelectorAll('.export-stage').forEach(node => { node.style.left = '0'; });
       }
     });
     if (index) pdf.addPage('a4', 'portrait');

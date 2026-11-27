@@ -6,7 +6,7 @@ function paragraphAfter(text, marker, stop) {
   let part = text.slice(start).replace(marker, '');
   const end = part.search(stop);
   if (end >= 0) part = part.slice(0, end);
-  return clean(part).slice(0, 760);
+  return clean(part);
 }
 
 function getArguments(text) {
@@ -60,7 +60,13 @@ export function extractReport(pages) {
   const totalEngagement = number(match(analytics, /Engajamento\s+Geral\s*([\d.]+)/i) || match(cover, /\b(\d{1,3}(?:\.\d{3}){2})\b/));
   const totalPosts = number(match(analytics, /Postagens\s*([\d.]+)/i));
   const totalReach = number(match(analytics, /Alcance\s*([\d.]+)/i));
-  const growth = match(cover, /\b([\d,]+%)\s*(?:\n|\s)*O engajamento/i) || match(analytics, /Engajamento\s+Geral[\s\S]{0,45}?([\d,]+%)/i);
+  const growthMatch = /([+\-−–]?\s*\d+(?:[.,]\d+)?%)\s*O engajamento/i.exec(cover)
+    || /Engajamento\s+Geral[\s\S]{0,45}?([+\-−–]?\s*\d+(?:[.,]\d+)?%)/i.exec(analytics);
+  let growth = clean(growthMatch?.[1]);
+  if (growth && !/^[+\-−–]/.test(growth)) {
+    const source = growthMatch.input.slice(Math.max(0, growthMatch.index - 70), growthMatch.index + growthMatch[0].length + 130);
+    if (/queda|recuo|redução|inferior|diminui/i.test(source)) growth = '-' + growth;
+  }
   const details = pages.slice(2, 7).map((text, index) => {
     const title = proposalTitle(text, index);
     const metrics = extractMetrics(text);

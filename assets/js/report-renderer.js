@@ -1,6 +1,7 @@
 import { fmt, short } from './utils.js';
 import { INTRODUCTION, METHODOLOGY } from './report-content.js';
-import { normalizeReport, safeReportUrl } from './report-model.js';
+import { normalizeReport, safeReportUrl } from './report-model.js?v=3';
+import { growthInfo } from './report-growth.js';
 
 const headerAsset = new URL('../templates/header-print.png?v=2', import.meta.url).href;
 const footerAsset = new URL('../templates/footer.svg', import.meta.url).href;
@@ -16,15 +17,26 @@ const el = (tag, className, text) => {
   return node;
 };
 
-function section(title, text, className = '') {
-  const node = el('section', `report-section ${className}`);
-  node.append(el('h2', 'report-section-title', title), el('div', 'report-section-copy', text));
+function bindField(node, path, type = 'text', raw) {
+  node.dataset.field = path;
+  node.dataset.valueType = type;
+  if (raw !== undefined) node.dataset.rawValue = String(raw);
   return node;
 }
 
-function metric(label, value, note = '', dark = false, featured = false) {
+function section(title, text, className = '', field) {
+  const node = el('section', `report-section ${className}`);
+  const copy = el('div', 'report-section-copy', text);
+  if (field) bindField(copy, field, 'multiline');
+  node.append(el('h2', 'report-section-title', title), copy);
+  return node;
+}
+
+function metric(label, value, note = '', dark = false, featured = false, field) {
   const node = el('div', `report-stat${dark ? ' dark' : ''}${featured ? ' featured' : ''}`);
-  node.append(el('span', 'report-stat-label', label), el('span', 'report-stat-value', value));
+  const amount = el('span', 'report-stat-value', value);
+  if (field) bindField(amount, field.path, 'number', field.value);
+  node.append(el('span', 'report-stat-label', label), amount);
   if (note) node.append(el('span', 'report-stat-note', note));
   return node;
 }
@@ -35,44 +47,47 @@ function overviewCards(report) {
     const card = el('article', 'report-overview-card');
     const heading = el('div', 'report-card-heading');
     const title = /^(?:PLP?|PEC)\s+\d/.test(item.title) ? item.title.replace(/^(\S+)\s+/, '$1\n') : item.title;
-    heading.append(el('span', 'report-card-rank', index + 1), el('strong', 'report-card-title', title));
+    const prefix = `details.${index}.`;
+    heading.append(el('span', 'report-card-rank', index + 1), bindField(el('strong', 'report-card-title', title), prefix + 'title'));
     const metrics = el('div', 'report-card-metrics');
-    metrics.append(el('span', 'report-card-metric-label', 'Engajamento'), el('span', 'report-card-metric-value', fmt(item.engagement)), el('span', 'report-card-metric-label', '(%) do total'), el('span', 'report-card-metric-value', item.percent || '—'));
-    card.append(heading, el('p', 'report-card-description', item.description), metrics);
+    metrics.append(el('span', 'report-card-metric-label', 'Engajamento'), bindField(el('span', 'report-card-metric-value', fmt(item.engagement)), prefix + 'engagement', 'number', item.engagement), el('span', 'report-card-metric-label', '(%) do total'), bindField(el('span', 'report-card-metric-value', item.percent || '—'), prefix + 'percent', 'percentage'));
+    card.append(heading, bindField(el('p', 'report-card-description', item.description), prefix + 'description'), metrics);
     cards.append(card);
   }
   return cards;
 }
 
-function proposalHeading(item, continued = false) {
+function proposalHeading(item, continued = false, index = 0) {
   const group = el('div', 'report-proposal-heading');
   const title = el('h2', 'report-section-title report-proposal-title');
-  title.append(el('strong', '', item.title));
-  title.append(el('span', 'report-title-description', continued ? 'Continuação' : item.description));
+  title.append(bindField(el('strong', '', item.title), `details.${index}.title`));
+  const description = el('span', 'report-title-description', continued ? 'Continuação' : item.description);
+  if (!continued) bindField(description, `details.${index}.description`);
+  title.append(description);
   group.append(title);
   if (item.related && !continued) {
     const related = el('div', 'report-related', 'Propostas Relacionadas: ');
-    related.append(el('strong', '', item.related));
+    related.append(bindField(el('strong', '', item.related), `details.${index}.related`));
     group.append(related);
   }
   return group;
 }
 
-function argumentChart(item, domain) {
+function argumentChart(item, domain, index) {
   const node = el('section', 'report-arguments');
   const heading = el('h3', 'report-arguments-heading', 'Principais Argumentos');
-  if (item.analyzed) heading.append(el('span', 'report-analyzed', item.analyzed));
+  if (item.analyzed) heading.append(bindField(el('span', 'report-analyzed', item.analyzed), `details.${index}.analyzed`));
   const chart = el('div', 'report-chart');
   chart.setAttribute('role', 'img');
   chart.setAttribute('aria-label', item.arguments.map((argument) => `${argument.label}: ${argument.percent}%`).join('; ') || 'Argumentos não informados');
   // Shared scale across all proposals, with room for percentages after the bars.
-  for (const argument of item.arguments) {
+  for (const [argumentIndex, argument] of item.arguments.entries()) {
     const row = el('div', 'report-chart-row');
     const track = el('div', 'report-chart-track');
     const bar = el('span', 'report-chart-bar');
     bar.style.width = `${argument.percent / domain * 78}%`;
-    track.append(bar, el('span', 'report-chart-percent', argument.percent.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%'));
-    row.append(el('span', 'report-chart-label', argument.label), track);
+    track.append(bar, bindField(el('span', 'report-chart-percent', argument.percent.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%'), `details.${index}.arguments.${argumentIndex}.percent`, 'argument-percent', argument.percent));
+    row.append(bindField(el('span', 'report-chart-label', argument.label), `details.${index}.arguments.${argumentIndex}.label`), track);
     chart.append(row);
   }
   if (!item.arguments.length) chart.append(el('div', 'report-empty', 'Argumentos não informados.'));
@@ -80,11 +95,12 @@ function argumentChart(item, domain) {
   return node;
 }
 
-function detail(item, domain) {
+function detail(item, domain, index) {
   const node = el('article', `report-detail${item.related ? ' has-related' : ''}`);
   const stats = el('div', 'report-stats report-detail-stats');
-  stats.append(metric('Engajamento', shortDetail(item.engagement), item.percent ? `${item.percent} do total da semana` : '', true), metric('Postagens', fmt(item.posts)), metric('Autores das postagens', fmt(item.authors)), metric('Alcance estimado', fmt(item.reach)));
-  node.append(proposalHeading(item), stats, section('Contexto', item.context || 'Contexto não informado.', 'report-context'), argumentChart(item, domain));
+  const prefix = `details.${index}.`;
+  stats.append(metric('Engajamento', shortDetail(item.engagement), item.percent ? `${item.percent} do total da semana` : '', true, false, { path: prefix + 'engagement', value: item.engagement }), metric('Postagens', fmt(item.posts), '', false, false, { path: prefix + 'posts', value: item.posts }), metric('Autores das postagens', fmt(item.authors), '', false, false, { path: prefix + 'authors', value: item.authors }), metric('Alcance estimado', fmt(item.reach), '', false, false, { path: prefix + 'reach', value: item.reach }));
+  node.append(proposalHeading(item, false, index), stats, section('Contexto', item.context || 'Contexto não informado.', 'report-context', prefix + 'context'), argumentChart(item, domain, index));
   return node;
 }
 
@@ -101,8 +117,9 @@ function createPage(container, report, qrData, url) {
   const header = el('header', 'report-header');
   const art = el('img', 'report-header-art');
   art.src = headerAsset; art.alt = 'Câmara nas Redes';
-  const period = [report.week ? `${report.week}ª Semana` : '', report.period].filter(Boolean).join(' | ');
-  header.append(art, el('div', 'report-period', period), el('div', 'report-edition', report.edition));
+  const period = el('div', 'report-period');
+  period.append(bindField(el('span', '', report.week), 'week'), document.createTextNode('ª Semana | '), bindField(el('span', '', report.period), 'period'));
+  header.append(art, period, bindField(el('div', 'report-edition', report.edition), 'edition'));
   if (qrData) {
     const qr = el(url ? 'a' : 'div', 'report-qr');
     if (url) { qr.href = url; qr.target = '_blank'; qr.rel = 'noopener noreferrer'; }
@@ -122,7 +139,7 @@ function createPage(container, report, qrData, url) {
 const fits = (body) => !body.lastElementChild || body.lastElementChild.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom + .5;
 
 /** Render in the live DOM: actual font metrics determine page breaks. Never truncate prose. */
-export async function renderReport(container, input, { qrData = '', url = '' } = {}) {
+export async function renderReport(container, input, { qrData = '', url = '', editable = false } = {}) {
   const report = normalizeReport(input);
   url = safeReportUrl(url);
   container.replaceChildren();
@@ -169,22 +186,24 @@ export async function renderReport(container, input, { qrData = '', url = '' } =
   }
 
   const stats = el('div', 'report-stats');
-  const engagement = metric('Engajamento', short(report.totalEngagement), '', true, true);
-  if (report.growth) {
+  const engagement = metric('Engajamento', short(report.totalEngagement), '', true, true, { path: 'totalEngagement', value: report.totalEngagement });
+  const change = growthInfo(report.growth);
+  if (change.direction) {
     const note = el('span', 'report-stat-note');
-    const decreasing = report.growth.startsWith('-');
-    note.append(el('span', 'report-growth-symbol', decreasing ? '↓' : '↑'), el('strong', '', report.growth), document.createTextNode(` ${decreasing ? 'inferior' : 'superior'} à semana anterior`));
+    const arrow = change.direction === 'negative' ? '↓' : change.direction === 'positive' ? '↑' : '→';
+    const caption = change.direction === 'negative' ? ' inferior à semana anterior' : change.direction === 'positive' ? ' superior à semana anterior' : ' sem variação na semana';
+    note.append(el('span', `report-growth-symbol ${change.direction}`, arrow), bindField(el('strong', '', change.percent), 'growth', 'growth'), document.createTextNode(caption));
     engagement.append(note);
   }
-  stats.append(engagement, metric('Postagens', fmt(report.totalPosts), '', true), metric('Alcance estimado', fmt(report.totalReach), '', true));
+  stats.append(engagement, metric('Postagens', fmt(report.totalPosts), '', true, false, { path: 'totalPosts', value: report.totalPosts }), metric('Alcance estimado', fmt(report.totalReach), '', true, false, { path: 'totalReach', value: report.totalReach }));
   // Only the engagement label is larger in the overview.
   stats.children[1].classList.add('report-overview-secondary'); stats.children[2].classList.add('report-overview-secondary');
-  for (const block of [el('div', 'report-intro', INTRODUCTION), stats, section('Evolução', report.evolution, 'report-evolution'), overviewCards(report), section('Panorama', report.panorama, 'report-panorama')]) append(block);
+  for (const block of [el('div', 'report-intro', INTRODUCTION), stats, section('Evolução', report.evolution, 'report-evolution', 'evolution'), overviewCards(report), section('Panorama', report.panorama, 'report-panorama', 'panorama')]) append(block);
 
   nextPage();
   const chartDomain = Math.max(60, ...report.details.flatMap(item => item.arguments.map(argument => argument.percent)));
-  for (const item of report.details) {
-    const block = detail(item, chartDomain);
+  for (const [index, item] of report.details.entries()) {
+    const block = detail(item, chartDomain, index);
     body.append(block);
     if (fits(body)) continue;
     block.remove();
@@ -194,11 +213,21 @@ export async function renderReport(container, input, { qrData = '', url = '' } =
     // Preserve the proposal's metrics, context, and chart in order on continuation pages.
     block.remove();
     const parts = [...block.children];
-    for (const part of parts) append(part, () => proposalHeading(item, true));
+    for (const part of parts) append(part, () => proposalHeading(item, true, index));
   }
   append(methodology());
   const pages = [...container.querySelectorAll('.report-page')];
   pages.forEach((page, index) => { page.querySelector('.report-page-number').textContent = `${index + 1} de ${pages.length}`; });
+  if (editable) {
+    const labels = { evolution: 'Evolução', panorama: 'Panorama', context: 'Contexto', title: 'Título', description: 'Descrição', period: 'Período', week: 'Semana', edition: 'Edição', growth: 'Variação do engajamento', engagement: 'Engajamento', totalEngagement: 'Engajamento geral', totalPosts: 'Postagens', totalReach: 'Alcance', posts: 'Postagens', reach: 'Alcance', authors: 'Autores', percent: 'Percentual', label: 'Argumento', related: 'Propostas relacionadas', analyzed: 'Amostra analisada' };
+    for (const node of container.querySelectorAll('[data-field]')) {
+      node.contentEditable = 'plaintext-only';
+      node.setAttribute('role', 'textbox');
+      node.setAttribute('aria-label', `Editar ${labels[node.dataset.field.split('.').at(-1)] || 'texto'}`);
+      node.setAttribute('aria-multiline', String(node.dataset.valueType === 'multiline'));
+      node.spellcheck = ['text', 'multiline'].includes(node.dataset.valueType);
+    }
+  }
   await Promise.all([...container.querySelectorAll('img')].map((image) => image.decode()));
   return { report, pageCount: pages.length };
 }

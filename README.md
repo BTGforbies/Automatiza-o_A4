@@ -18,16 +18,34 @@ Acesse `http://localhost:8000`. Os módulos JavaScript precisam de um servidor l
 
 ## Conferir a saída
 
-1. Clique em **Testar com dados do modelo** para usar os textos e números da referência, ou envie o PDF de origem, seu QR code e o link.
-2. Revise os títulos, textos, métricas e os três argumentos de cada proposta.
-3. Clique em **Atualizar prévia A4**.
-4. Ao final da prévia, clique em **Salvar PDF automaticamente** para baixar o arquivo A4. O botão mostra o progresso e fica indisponível enquanto o arquivo é preparado.
+1. Envie o PDF de origem, seu QR code e o link, ou clique em **Testar com dados do modelo**.
+2. Escolha **Visualizar e salvar** para abrir o A4 ou **Salvar sem visualizar** para iniciar o download diretamente.
+3. Na prévia, clique nos textos, títulos, números e argumentos para corrigir no próprio relatório. O texto inicial e a metodologia ficam fixos.
+4. Use **Aplicar correções no A4** para reorganizar as páginas. Ao clicar em **Salvar PDF automaticamente**, as correções pendentes também são aplicadas antes do download.
 
-A opção **Salvar PDF** acima da prévia também permite usar a impressão do navegador. Nesse caso, selecione **Salvar como PDF**, A4, escala 100%, margens nenhuma e gráficos de fundo habilitados.
+O painel **Ajustar dados e textos antes de gerar** oferece os mesmos campos em um formulário. As correções no A4 são sincronizadas com esses campos. O botão **Gerar novamente Evolução e Panorama** refaz os dois textos a partir dos dados atuais; use-o quando quiser substituir uma revisão manual.
+
+A opção **Imprimir / Salvar PDF** acima da prévia também permite usar a impressão do navegador. Nesse caso, selecione **Salvar como PDF**, A4, escala 100%, margens nenhuma e gráficos de fundo habilitados.
 
 O texto inicial e a metodologia ficam fixos. Os demais textos quebram linhas e os blocos crescem conforme o conteúdo. Quando falta espaço, o conteúdo continua em outra página sem ser cortado. Os dados do modelo formam quatro páginas; textos maiores podem gerar mais páginas. O download automático usa imagens de alta resolução da prévia, com os links dos QR codes preservados. A opção de impressão mantém o texto selecionável.
 
 Os argumentos mantêm barras horizontais e percentuais. Todos os gráficos do relatório compartilham a mesma escala. O QR code ocupa o retângulo branco no cabeçalho e aponta para o link informado. O exemplo inclui o QR code e o link do documento de referência; ao enviar seus arquivos, eles são substituídos pelos seus dados.
+
+## Evolução e Panorama
+
+Os dois textos da página de destaques são produzidos novamente com os dados, contextos e argumentos das propostas. Os parágrafos de Evolução e Panorama do PDF original não são usados como entrada. Os prompts editoriais definidos a partir dos exemplos ficam em `assets/js/narrative-prompts.js`.
+
+Como não há um serviço de IA configurado, o site usa **síntese local por regras**, identificada na interface. Ela ordena as propostas pelo engajamento, reúne os argumentos mais recorrentes e usa fatos de tramitação identificados nos contextos. Esse modo funciona no GitHub Pages e não chama um modelo de IA.
+
+Evolução considera alta, queda ou estabilidade. A seta fica verde para alta, vermelha para queda e cinza para estabilidade. A mediana anual só é citada quando preenchida no campo opcional; a posição do período entre os maiores do ano não é inferida sem uma série histórica.
+
+As revisões manuais de Evolução e Panorama são preservadas ao reorganizar ou salvar as páginas. Ao alterar métricas ou propostas, os textos ainda não revisados são recalculados. Para substituir também uma revisão manual, use **Gerar novamente Evolução e Panorama**.
+
+### Integração futura com IA
+
+`GENERATION_CONFIG.endpoint`, em `assets/js/narrative-prompts.js`, pode apontar para um serviço HTTPS que receba um POST JSON com `{ prompts, data }` e responda `{ "evolution": "...", "panorama": "..." }`. `data` contém apenas as métricas necessárias e as propostas, sem os parágrafos originais da página de destaques, o arquivo PDF ou a imagem do QR code. O serviço deve aceitar requisições da origem do site e manter as chaves do provedor no servidor.
+
+O GitHub Pages hospeda os arquivos estáticos; o serviço de IA precisa ser configurado separadamente. Quando esse endpoint estiver definido, falhas de geração são informadas ao usuário e não são substituídas silenciosamente pela síntese local.
 
 ## Estrutura
 
@@ -40,7 +58,11 @@ assets/js/pdf-reader.js     Leitura do PDF e da imagem do QR code
 assets/js/report-parser.js  Extração de métricas e propostas
 assets/js/report-content.js Texto inicial e metodologia fixos
 assets/js/report-model.js   Preparação dos dados de saída
+assets/js/report-narratives.js Síntese de Evolução e Panorama
+assets/js/narrative-prompts.js Prompts e endpoint opcional
+assets/js/report-growth.js  Variações positivas, negativas e estáveis
 assets/js/report-renderer.js Montagem e paginação pelo tamanho real dos textos
+assets/js/report-editing.js Edição diretamente no relatório A4
 assets/js/pdf-download.js   Download direto das páginas A4
 assets/js/utils.js          Formatação e limpeza de texto
 assets/templates/           Cabeçalho e rodapé do modelo aprovado
@@ -60,7 +82,7 @@ Confira os números exibidos abaixo do formulário após gerar o arquivo, pois a
 
 Com Node.js instalado, execute `npm test` para verificar a extração e a preparação dos dados.
 
-Para verificar o layout real no Chrome, instale `playwright`, `pymupdf` e `pillow` e execute `python tests/check-layout.py`. A variável `CHROME_PATH` permite informar outro executável do Chrome/Chromium. O teste verifica quatro páginas com os dados de referência, continuação de textos longos, conteúdo preservado, cabeçalho, QR code, gráficos, edição e download real sem janela de impressão. As provas são gravadas em `output/pdf/`.
+Para verificar o layout real no Chrome, instale `playwright`, `pymupdf` e `pillow` e execute `python tests/check-layout.py`. A variável `CHROME_PATH` permite informar outro executável do Chrome/Chromium. O teste verifica quatro páginas com os dados de referência, continuação de textos longos, conteúdo preservado, cabeçalho, QR code, gráficos, seta negativa, edição no A4, revisões preservadas, upload de um PDF de teste e os dois caminhos de download. As provas são gravadas em `output/pdf/`.
 
 O cabeçalho de impressão foi renderizado em alta resolução a partir do SVG aprovado para preservar seus filtros e transparências na exportação. O SVG original recortado e o rodapé vetorial permanecem em `assets/templates/`.
 

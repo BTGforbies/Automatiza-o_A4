@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A4 nas Redes | Gerador de relatórios</title>
   <meta name="description" content="Transforme o relatório Câmara nas Redes em um resumo PDF com QR code e link para a versão completa.">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
-  <link rel="stylesheet" href="assets/css/report.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/report.css?v=3">
 </head>
 <body>
   <main class="shell">
     <div class="brand"><span class="brand-mark" aria-hidden="true">A4</span> A4 nas Redes</div>
     <section class="hero" aria-labelledby="title">
-      <div><p class="eyebrow">Câmara nas Redes · resumo executivo</p><h1 id="title">Seu relatório no modelo A4.</h1><p class="lede">Revise os textos, confira as páginas e salve o PDF com o design do modelo. O conteúdo se ajusta ao espaço e continua em novas páginas quando necessário.</p></div>
+      <div><p class="eyebrow">Câmara nas Redes · resumo executivo</p><h1 id="title">Seu relatório no modelo A4.</h1><p class="lede">Gere os destaques a partir das propostas. Visualize e corrija diretamente no A4 ou salve o PDF sem abrir a prévia.</p></div>
       <div class="hero-art" aria-hidden="true"><div class="sheet"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="bars"><i></i><i></i><i></i><i></i></div></div><div class="qr-art"></div></div>
     </section>
     <section class="panel" aria-labelledby="form-title">
@@ -21,23 +21,32 @@
         <div class="field"><label for="source">PDF de origem</label><span class="hint">Relatório Câmara nas Redes, com texto selecionável.</span><input id="source" type="file" accept="application/pdf,.pdf" required></div>
         <div class="field"><label for="qr">Imagem do QR code</label><span class="hint">PNG ou JPEG. O QR deve apontar para a página informada.</span><input id="qr" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" required></div>
         <div class="field full"><label for="url">Link da página web</label><input id="url" type="url" placeholder="https://exemplo.com/relatorio-completo" required></div>
-        <div class="actions"><button id="generate" type="submit">Preparar dados</button><button id="load-example" class="secondary" type="button">Testar com dados do modelo</button><p class="privacy">O processamento ocorre no seu navegador. Nenhum arquivo é enviado por este formulário.</p></div>
+        <div class="actions"><button id="generate" type="submit">Visualizar e salvar</button><button id="save-direct" class="secondary" type="submit" data-mode="direct">Salvar sem visualizar</button><button id="load-example" class="secondary" type="button">Testar com dados do modelo</button><p class="privacy">O processamento ocorre no seu navegador. Nenhum arquivo é enviado por este formulário.</p></div>
       </form>
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </section>
     <section id="editor" class="panel editor" hidden aria-labelledby="editor-title">
-      <div class="panel-head"><div><h2 id="editor-title">Revisar textos e números</h2><p>O texto inicial e a metodologia são fixos. Os demais campos compõem a saída.</p></div><span class="step">02 / Revisão</span></div>
-      <form id="editor-form"><div id="editor-fields" class="editor-grid"></div><div class="actions"><button id="render" type="submit">Atualizar prévia A4</button><button id="print" class="secondary" type="button" disabled>Salvar PDF</button><span id="page-count" role="status"></span></div></form>
+      <div class="panel-head"><div><h2 id="editor-title">Seu relatório está pronto para revisão</h2><p>Visualize para corrigir no próprio A4 ou salve diretamente. O texto inicial e a metodologia são fixos.</p></div><span class="step">02 / Saída</span></div>
+      <p id="narrative-status" class="privacy"></p>
+      <form id="editor-form">
+        <div class="actions"><button id="render" type="submit">Visualizar e salvar</button><button id="save-no-preview" class="secondary" type="submit" data-mode="direct">Salvar sem visualizar</button><span id="page-count" role="status"></span></div>
+        <details class="data-review"><summary>Ajustar dados e textos antes de gerar</summary><button id="regenerate-texts" class="secondary" type="button">Gerar novamente Evolução e Panorama</button><div id="editor-fields" class="editor-grid"></div></details>
+      </form>
     </section>
     <footer>Para ler o PDF de origem, a página carrega PDF.js pela internet. A prévia usa os arquivos do próprio projeto.</footer>
   </main>
-  <div id="output" class="report-print-root" hidden aria-label="Prévia das páginas do relatório"></div>
+  <section id="preview-actions" class="preview-actions" hidden aria-label="Correção do relatório A4">
+    <p id="preview-edit-status" role="status" aria-live="polite">Clique nos textos e números do A4 para corrigir.</p>
+    <div class="actions"><button id="apply-preview" class="secondary" type="button" disabled>Aplicar correções no A4</button><button id="print" class="secondary" type="button" disabled>Imprimir / Salvar PDF</button></div>
+  </section>
+  <div id="output" class="report-print-root" hidden aria-label="Prévia editável das páginas do relatório"></div>
+  <div id="export-stage" class="export-stage" aria-hidden="true"></div>
   <section id="download-actions" class="download-actions" hidden aria-label="Salvar relatório">
     <button id="download-pdf" type="button" disabled>Salvar PDF automaticamente</button>
     <p id="download-status" role="status" aria-live="polite">Baixe o relatório A4 para o seu dispositivo.</p>
   </section>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script type="module" src="assets/js/app.js?v=2"></script>
+  <script type="module" src="assets/js/app.js?v=3"></script>
 </body>
 </html>

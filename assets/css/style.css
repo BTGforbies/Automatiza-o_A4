@@ -62,6 +62,13 @@
     .editor input,.editor textarea { width:100%; min-width:0; border:1px solid #b9cec7; border-radius:8px; padding:10px; font:inherit; background:#fbfdfc; color:var(--ink); }
     .editor textarea { resize:vertical; }
     #editor-form .actions { margin-top:24px; }
+    .data-review { margin-top:24px; }
+    .data-review summary { cursor:pointer; font-weight:700; padding:10px 0; }
+    .data-review #regenerate-texts { margin:12px 0 20px; }
+    .preview-actions { padding:20px; background:#e0e7e4; display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; }
+    .preview-actions p { max-width:540px; margin:0; font-size:14px; }
+    .preview-actions .actions { margin:0; }
+    .export-stage { position:fixed; left:-10000px; top:0; width:210mm; height:1px; overflow:visible; pointer-events:none; }
     #page-count { font-size:13px; color:var(--muted); }
     #output { background:#e0e7e4; }
     .download-actions { display:flex; flex-direction:column; align-items:center; gap:12px; padding:8px 20px 36px; background:#e0e7e4; }
