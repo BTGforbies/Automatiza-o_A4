@@ -32,7 +32,7 @@ O adaptador suporta o formato **Câmara nas Redes com a página Analítico e cin
 
 São aceitos links HTTPS de `cd.leg.br`, `camara.leg.br`, `www.camara.leg.br`, `lookerstudio.google.com` e `datastudio.google.com`. Os redirecionamentos são validados e somente os endpoints públicos do painel são consultados. Links privados, dados incompletos, layouts diferentes e falhas de rede são informados sem substituição por dados demonstrativos. Mudanças no formato do Looker Studio podem exigir atualização do adaptador.
 
-O QR é gerado localmente em PNG, com correção de erros média e margem branca de quatro módulos. Ele codifica o link informado e dispensa imagens ou serviços externos de QR. Esse endereço também é preservado como link clicável no PDF.
+O QR é gerado localmente em PNG, com correção de erros média e margem branca de quatro módulos. Ele codifica o link informado e dispensa imagens ou serviços externos de QR. Todo o cabeçalho de cada página A4 é clicável e abre esse endereço na web, inclusive no PDF exportado. A área branca do cabeçalho é aproveitada para ampliar o QR sem remover a margem necessária à leitura.
 
 ## Executar localmente
 

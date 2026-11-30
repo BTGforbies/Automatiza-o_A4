@@ -36,6 +36,10 @@ with sync_playwright() as p:
     assert page.locator('#output .report-page').count() >= 4
     assert len(imported['report']['details']) == 5
     assert page.locator('#output .report-chart-row').count() == 15
+    header_links = page.locator('#output .report-page > .report-header[href]')
+    assert header_links.count() == page.locator('#output .report-page').count()
+    assert all(header_links.nth(index).get_attribute('href') == link for index in range(header_links.count()))
+    assert page.locator('#output .report-qr a').count() == 0
     assert page.locator('[data-key="totalEngagement"]').input_value() == str(imported['report']['totalEngagement'])
     assert page.locator('#load-example, input[type=file]').count() == 0
     qr = page.locator('.report-qr img').first.get_attribute('src')
@@ -52,7 +56,10 @@ with sync_playwright() as p:
     with pymupdf.open(pdf_path) as pdf:
         assert len(pdf) == page.locator('#output .report-page').count()
         for index, sheet in enumerate(pdf):
-            assert any(item.get('uri') == link for item in sheet.get_links())
+            header_links_in_pdf = [item for item in sheet.get_links() if item.get('uri') == link and item['from'].y1 < 90]
+            assert len(header_links_in_pdf) == 1
+            assert header_links_in_pdf[0]['from'].width > sheet.rect.width * .98
+            assert header_links_in_pdf[0]['from'].height > 80
             sheet.get_pixmap(matrix=pymupdf.Matrix(1.5, 1.5)).save(output / f'link-real-pagina-{index + 1}.png')
         pages = len(pdf)
     assert not errors, errors

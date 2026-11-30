@@ -116,15 +116,24 @@ function methodology() {
 
 function createPage(container, report, qrData, url) {
   const page = el('article', 'report-page');
-  const header = el('header', 'report-header');
+  const header = el(url ? 'a' : 'header', 'report-header');
+  if (url) {
+    header.href = url;
+    header.target = '_blank';
+    header.rel = 'noopener noreferrer';
+    header.setAttribute('aria-label', 'Abrir o relatório completo na web');
+    // Keep the editable week, period and edition usable inside the linked header.
+    header.addEventListener('click', event => {
+      if (event.target.closest('[contenteditable="plaintext-only"]')) event.preventDefault();
+    });
+  }
   const art = el('img', 'report-header-art');
   art.src = headerAsset; art.alt = 'Câmara nas Redes';
   const period = el('div', 'report-period');
   period.append(bindField(el('span', '', report.week), 'week'), document.createTextNode('ª Semana | '), bindField(el('span', '', report.period), 'period'));
   header.append(art, period, bindField(el('div', 'report-edition', report.edition), 'edition'));
   if (qrData) {
-    const qr = el(url ? 'a' : 'div', 'report-qr');
-    if (url) { qr.href = url; qr.target = '_blank'; qr.rel = 'noopener noreferrer'; }
+    const qr = el('div', 'report-qr');
     const image = el('img'); image.src = qrData; image.alt = 'QR code do relatório completo';
     qr.append(image); header.append(qr);
   }
