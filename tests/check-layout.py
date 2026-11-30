@@ -102,7 +102,7 @@ with sync_playwright() as playwright:
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     results = {}
-    for mode in ['normal', 'expanded', 'long', 'hostile', 'uppercase', 'wide']:
+    for mode in ['normal', 'week48', 'expanded', 'long', 'hostile', 'uppercase', 'wide']:
         page.emulate_media(media='screen')
         page.goto(base + '/tests/layout.html' + (f'?mode={mode}' if mode != 'normal' else ''))
         page.wait_for_function("document.body.dataset.ready !== undefined")
@@ -116,13 +116,14 @@ with sync_playwright() as playwright:
         for key in ['fixedIntroduction', 'fixedMethodology', 'evolutionMatchesBoundedText', 'panoramaMatchesBoundedText', 'contextsComplete', 'textEscaped', 'coverOnFirstPage', 'coverCharsWithinLimits', 'coverFitsRules']:
             assert result[key], (mode, key, result)
         assert not result['emptyPages'], result
-        assert result['chartRows'] == 15, result
+        expected_rows = sum(len(item['arguments']) for item in (json.loads((root / 'tests/fixtures/week48-report.json').read_text(encoding='utf-8')) if mode == 'week48' else source_fixture)['details'])
+        assert result['chartRows'] == expected_rows, result
         assert result['qrCodes'] == result['pageCount'], result
         assert result['proposalPages'] == [[0, 1], [2, 3], [4]], (mode, result)
         assert result['proposalsFit'], (mode, result)
         if mode == 'expanded':
             assert result['compactPages'] >= 1, result
-        if mode in ['normal', 'expanded', 'uppercase', 'wide']:
+        if mode in ['normal', 'week48', 'expanded', 'uppercase', 'wide']:
             assert result['pageCount'] == 4, result
         page.emulate_media(media='print')
         page.pdf(path=str(output / ('previa-modelo-a4.pdf' if mode == 'normal' else f'teste-{mode}.pdf')), print_background=True, prefer_css_page_size=True)

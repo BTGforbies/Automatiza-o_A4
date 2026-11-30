@@ -1,0 +1,132 @@
+{
+    "week":  "48",
+    "edition":  "1ª Edição",
+    "period":  "23 nov a 29 nov · 2026",
+    "details":  [
+                    {
+                        "context":  "A participação cresceu após a aprovação na comissão, em 25 de novembro. A deputada relatora e o autor deram a notícia no mesmo dia, e o Instagram reuniu a maior parte da reação. No X, um perfil que acompanha o tema avisou sobre a votação e explicou os próximos passos. Os comentários mostram festa pela conquista e pressa por aumento no ano que vem.",
+                        "analyzed":  "9 posts e 59 Comentários",
+                        "arguments":  [
+                                          {
+                                              "label":  "APOIO DIRETO À PROPOSTA",
+                                              "percent":  35.29
+                                          },
+                                          {
+                                              "label":  "VALORIZAR CIÊNCIA E PESQUISA",
+                                              "percent":  20.59
+                                          },
+                                          {
+                                              "label":  "EXIGIR DIREITOS TRABALHISTAS",
+                                              "percent":  19.12
+                                          }
+                                      ],
+                        "title":  "PL 4144/2021",
+                        "description":  "Dispõe sobre a correção dos valores das bolsas de estudo e auxílios à pesquisa e à pós-graduação.",
+                        "engagement":  366907,
+                        "posts":  4206,
+                        "authors":  4019,
+                        "reach":  11150946,
+                        "percent":  "35,1%"
+                    },
+                    {
+                        "context":  "A mobilização parece ter sido impulsionada pela discussão sobre quem deve participar de decisões que envolvem recursos públicos. As postagens mostram forte interesse em ampliar a participação da população, além de questionamentos sobre benefícios e remuneração de agentes públicos. O tema também estimulou reações de apoio imediato e debates sobre a viabilidade de mudanças nas regras atuais.",
+                        "analyzed":  "13 posts e 991 comentários",
+                        "arguments":  [
+                                          {
+                                              "label":  "POVO DEVE DECIDIR REAJUSTES",
+                                              "percent":  10.6
+                                          },
+                                          {
+                                              "label":  "APOIO DIRETO À PROPOSTA",
+                                              "percent":  7.5
+                                          },
+                                          {
+                                              "label":  "BAIXA CHANCE DE APROVAÇÃO",
+                                              "percent":  5.7
+                                          }
+                                      ],
+                        "title":  "PL 5996/2026",
+                        "description":  "Condiciona o aumento de salário e demais benefícios de deputados federais e senadores a realização de plebiscito.",
+                        "engagement":  169985,
+                        "posts":  143,
+                        "authors":  130,
+                        "reach":  3791538,
+                        "percent":  "16,3%"
+                    },
+                    {
+                        "context":  "A votação na comissão da Câmara foi o principal motivo da participação. Antes do voto, entidades e sindicatos pediram apoio e usaram uma hashtag de campanha. Depois da aprovação, deputadas comemoraram nas redes. No Instagram, o público respondeu com aplausos e agradecimentos. No X, parte da conversa tratou de quem criou o texto. A próxima etapa também manteve o tema ativo.",
+                        "analyzed":  "63 posts e 245 comentários",
+                        "arguments":  [
+                                          {
+                                              "label":  "APOIO DIRETO À PROPOSTA",
+                                              "percent":  63.3
+                                          },
+                                          {
+                                              "label":  "PENSAMENTO CRÍTICO NA FORMAÇÃO",
+                                              "percent":  8.4
+                                          },
+                                          {
+                                              "label":  "MOBILIZAÇÃO PELA APROVAÇÃO",
+                                              "percent":  7.5
+                                          }
+                                      ],
+                        "title":  "PL 1466/2026",
+                        "description":  "Torna Filosofia e Sociologia disciplinas obrigatórias no ensino médio.",
+                        "engagement":  131228,
+                        "posts":  7807,
+                        "authors":  5783,
+                        "reach":  11892501,
+                        "percent":  "12,6%"
+                    },
+                    {
+                        "context":  "A mobilização parece ligada à divulgação de documentos de uma agência dos Estados Unidos. Eles mostram reuniões com uma plataforma de vídeo sobre as eleições de 2022. O tema gerou reação forte, sobretudo no X, que reuniu os comentários e a maior parte dos pontos de engajamento. O Instagram repetiu o assunto e ampliou o alcance. O debate girou mais em torno do caso.",
+                        "analyzed":  "4 posts e 7 comentários",
+                        "arguments":  [
+                                          {
+                                              "label":  "MODERAÇÃO VIRA CENSURA",
+                                              "percent":  54.5
+                                          },
+                                          {
+                                              "label":  "INGERÊNCIA EXTERNA NA REGULAÇÃO",
+                                              "percent":  36.4
+                                          }
+                                      ],
+                        "title":  "PL 2630/2020",
+                        "description":  "Institui a Lei Brasileira de Liberdade, Responsabilidade e Transparência na Internet. Fake News.",
+                        "engagement":  51056,
+                        "posts":  3068,
+                        "authors":  2957,
+                        "reach":  5508133,
+                        "percent":  "4,9%"
+                    },
+                    {
+                        "context":  "A participação parece ter sido motivada por situações do dia a dia relatadas pelos próprios cidadãos. O incômodo com ruídos excessivos, os impactos no descanso e a cobrança por medidas mais eficazes impulsionaram o debate. Também houve manifestações pedindo punições mais severas e maior fiscalização, o que indica preocupação com a aplicação prática das regras existentes.",
+                        "analyzed":  "2 posts + 816 comentários",
+                        "arguments":  [
+                                          {
+                                              "label":  "APOIO DIRETO À PROPOSTA",
+                                              "percent":  83.5
+                                          },
+                                          {
+                                              "label":  "PUNIÇÃO MAIS RIGOROSA",
+                                              "percent":  6.4
+                                          },
+                                          {
+                                              "label":  "COMBATER POLUIÇÃO SONORA",
+                                              "percent":  6.1
+                                          }
+                                      ],
+                        "title":  "PL 4573/2025",
+                        "description":  "Tipifica como contravenção penal a reincidência na condução de veículo com modificação destinada à emissão maior de ruído.",
+                        "engagement":  44871,
+                        "posts":  6,
+                        "authors":  1,
+                        "reach":  1344037,
+                        "percent":  "4,3%"
+                    }
+                ],
+    "totalEngagement":  1044317,
+    "totalPosts":  27588,
+    "totalReach":  66519208,
+    "growth":  "-78,5%"
+}

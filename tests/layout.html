@@ -11,8 +11,9 @@ import { renderReport } from '../assets/js/report-renderer.js';
 import { INTRODUCTION, METHODOLOGY } from '../assets/js/report-content.js';
 import { COVER_TEXT_LIMITS } from '../assets/js/cover-text.js';
 try {
-  const data = await (await fetch('../assets/data/example-report.json')).json();
   const mode = new URLSearchParams(location.search).get('mode');
+  const fixture = mode === 'week48' ? './fixtures/week48-report.json' : '../assets/data/example-report.json';
+  const data = await (await fetch(fixture)).json();
   if (mode === 'long') {
     data.evolution = (data.evolution + ' ').repeat(12);
     data.panorama = (data.panorama + ' ').repeat(6);
