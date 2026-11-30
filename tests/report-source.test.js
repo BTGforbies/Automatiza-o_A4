@@ -110,10 +110,10 @@ test('QR matrix encodes the supplied address and changes when the link changes',
 
 test('API supports GitHub Pages CORS and rejects requests outside the reading contract', async () => {
   const handle = createHandler({ scraper: async () => ({ report: {} }) });
-  const request = (options = {}) => new Request('https://a4.test/api/scrape', { method: 'POST', headers: { Origin: 'https://btgforbies.github.io', 'Content-Type': 'application/json' }, body: JSON.stringify({ url }), ...options });
+  const request = (options = {}) => new Request('https://a4.test/api/scrape', { method: 'POST', headers: { Origin: 'https://corip-direx.github.io', 'Content-Type': 'application/json' }, body: JSON.stringify({ url }), ...options });
   const response = await handle(request());
-  assert.equal(response.status, 200); assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://btgforbies.github.io');
-  const preflight = await handle(new Request('https://a4.test/api/scrape', { method: 'OPTIONS', headers: { Origin: 'https://btgforbies.github.io' } }));
+  assert.equal(response.status, 200); assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://corip-direx.github.io');
+  const preflight = await handle(new Request('https://a4.test/api/scrape', { method: 'OPTIONS', headers: { Origin: 'https://corip-direx.github.io' } }));
   assert.equal(preflight.status, 204);
   assert.equal((await handle(request({ headers: { Origin: 'https://evil.test', 'Content-Type': 'application/json' } }))).status, 403);
   assert.equal((await handle(request({ body: '{broken' }))).status, 400);

@@ -2,7 +2,7 @@
 
 Aplicação para ler um relatório **Câmara nas Redes pelo link**, revisar seus dados e gerar um PDF no modelo A4 aprovado. O QR code é criado automaticamente a partir do mesmo endereço.
 
-Página pública: [A4 nas Redes](https://btgforbies.github.io/Automatiza-o_A4/).
+Página pública: [A4 nas Redes](https://corip-direx.github.io/A4-nas-Redes/).
 
 ## Usar
 

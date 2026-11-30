@@ -28,7 +28,7 @@ const url = 'https://cd.leg.br/CDRedes1_Semana47';
 const handler = createHandler();
 const db = database();
 const request = (method, path, key = KEY_A, body) => handler(new Request('https://a4.test' + path, {
-  method, headers: { Origin: 'https://btgforbies.github.io', 'X-A4-History-Key': key, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+  method, headers: { Origin: 'https://corip-direx.github.io', 'X-A4-History-Key': key, ...(body ? { 'Content-Type': 'application/json' } : {}) },
   ...(body ? { body: JSON.stringify(body) } : {})
 }), { DB: db });
 
@@ -56,7 +56,7 @@ test('histórico rejeita chave, fonte, origem e método inválidos', async () =>
   assert.equal((await request('PATCH', '/api/history', KEY_A)).status, 405);
   const forbidden = await handler(new Request('https://a4.test/api/history', { headers: { Origin: 'https://example.com', 'X-A4-History-Key': KEY_A } }), { DB: db });
   assert.equal(forbidden.status, 403);
-  const preflight = await handler(new Request('https://a4.test/api/history', { method: 'OPTIONS', headers: { Origin: 'https://btgforbies.github.io' } }), { DB: db });
+  const preflight = await handler(new Request('https://a4.test/api/history', { method: 'OPTIONS', headers: { Origin: 'https://corip-direx.github.io' } }), { DB: db });
   assert.equal(preflight.status, 204);
   assert.match(preflight.headers.get('Access-Control-Allow-Headers'), /X-A4-History-Key/);
 });

@@ -1,7 +1,7 @@
 import { scrapeReport, SourceError, validateSourceUrl } from './looker-source.js';
 import { handleHistory } from './history.js';
 
-const DEFAULT_ORIGINS = ['https://btgforbies.github.io'];
+const DEFAULT_ORIGINS = ['https://corip-direx.github.io'];
 
 function allowedOrigin(origin, env) {
   const origins = (env.ALLOWED_ORIGINS || DEFAULT_ORIGINS.join(',')).split(',').map(value => value.trim());
