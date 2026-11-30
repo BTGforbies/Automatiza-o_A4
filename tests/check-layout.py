@@ -102,21 +102,36 @@ with sync_playwright() as playwright:
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     results = {}
-    for mode in ['normal', 'long', 'hostile', 'uppercase', 'wide']:
+    for mode in ['normal', 'expanded', 'long', 'hostile', 'uppercase', 'wide']:
         page.emulate_media(media='screen')
         page.goto(base + '/tests/layout.html' + (f'?mode={mode}' if mode != 'normal' else ''))
         page.wait_for_function("document.body.dataset.ready !== undefined")
         result = json.loads(page.locator('#result').inner_text())
+        if mode == 'long':
+            assert page.locator('body').get_attribute('data-ready') == 'error', result
+            assert 'projetos 1 e 2 excedem o espaço da página A4' in result['error'], result
+            results[mode] = result
+            continue
         assert not result['overflows'], result
         for key in ['fixedIntroduction', 'fixedMethodology', 'evolutionMatchesBoundedText', 'panoramaMatchesBoundedText', 'contextsComplete', 'textEscaped', 'coverOnFirstPage', 'coverCharsWithinLimits', 'coverFitsRules']:
             assert result[key], (mode, key, result)
         assert not result['emptyPages'], result
         assert result['chartRows'] == 15, result
         assert result['qrCodes'] == result['pageCount'], result
-        if mode in ['normal', 'uppercase', 'wide']:
+        assert result['proposalPages'] == [[0, 1], [2, 3], [4]], (mode, result)
+        assert result['proposalsFit'], (mode, result)
+        if mode == 'expanded':
+            assert result['compactPages'] >= 1, result
+        if mode in ['normal', 'expanded', 'uppercase', 'wide']:
             assert result['pageCount'] == 4, result
         page.emulate_media(media='print')
         page.pdf(path=str(output / ('previa-modelo-a4.pdf' if mode == 'normal' else f'teste-{mode}.pdf')), print_background=True, prefer_css_page_size=True)
+        if mode == 'normal':
+            print_pdf = pymupdf.open(output / 'previa-modelo-a4.pdf')
+            assert 'PLP 299/2026' in print_pdf[1].get_text() and 'PL 5858/2026' in print_pdf[1].get_text()
+            assert 'Imposto sobre Lucros e Dividendos' in print_pdf[2].get_text() and 'Imposto sobre Grandes Fortunas' in print_pdf[2].get_text()
+            assert 'PL 5870/2026' in print_pdf[3].get_text()
+            print_pdf.close()
         results[mode] = {key: value for key, value in result.items() if key != 'blocks'}
 
     # Exercise the actual editor and preview using the same UI that the user uses.

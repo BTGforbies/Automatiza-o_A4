@@ -99,6 +99,7 @@ function argumentChart(item, domain, index) {
 
 function detail(item, domain, index) {
   const node = el('article', `report-detail${item.related ? ' has-related' : ''}`);
+  node.dataset.proposalIndex = String(index);
   const stats = el('div', 'report-stats report-detail-stats');
   const prefix = `details.${index}.`;
   stats.append(metric('Engajamento', shortDetail(item.engagement), item.percent ? `${item.percent} do total da semana` : '', true, false, { path: prefix + 'engagement', value: item.engagement }), metric('Postagens', fmt(item.posts), '', false, false, { path: prefix + 'posts', value: item.posts }), metric('Autores das postagens', fmt(item.authors), '', false, false, { path: prefix + 'authors', value: item.authors }), metric('Alcance estimado', fmt(item.reach), '', false, false, { path: prefix + 'reach', value: item.reach }));
@@ -149,7 +150,7 @@ function createPage(container, report, qrData, url) {
 
 const fits = (body) => !body.lastElementChild || body.lastElementChild.getBoundingClientRect().bottom <= body.getBoundingClientRect().bottom + .5;
 
-/** The overview is bounded; proposal contexts can continue on subsequent pages. */
+/** Keep the overview on its own page and each pair of proposals on one page. */
 export async function renderReport(container, input, { qrData = '', url = '', editable = false, summarizeCover = [] } = {}) {
   const report = normalizeReport(input);
   url = safeReportUrl(url);
@@ -232,20 +233,17 @@ export async function renderReport(container, input, { qrData = '', url = '', ed
   }
   if (!fits(body)) throw new Error('Os títulos ou descrições dos cartões excedem o espaço da página de destaques. Reduza esses textos antes de salvar.');
 
-  nextPage();
   const chartDomain = Math.max(60, ...report.details.flatMap(item => item.arguments.map(argument => argument.percent)));
-  for (const [index, item] of report.details.entries()) {
-    const block = detail(item, chartDomain, index);
-    body.append(block);
-    if (fits(body)) continue;
-    block.remove();
-    if (body.childElementCount) nextPage();
-    body.append(block);
-    if (fits(body)) continue;
-    // Preserve the proposal's metrics, context, and chart in order on continuation pages.
-    block.remove();
-    const parts = [...block.children];
-    for (const part of parts) append(part, () => proposalHeading(item, true, index));
+  for (let index = 0; index < report.details.length; index += 2) {
+    nextPage();
+    body.classList.add('report-proposals');
+    body.append(...report.details.slice(index, index + 2).map((item, offset) => detail(item, chartDomain, index + offset)));
+    if (!fits(body)) body.classList.add('compact');
+    if (!fits(body)) body.classList.add('very-compact');
+    if (!fits(body)) {
+      const numbers = report.details.slice(index, index + 2).map((_, offset) => index + offset + 1).join(' e ');
+      throw new Error(`Os textos dos projetos ${numbers} excedem o espaço da página A4. Reduza o contexto, os títulos ou os argumentos para manter os dois projetos juntos.`);
+    }
   }
   append(methodology());
   const pages = [...container.querySelectorAll('.report-page')];

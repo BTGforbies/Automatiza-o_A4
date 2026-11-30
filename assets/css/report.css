@@ -50,6 +50,20 @@
 .report-card-metric-value { display: block; padding: 3pt 1pt; text-align: center; background: linear-gradient(115deg, #3d665b, #092e36); color: white; font-size: 11pt; line-height: 1.15; font-weight: 700; border-radius: 18pt 0 18pt 0; font-variant-numeric: tabular-nums; }
 .report-detail { display: flex; flex-direction: column; gap: 11pt; }
 .report-detail:not(.has-related) + .report-detail { margin-top: 19pt; }
+.report-proposals.compact { gap: 10pt; }
+.report-proposals.compact .report-detail { gap: 7pt; }
+.report-proposals.compact .report-detail:not(.has-related) + .report-detail { margin-top: 10pt; }
+.report-proposals.compact .report-detail-stats { margin-top: 2pt; }
+.report-proposals.compact .report-context .report-section-copy { min-height: 0; font-size: 10.5pt; line-height: 1.18; }
+.report-proposals.compact .report-chart { gap: 2pt; padding-top: 4pt; padding-bottom: 4pt; min-height: 0; }
+.report-proposals.compact .report-chart-row { min-height: 15pt; }
+.report-proposals.very-compact { gap: 6pt; }
+.report-proposals.very-compact .report-detail { gap: 5pt; }
+.report-proposals.very-compact .report-detail:not(.has-related) + .report-detail { margin-top: 5pt; }
+.report-proposals.very-compact .report-detail-stats .report-stat { min-height: 47pt; }
+.report-proposals.very-compact .report-context .report-section-copy { font-size: 9.5pt; line-height: 1.15; padding-top: 3pt; padding-bottom: 2pt; }
+.report-proposals.very-compact .report-chart-row { min-height: 13pt; }
+.report-proposals.very-compact .report-chart-bar { height: 13pt; }
 .report-proposal-title { padding: 2.5pt 16pt; font-size: 10pt; font-weight: 400; letter-spacing: -.35pt; background: linear-gradient(110deg, #092e36, #3d665b 85%); }
 .report-proposal-title strong { font-size: 13.5pt; font-weight: 600; }
 .report-proposal-title .report-title-description { border-left: .75pt solid white; margin-left: 5pt; padding-left: 5pt; }

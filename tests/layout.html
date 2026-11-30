@@ -19,6 +19,7 @@ try {
     data.details[0].context = (data.details[0].context + ' ').repeat(14);
     data.details[1].arguments[0].label += ' com uma explicação mais extensa sobre o período de descanso';
   }
+  if (mode === 'expanded') data.details[0].context += ' ' + data.details[0].context;
   if (mode === 'uppercase') {
     data.evolution = data.evolution.toUpperCase().repeat(4);
     data.panorama = data.panorama.toUpperCase().repeat(4);
@@ -41,6 +42,9 @@ try {
   const prose = selector => normalized([...document.querySelectorAll(selector)].map(node=>node.textContent).join(' '));
   const coverFields = Object.keys(COVER_TEXT_LIMITS).map(field => document.querySelector(`[data-field="${field}"]`));
   const checks = { pageCount: result.pageCount, overflows, fixedIntroduction: checkText(INTRODUCTION), fixedMethodology: METHODOLOGY.every(checkText), evolutionMatchesBoundedText: prose('.report-evolution .report-section-copy') === normalized(result.report.evolution), panoramaMatchesBoundedText: prose('.report-panorama .report-section-copy') === normalized(result.report.panorama), contextsComplete: prose('.report-context .report-section-copy') === normalized(data.details.map(item=>item.context).join(' ')), qrCodes: document.querySelectorAll('.report-qr img').length, chartRows: document.querySelectorAll('.report-chart-row').length, textEscaped: !document.querySelector('.report-section-copy img'), emptyPages: pages.filter(page=>!page.querySelector('.report-body').childElementCount).length };
+  checks.proposalPages = pages.map(page => [...page.querySelectorAll('.report-detail')].map(node => Number(node.dataset.proposalIndex))).filter(indices => indices.length);
+  checks.proposalsFit = [...document.querySelectorAll('.report-detail')].every(node => node.getBoundingClientRect().bottom <= node.closest('.report-body').getBoundingClientRect().bottom + .5);
+  checks.compactPages = pages.filter(page => page.querySelector('.report-body.compact')).length;
   checks.coverOnFirstPage = coverFields.every(node => node.closest('.report-page') === pages[0]) && document.querySelectorAll('.report-panorama, .report-evolution').length === 2;
   checks.coverCharsWithinLimits = coverFields.every(node => node.textContent.length <= COVER_TEXT_LIMITS[node.dataset.field].maxChars);
   checks.coverFitsRules = coverFields.every(node => {
@@ -51,6 +55,6 @@ try {
   checks.blocks = pages.map(page => [...page.querySelector('.report-body').children].map(node=>({class:node.className,height:node.getBoundingClientRect().height,top:node.offsetTop})));
   document.getElementById('result').textContent = JSON.stringify(checks, null, 2);
   document.body.dataset.ready = 'true';
-} catch (error) { document.getElementById('result').textContent = error.stack; document.body.dataset.ready = 'error'; }
+} catch (error) { document.getElementById('result').textContent = JSON.stringify({ error: error.message }); document.body.dataset.ready = 'error'; }
 </script>
 </html>

@@ -1,7 +1,7 @@
 import { normalizeReport } from './report-model.js?v=4';
 import { readReportLink, reportLink } from './report-source.js?v=5';
 import { generateQrCode } from './qr-code.js?v=5';
-import { renderReport } from './report-renderer.js?v=4';
+import { renderReport } from './report-renderer.js?v=5';
 import { downloadReportPdf, reportFilename } from './pdf-download.js?v=3';
 import { generateNarratives } from './report-narratives.js?v=4';
 import { attachReportEditing, setReportField } from './report-editing.js?v=4';
