@@ -5,25 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A4 nas Redes | Gerador de relatórios</title>
   <meta name="description" content="Transforme o relatório Câmara nas Redes em um resumo PDF com QR code e link para a versão completa.">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
   <link rel="stylesheet" href="assets/css/report.css?v=4">
 </head>
 <body>
   <main class="shell">
     <div class="brand"><span class="brand-mark" aria-hidden="true">A4</span> A4 nas Redes</div>
     <section class="hero" aria-labelledby="title">
-      <div><p class="eyebrow">Câmara nas Redes · resumo executivo</p><h1 id="title">Seu relatório no modelo A4.</h1><p class="lede">Gere os destaques a partir das propostas. Visualize e corrija diretamente no A4 ou salve o PDF sem abrir a prévia.</p></div>
+      <div><p class="eyebrow">Câmara nas Redes · resumo executivo</p><h1 id="title">Seu relatório no modelo A4.</h1><p class="lede">Informe o link do relatório para importar os dados e gerar o QR code. Visualize e corrija diretamente no A4 ou salve o PDF sem abrir a prévia.</p></div>
       <div class="hero-art" aria-hidden="true"><div class="sheet"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="bars"><i></i><i></i><i></i><i></i></div></div><div class="qr-art"></div></div>
     </section>
     <section class="panel" aria-labelledby="form-title">
-      <div class="panel-head"><div><h2 id="form-title">Preparar o relatório</h2><p>Anexe os arquivos ou teste a saída com os dados do modelo.</p></div><span class="step">01 / Dados</span></div>
+      <div class="panel-head"><div><h2 id="form-title">Preparar o relatório</h2><p>Cole o link público do Câmara nas Redes. O QR code é gerado automaticamente.</p></div><span class="step">01 / Dados</span></div>
       <form id="generator-form">
-        <div class="field"><label for="source">PDF de origem</label><span class="hint">Relatório Câmara nas Redes, com texto selecionável.</span><input id="source" type="file" accept="application/pdf,.pdf" required></div>
-        <div class="field"><label for="qr">Imagem do QR code</label><span class="hint">PNG ou JPEG. O QR deve apontar para a página informada.</span><input id="qr" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" required></div>
-        <div class="field full"><label for="url">Link da página web</label><input id="url" type="url" placeholder="https://exemplo.com/relatorio-completo" required></div>
-        <div class="actions"><button id="generate" type="submit">Visualizar e salvar</button><button id="save-direct" class="secondary" type="submit" data-mode="direct">Salvar sem visualizar</button><button id="load-example" class="secondary" type="button">Testar com dados do modelo</button><p class="privacy">O processamento ocorre no seu navegador. Nenhum arquivo é enviado por este formulário.</p></div>
+        <div class="field full"><label for="url">Link do relatório</label><span id="url-hint" class="hint">Use o link de cd.leg.br ou do painel público do Looker Studio.</span><input id="url" type="url" placeholder="https://cd.leg.br/…" aria-describedby="url-hint" autocomplete="url" required></div>
+        <div class="actions"><button id="generate" type="submit">Visualizar e salvar</button><button id="save-direct" class="secondary" type="submit" data-mode="direct">Salvar sem visualizar</button><p class="privacy">O serviço consulta o painel público pelo link. A revisão, o QR code e a montagem do PDF acontecem no seu navegador.</p></div>
       </form>
       <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p id="source-status" class="hint" hidden></p>
     </section>
     <section id="editor" class="panel editor" hidden aria-labelledby="editor-title">
       <div class="panel-head"><div><h2 id="editor-title">Seu relatório está pronto para revisão</h2><p>Visualize para corrigir no próprio A4 ou salve diretamente. O texto inicial e a metodologia são fixos.</p></div><span class="step">02 / Saída</span></div>
@@ -33,7 +32,7 @@
         <details class="data-review"><summary>Ajustar dados e textos antes de gerar</summary><button id="regenerate-texts" class="secondary" type="button">Gerar novamente Evolução e Panorama</button><div id="editor-fields" class="editor-grid"></div></details>
       </form>
     </section>
-    <footer>Para ler o PDF de origem, a página carrega PDF.js pela internet. A prévia usa os arquivos do próprio projeto.</footer>
+    <footer>Dados do painel Câmara nas Redes, com revisão antes do download. O QR code sempre aponta para o link informado.</footer>
   </main>
   <section id="preview-actions" class="preview-actions" hidden aria-label="Correção do relatório A4">
     <p id="preview-edit-status" role="status" aria-live="polite">Clique nos textos e números do A4 para corrigir.</p>
@@ -47,7 +46,6 @@
     <p id="download-status" role="status" aria-live="polite">Baixe o relatório A4 para o seu dispositivo.</p>
   </section>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script type="module" src="assets/js/app.js?v=4"></script>
+  <script type="module" src="assets/js/app.js?v=5"></script>
 </body>
 </html>

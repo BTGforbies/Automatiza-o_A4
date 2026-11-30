@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const artifact = await readFile(new URL('../dist/server/index.js', import.meta.url), 'utf8');
+const manifest = JSON.parse(await readFile(new URL('../dist/.openai/hosting.json', import.meta.url), 'utf8'));
+assert.ok(manifest.project_id);
+const { default: worker } = await import('data:text/javascript;base64,' + Buffer.from(artifact).toString('base64'));
+const response = await worker.fetch(new Request('https://a4.test/health'));
+assert.equal(response.status, 200);
+assert.equal((await response.json()).service, 'a4-link-scraper');
+assert.equal((await worker.fetch(new Request('https://a4.test/unknown'))).status, 404);
+console.log('Artefato válido: Worker ESM, health e rotas conferidos.');

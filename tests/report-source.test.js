@@ -1,0 +1,121 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { readReportLink, reportLink, validateScrapedReport } from '../assets/js/report-source.js';
+import { qrMatrix } from '../assets/js/qr-code.js';
+import { sourceEndpoint } from '../assets/js/source-config.js';
+import { scrapeReport, planExtraction, dataValue, plainText, resolveReportLink, validateSourceUrl } from '../services/scraper/src/looker-source.js';
+import { createHandler } from '../services/scraper/src/index.js';
+
+const url = 'https://cd.leg.br/CDRedes1_Semana47';
+const model = JSON.parse(await readFile(new URL('fixtures/looker-model.json', import.meta.url)));
+const values = JSON.parse(await readFile(new URL('fixtures/looker-values.json', import.meta.url)));
+const json = data => new Response(")]}'\n\n" + JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
+
+function fixtureFetch(calls = []) {
+  return async (target, options) => {
+    calls.push({ target, options });
+    if (target === url) return new Response(null, { status: 302, headers: { Location: 'https://datastudio.google.com/reporting/' + model.shareable.id } });
+    if (target.endsWith('/getReport')) return json({ reportConfig: structuredClone(model) });
+    if (target.endsWith('/batchedDataV2')) {
+      const tasks = JSON.parse(options.body).dataRequest;
+      assert.equal(new Set(tasks.map(task => task.requestContext.reportContext.pageId)).size, 1, 'Batches preserve the public page context');
+      return json({ dataResponse: tasks.map(task => values[task.requestContext.reportContext.componentId]) });
+    }
+    throw new Error('Unexpected network destination: ' + target);
+  };
+}
+
+test('extracts real public metrics and proposal facts without a PDF or source overview', async () => {
+  const calls = [];
+  const { report, source } = await scrapeReport(url, { fetcher: fixtureFetch(calls), now: () => new Date('2026-11-30T10:00:00Z') });
+  assert.equal(report.week, '47'); assert.equal(report.totalEngagement, 4851199); assert.equal(report.totalPosts, 56555);
+  assert.equal(report.growth, '73,3%'); assert.equal(report.details.length, 5);
+  assert.equal(report.details[0].title, 'PLP 299/2026'); assert.equal(report.details[0].engagement, 2243294);
+  assert.equal(report.details[0].percent, '46,2%'); assert.equal(report.details[4].title, 'PL 5870/2026');
+  assert.equal(report.details[0].arguments[0].percent, 19.7);
+  assert.match(report.details[0].context, /Senado/); assert.equal(report.evolution, undefined); assert.equal(report.panorama, undefined);
+  assert.equal(source.url, url); assert.equal(source.fetchedAt, '2026-11-30T10:00:00.000Z');
+  assert.equal(calls.length, 8);
+  const get = JSON.parse(calls.find(call => call.target.endsWith('/getReport')).options.body);
+  assert.equal(get.updateViewedDate, false); assert.equal(get.updateFirestore, false);
+});
+
+test('keeps the report filters, dates, comparisons and table limits in its queries', () => {
+  const plan = planExtraction(model);
+  const total = plan.tasks.find(task => task.key === 'totalEngagement').request.datasetSpec;
+  assert.deepEqual(total.dateRanges.map(({ startDate, endDate }) => [startDate, endDate]), [[20261116, 20261122], [20261109, 20261115]]);
+  assert.equal(total.filters[0].filterDefinition.filterExpression.stringValues[0], 'Origem');
+  const title = plan.tasks.find(task => task.key === 'details.0.title').request.datasetSpec;
+  assert.equal(title.filters[0].filterDefinition.filterExpression.stringValues[0], 'PLP 299/2026');
+  assert.equal(title.sortData.length, 1);
+  const description = plan.tasks.find(task => task.key === 'details.0.description').request.datasetSpec;
+  assert.deepEqual(description.paginateInfo, { startRow: 1, rowsCount: 1 });
+  assert.equal(description.includeRowsCount, true);
+});
+
+test('rejects unsupported layouts and incomplete indicator responses', async () => {
+  assert.throws(() => planExtraction({ ...model, navigationInfo: { navItems: [] } }), /cinco páginas/);
+  assert.throws(() => dataValue({ dataSubset: [] }), /vazio ou ambíguo/);
+  assert.throws(() => dataValue({ dataSubset: [{ dataset: { tableDataset: { size: 2, column: [{ stringColumn: { values: ['a', 'b'] } }] } } }] }), /ambíguo/);
+  await assert.rejects(scrapeReport(url, { fetcher: async (target, options) => target.endsWith('/batchedDataV2') ? json({ dataResponse: [] }) : fixtureFetch()(target, options) }), /incompleta/);
+});
+
+test('accepts only supported public HTTPS destinations and validates every redirect', async () => {
+  for (const target of ['http://cd.leg.br/test', 'https://localhost/test', 'https://127.0.0.1/test', 'https://cd.leg.br.evil.test/test', 'https://user:pass@cd.leg.br/a', 'file:///etc/passwd', 'https://cd.leg.br:444/a']) {
+    assert.throws(() => reportLink(target)); assert.throws(() => validateSourceUrl(target));
+  }
+  assert.equal(reportLink(' ' + url + ' '), url);
+  let count = 0;
+  await assert.rejects(resolveReportLink(url, async () => { count++; return new Response(null, { status: 302, headers: { Location: 'http://127.0.0.1/private' } }); }), /HTTPS/);
+  assert.equal(count, 1);
+  const resolved = await resolveReportLink('https://lookerstudio.google.com/reporting/' + model.shareable.id, () => { throw new Error('No request needed'); });
+  assert.equal(resolved.reportId, model.shareable.id);
+});
+
+test('extracts plain text without executing supplied HTML', () => {
+  assert.equal(plainText('<script>sendSecrets()</script><b>Debate&nbsp;&amp; ação</b> &#x1f4ca;'), 'Debate & ação 📊');
+});
+
+test('client validates provenance and metrics and excludes prewritten overview prose', async () => {
+  const payload = await scrapeReport(url, { fetcher: fixtureFetch() });
+  payload.report.evolution = 'NÃO COPIAR'; payload.report.panorama = 'NÃO COPIAR';
+  const imported = validateScrapedReport(payload, url);
+  assert.equal(imported.report.evolution, undefined); assert.equal(imported.report.panorama, undefined);
+  assert.throws(() => validateScrapedReport(payload, url + '-outro'), /incompletos/);
+  payload.report.details[0].engagement = -1;
+  assert.throws(() => validateScrapedReport(payload, url), /incompletos/);
+});
+
+test('client submits the link once and reports failures without substituting sample data', async () => {
+  const payload = await scrapeReport(url, { fetcher: fixtureFetch() });
+  let calls = 0;
+  const imported = await readReportLink(url, { endpoint: '/api/scrape', fetcher: async (endpoint, options) => {
+    calls++; assert.equal(endpoint, '/api/scrape'); assert.deepEqual(JSON.parse(options.body), { url });
+    assert.equal(options.credentials, 'omit'); return Response.json(payload);
+  } });
+  assert.equal(calls, 1); assert.equal(imported.report.totalEngagement, 4851199);
+  await assert.rejects(readReportLink(url, { endpoint: '' }), /não está configurado/);
+  await assert.rejects(readReportLink(url, { endpoint: '/api/scrape', fetcher: async () => Response.json({ error: 'Painel privado.' }, { status: 403 }) }), /Painel privado/);
+  await assert.rejects(readReportLink(url, { endpoint: '/api/scrape', fetcher: async () => { throw new TypeError('Offline'); } }), /acessar o serviço/);
+  assert.equal(sourceEndpoint({ hostname: 'localhost' }), '/api/scrape');
+});
+
+test('QR matrix encodes the supplied address and changes when the link changes', () => {
+  const first = qrMatrix(url), second = qrMatrix(url + '?edicao=2');
+  assert.ok(first.length >= 21 && (first.length - 17) % 4 === 0);
+  assert.equal(first.length, first[0].length); assert.deepEqual(first, qrMatrix(url)); assert.notDeepEqual(first, second);
+  assert.throws(() => qrMatrix('javascript:alert(1)'), /link/);
+});
+
+test('API supports GitHub Pages CORS and rejects requests outside the reading contract', async () => {
+  const handle = createHandler({ scraper: async () => ({ report: {} }) });
+  const request = (options = {}) => new Request('https://a4.test/api/scrape', { method: 'POST', headers: { Origin: 'https://btgforbies.github.io', 'Content-Type': 'application/json' }, body: JSON.stringify({ url }), ...options });
+  const response = await handle(request());
+  assert.equal(response.status, 200); assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://btgforbies.github.io');
+  const preflight = await handle(new Request('https://a4.test/api/scrape', { method: 'OPTIONS', headers: { Origin: 'https://btgforbies.github.io' } }));
+  assert.equal(preflight.status, 204);
+  assert.equal((await handle(request({ headers: { Origin: 'https://evil.test', 'Content-Type': 'application/json' } }))).status, 403);
+  assert.equal((await handle(request({ body: '{broken' }))).status, 400);
+  assert.equal((await handle(request({ body: JSON.stringify({ url: 'https://127.0.0.1/' }) }))).status, 400);
+});

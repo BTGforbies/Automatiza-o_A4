@@ -1,94 +1,111 @@
 # A4 nas Redes
 
-Aplicação web para revisar os dados de um relatório e gerar sua saída A4 no modelo Câmara nas Redes. O processamento dos arquivos acontece no navegador.
+Aplicação para ler um relatório **Câmara nas Redes pelo link**, revisar seus dados e gerar um PDF no modelo A4 aprovado. O QR code é criado automaticamente a partir do mesmo endereço.
 
 Página pública: [A4 nas Redes](https://btgforbies.github.io/Automatiza-o_A4/).
 
-A publicação no GitHub Pages usa a branch `main`, pasta raiz. Os caminhos dos arquivos são relativos para funcionar também no endereço do projeto. O arquivo `.nojekyll` mantém os arquivos estáticos sem processamento pelo Jekyll.
+## Usar
 
-## Executar
+1. Cole o link público do relatório de `cd.leg.br` ou do Looker Studio.
+2. Escolha **Visualizar e salvar** para abrir o A4 ou **Salvar sem visualizar** para baixar o PDF diretamente.
+3. Na prévia, clique nos textos, números e argumentos para corrigir no próprio relatório. O texto inicial e a metodologia são fixos.
+4. Use **Aplicar correções no A4** ou **Salvar PDF automaticamente**. O download incorpora também as correções pendentes.
 
-Sirva a pasta do projeto por HTTP e abra `index.html` no navegador. Por exemplo, com Python 3 instalado:
+O painel **Ajustar dados e textos antes de gerar** oferece os mesmos campos em formulário. As duas formas de edição são sincronizadas. **Gerar novamente Evolução e Panorama** substitui os dois textos por uma nova síntese dos dados atuais.
 
-```sh
-python -m http.server 8000
+A entrada passou a ser o link: o sistema não solicita o PDF de origem nem uma imagem de QR code. O botão de teste com dados do modelo foi removido. Os dados de referência existentes no repositório são usados apenas pelos testes.
+
+## Arquitetura
+
+```text
+Link informado → serviço de raspagem → painel público Câmara nas Redes
+                         ↓
+                 métricas e propostas
+                         ↓
+Navegador → novos textos → revisão no A4 → PDF
+    └────→ QR code do link informado ──────┘
 ```
 
-Acesse `http://localhost:8000`. Os módulos JavaScript precisam de um servidor local; abrir o arquivo diretamente com `file://` pode bloqueá-los. A leitura do PDF usa PDF.js por CDN. A prévia, a fonte e a arte do relatório são locais.
+O GitHub Pages hospeda a interface estática, a fonte e os recursos do relatório. O serviço em `services/scraper/` resolve o link, extrai a configuração do painel e consulta os indicadores com seus próprios filtros e períodos. O navegador recebe os dados estruturados necessários ao A4. Não são usadas credenciais Google.
 
-## Conferir a saída
+O adaptador suporta o formato **Câmara nas Redes com a página Analítico e cinco páginas de propostas** no Looker Studio/Data Studio. Ele lê títulos, descrições, contexto, três argumentos, amostra analisada, engajamento, postagens, autores e alcance. A variação usa a comparação da semana anterior disponibilizada no painel; os percentuais usam o total de engajamento extraído.
 
-1. Envie o PDF de origem, seu QR code e o link, ou clique em **Testar com dados do modelo**.
-2. Escolha **Visualizar e salvar** para abrir o A4 ou **Salvar sem visualizar** para iniciar o download diretamente.
-3. Na prévia, clique nos textos, títulos, números e argumentos para corrigir no próprio relatório. O texto inicial e a metodologia ficam fixos.
-4. Use **Aplicar correções no A4** para reorganizar as páginas. Ao clicar em **Salvar PDF automaticamente**, as correções pendentes também são aplicadas antes do download.
+São aceitos links HTTPS de `cd.leg.br`, `camara.leg.br`, `www.camara.leg.br`, `lookerstudio.google.com` e `datastudio.google.com`. Os redirecionamentos são validados e somente os endpoints públicos do painel são consultados. Links privados, dados incompletos, layouts diferentes e falhas de rede são informados sem substituição por dados demonstrativos. Mudanças no formato do Looker Studio podem exigir atualização do adaptador.
 
-O painel **Ajustar dados e textos antes de gerar** oferece os mesmos campos em um formulário. As correções no A4 são sincronizadas com esses campos. O botão **Gerar novamente Evolução e Panorama** refaz os dois textos a partir dos dados atuais; use-o quando quiser substituir uma revisão manual.
+O QR é gerado localmente em PNG, com correção de erros média e margem branca de quatro módulos. Ele codifica o link informado e dispensa imagens ou serviços externos de QR. Esse endereço também é preservado como link clicável no PDF.
 
-A opção **Imprimir / Salvar PDF** acima da prévia também permite usar a impressão do navegador. Nesse caso, selecione **Salvar como PDF**, A4, escala 100%, margens nenhuma e gráficos de fundo habilitados.
+## Executar localmente
 
-O texto inicial e a metodologia ficam fixos. Evolução e Panorama têm áreas fixas na página de destaques: seus textos terminam antes do final da linha vertical e não continuam em outra página. Os contextos das propostas podem crescer e continuar nas páginas seguintes. Os dados do modelo formam quatro páginas; contextos maiores podem gerar mais páginas. O download automático usa imagens de alta resolução da prévia, com os links dos QR codes preservados. A opção de impressão mantém o texto selecionável.
+Requer **Node.js 22.14 ou superior**. Não há pacotes npm adicionais para instalar.
 
-Os argumentos mantêm barras horizontais e percentuais. Todos os gráficos do relatório compartilham a mesma escala. O QR code ocupa o retângulo branco no cabeçalho e aponta para o link informado. O exemplo inclui o QR code e o link do documento de referência; ao enviar seus arquivos, eles são substituídos pelos seus dados.
+```sh
+npm start
+```
 
-## Evolução e Panorama
+Abra `http://localhost:8000`. O comando serve a interface e a API juntas. `PORT` permite trocar a porta. Em redes corporativas com proxy, versões recentes do Node aceitam `NODE_USE_ENV_PROXY=1`.
 
-Os dois textos da página de destaques são produzidos novamente com os dados, contextos e argumentos das propostas. Os parágrafos de Evolução e Panorama do PDF original não são usados como entrada. Os prompts editoriais definidos a partir dos exemplos ficam em `assets/js/narrative-prompts.js`.
+Um servidor apenas estático, como `python -m http.server`, não executa a raspagem. Para testar a funcionalidade completa, use o comando acima. Não abra a interface por `file://`.
 
-Os tetos são **300 caracteres para Evolução** e **900 para Panorama**, contando espaços. A área útil tem altura fixa de **76 pt** e **149 pt**, respectivamente. O navegador verifica o encaixe real com a fonte do relatório: letras largas, caixa alta e quebras de linha podem exigir textos menores que o teto de caracteres. O excedente é reduzido antes de gerar a prévia, imprimir ou baixar; a edição no A4 aplica a mesma verificação. A interface mostra contadores e informa quando um texto precisou ser ajustado. Os limites estão centralizados em `assets/js/cover-text.js` e são incluídos nos prompts de geração.
+## Publicação e API
 
-Na síntese local, o sistema tenta uma versão mais concisa com frases completas e prioriza manter as propostas antes de reduzir os detalhes. Uma correção manual não é substituída por um texto novo: se ela ultrapassar os limites, o excedente é retirado em um limite de palavra e indicado por reticências.
+O GitHub Pages usa `main`, pasta raiz, com `.nojekyll` e caminhos relativos. `SOURCE_CONFIG.endpoint`, em `assets/js/source-config.js`, aponta para o serviço de leitura. Em `localhost`/`127.0.0.1`, a interface usa `/api/scrape` na mesma origem.
 
-Como não há um serviço de IA configurado, o site usa **síntese local por regras**, identificada na interface. Ela ordena as propostas pelo engajamento, reúne os argumentos mais recorrentes e usa fatos de tramitação identificados nos contextos. Esse modo funciona no GitHub Pages e não chama um modelo de IA.
+O serviço exporta um Worker ES Module independente da interface. O projeto de hospedagem está identificado em `services/scraper/.openai/hosting.json`. `npm run build:scraper` gera `services/scraper/dist/server/index.js` e o manifesto. Credenciais de hospedagem não pertencem ao código público.
 
-Evolução considera alta, queda ou estabilidade. A seta fica verde para alta, vermelha para queda e cinza para estabilidade. A mediana anual só é citada quando preenchida no campo opcional; a posição do período entre os maiores do ano não é inferida sem uma série histórica.
+`POST /api/scrape` recebe JSON `{ "url": "https://cd.leg.br/…" }` e responde `{ "report": { ... }, "source": { "url", "resolvedUrl", "title", "fetchedAt", "adapter" } }`. Erros usam `{ "error": "mensagem" }` com status HTTP correspondente. `GET /health` retorna o estado do serviço.
 
-As revisões manuais de Evolução e Panorama são preservadas ao reorganizar ou salvar as páginas. Ao alterar métricas ou propostas, os textos ainda não revisados são recalculados. Para substituir também uma revisão manual, use **Gerar novamente Evolução e Panorama**.
+O CORS permite a origem do GitHub Pages do projeto e origens locais. `ALLOWED_ORIGINS` pode definir outra lista separada por vírgula. Leituras simultâneas do mesmo link são agrupadas; há limites de tamanho, tempo, concorrência e frequência por instância. O serviço não grava relatórios em banco de dados.
 
-### Integração futura com IA
+## Saída e edição
 
-`GENERATION_CONFIG.endpoint`, em `assets/js/narrative-prompts.js`, pode apontar para um serviço HTTPS que receba um POST JSON com `{ prompts, data }` e responda `{ "evolution": "...", "panorama": "..." }`. `data` contém apenas as métricas necessárias e as propostas, sem os parágrafos originais da página de destaques, o arquivo PDF ou a imagem do QR code. O serviço deve aceitar requisições da origem do site e manter as chaves do provedor no servidor.
+Evolução e Panorama são produzidos novamente com as métricas, contextos e argumentos das propostas. Os parágrafos prontos da página de destaques da fonte não entram na geração.
 
-O GitHub Pages hospeda os arquivos estáticos; o serviço de IA precisa ser configurado separadamente. Quando esse endpoint estiver definido, falhas de geração são informadas ao usuário e não são substituídas silenciosamente pela síntese local.
+Como ainda não há um serviço de IA configurado, o site usa **síntese local por regras**, identificada na interface. Os prompts ficam em `assets/js/narrative-prompts.js`. A síntese ordena as propostas pelo engajamento e usa fatos presentes nos contextos; não inventa mediana anual nem posição no ranking do ano.
+
+Os tetos são **300 caracteres para Evolução** e **900 para Panorama**, contando espaços. As áreas têm alturas fixas de **76 pt** e **149 pt**. Além dos caracteres, o navegador verifica o encaixe real com a fonte: o texto termina antes do fim da linha vertical e não continua em outra página. A interface mostra contadores e informa ajustes. Textos manuais longos são reduzidos em limite de palavra com reticências; a síntese local busca frases completas que preservem as cinco propostas.
+
+Os contextos das propostas podem continuar em outras páginas. O texto inicial e a metodologia são fixos. Os argumentos mantêm barras horizontais e uma escala comum. A seta fica verde para alta, vermelha para queda e cinza para estabilidade.
+
+Revisões manuais de Evolução e Panorama são preservadas ao reorganizar ou salvar. Alterar métricas recalcula os textos ainda não revisados. Para substituir também uma revisão manual, use **Gerar novamente Evolução e Panorama**.
+
+O download captura as páginas em alta resolução e preserva os links dos QR codes. **Imprimir / Salvar PDF** permite exportar com texto selecionável: A4, escala 100%, margens nenhuma e gráficos de fundo habilitados.
+
+### IA opcional
+
+`GENERATION_CONFIG.endpoint` pode apontar para um serviço HTTPS que receba `{ prompts, data }` por POST e responda `{ "evolution": "...", "panorama": "..." }`. Os dados excluem os parágrafos prontos da fonte. Chaves do provedor ficam no servidor. Falhas de um endpoint configurado são informadas ao usuário.
 
 ## Estrutura
 
 ```text
-index.html                  Interface e dependências externas
-assets/css/style.css        Estilos da página
-assets/css/report.css       Layout A4 e impressão
-assets/js/app.js            Envio, editor e prévia
-assets/js/pdf-reader.js     Leitura do PDF e da imagem do QR code
-assets/js/report-parser.js  Extração de métricas e propostas
-assets/js/report-content.js Texto inicial e metodologia fixos
-assets/js/report-model.js   Preparação dos dados de saída
-assets/js/report-narratives.js Síntese de Evolução e Panorama
-assets/js/narrative-prompts.js Prompts e endpoint opcional
-assets/js/report-growth.js  Variações positivas, negativas e estáveis
-assets/js/report-renderer.js Montagem e paginação pelo tamanho real dos textos
-assets/js/report-editing.js Edição diretamente no relatório A4
-assets/js/cover-text.js     Limites de caracteres e encaixe na página de destaques
-assets/js/pdf-download.js   Download direto das páginas A4
-assets/js/utils.js          Formatação e limpeza de texto
-assets/templates/           Cabeçalho e rodapé do modelo aprovado
-assets/fonts/               Fonte Inter e licença OFL
-assets/data/                Dados demonstrativos do modelo
-assets/vendor/              Bibliotecas locais de exportação e licenças
-tests/                     Verificações de extração e layout
+index.html                       Interface de importação por link e revisão
+assets/js/app.js                 Importação, editor e prévia
+assets/js/report-source.js       Cliente da API e validação da resposta
+assets/js/source-config.js       Endereço do serviço de leitura
+assets/js/qr-code.js             Geração local do QR code
+assets/js/report-model.js        Preparação dos dados
+assets/js/report-content.js      Texto inicial e metodologia fixos
+assets/js/report-narratives.js   Síntese de Evolução e Panorama
+assets/js/narrative-prompts.js   Prompts e endpoint opcional de IA
+assets/js/report-renderer.js     Montagem e paginação do A4
+assets/js/report-editing.js      Edição no relatório
+assets/js/cover-text.js          Limites e encaixe dos destaques
+assets/js/pdf-download.js        Download do PDF
+assets/css/                     Interface, layout A4 e impressão
+assets/templates/               Cabeçalho e rodapé aprovados
+assets/fonts/                   Inter e licença OFL
+assets/vendor/                  Bibliotecas locais e licenças
+services/scraper/src/            Adaptador Looker Studio e API
+services/scraper/scripts/        Servidor local e build
+tests/                          Testes de dados, interface e layout
+tests/fixtures/                 Respostas públicas de referência
 ```
 
-## Entrada esperada
+## Verificação
 
-O extrator foi preparado para o formato do relatório Câmara nas Redes usado no projeto: capa, página de análise e cinco páginas de propostas. O PDF deve ter texto selecionável. Relatórios digitalizados como imagem precisam passar por OCR antes do uso. A imagem do QR code deve ser PNG ou JPEG e apontar para o link informado.
+`npm test` verifica extração, filtros, datas, métricas, origem dos dados, falhas sem dados de modelo, QR, novos textos e limites.
 
-Confira os números exibidos abaixo do formulário após gerar o arquivo, pois a extração depende da diagramação do relatório de origem.
+Para o layout real no Chrome, instale `playwright`, `pymupdf` e `pillow` e execute `python tests/check-layout.py`. Esse teste usa uma API simulada dentro do próprio teste e verifica textos extensos, edição no A4 e os dois downloads. Não há modo demonstrativo na aplicação.
 
-## Testes
+Para um painel real, inicie `npm start`, instale também `zxing-cpp` e execute `python tests/check-live-link.py`. Configure `A4_BASE_URL=http://localhost:8000` ou a URL publicada; `A4_REPORT_URL` seleciona outro painel público. O teste lê o painel sem simulação, decodifica o QR e exporta o PDF. `CHROME_PATH` permite selecionar outro Chrome/Chromium. Os artefatos ficam em `output/pdf/`, ignorada pelo Git.
 
-Com Node.js instalado, execute `npm test` para verificar a extração e a preparação dos dados.
-
-Para verificar o layout real no Chrome, instale `playwright`, `pymupdf` e `pillow` e execute `python tests/check-layout.py`. A variável `CHROME_PATH` permite informar outro executável do Chrome/Chromium. O teste verifica quatro páginas com os dados de referência, continuação de textos longos, conteúdo preservado, cabeçalho, QR code, gráficos, seta negativa, edição no A4, revisões preservadas, upload de um PDF de teste e os dois caminhos de download. As provas são gravadas em `output/pdf/`.
-
-O cabeçalho de impressão foi renderizado em alta resolução a partir do SVG aprovado para preservar seus filtros e transparências na exportação. O SVG original recortado e o rodapé vetorial permanecem em `assets/templates/`.
-
-O número da edição é sobreposto como texto transparente, sem uma faixa sobre a imagem do Congresso. Para renderizar novamente o SVG, execute `python scripts/render-header.py`. O QR code demonstrativo é gerado a partir do link original com bordas brancas; sua preparação requer `qrcode`.
+O cabeçalho foi renderizado a partir do SVG aprovado. Para reconstruí-lo, use `python scripts/render-header.py`. A edição é sobreposta com fundo transparente e o QR ocupa o espaço branco reservado.

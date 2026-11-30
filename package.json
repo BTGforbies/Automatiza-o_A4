@@ -3,6 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "start": "node services/scraper/scripts/serve.mjs",
+    "build:scraper": "node services/scraper/scripts/build.mjs",
     "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.14"
   }
 }

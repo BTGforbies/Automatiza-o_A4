@@ -1,0 +1,4136 @@
+{
+  "shareable": {
+    "id": "7acf7232-5fb5-49f7-9d52-6be76920d799",
+    "name": "Câmara nas Redes | 47ª Semana - 1ª edição"
+  },
+  "page": [
+    {
+      "pageId": "p_efnfprqp2d",
+      "page": {
+        "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+        "componentConfig": [
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-7hu7orqp2d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 50,
+                "width": 192,
+                "top": 233,
+                "left": 42
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_bcrudedk2d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [
+                  {
+                    "sortDir": 1,
+                    "sortColumn": "qt_2pdedyp51d"
+                  }
+                ],
+                "dateRangeDimension": "qt_1yvudedk2d",
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Visão geral de Semanal Monitora - Relatório",
+                    "chartTitleAutoGenerateText": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_2pdedyp51d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "datastudio_record_count_system_field_id_98323387"
+                  }
+                }
+              },
+              {
+                "name": "qt_bcrudedk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_2433849_"
+                  }
+                }
+              },
+              {
+                "name": "qt_1yvudedk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-1iu7orqp2d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 90,
+                "width": 165,
+                "top": 459,
+                "left": 25
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_g52d68bk2d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_f52d68bk2d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Engajamento",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_g52d68bk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_1130619538_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_f52d68bk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-2iu7orqp2d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 177,
+                "top": 458,
+                "left": 197
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_j52d68bk2d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_i52d68bk2d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Postagens",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_j52d68bk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1676408622_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_i52d68bk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-vav7orqp2d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 177,
+                "top": 458,
+                "left": 381
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_m52d68bk2d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_l52d68bk2d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Autores",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_m52d68bk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n938720731_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_l52d68bk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-wav7orqp2d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 181,
+                "top": 458,
+                "left": 564
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_p52d68bk2d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_o52d68bk2d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Alcance",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_p52d68bk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_744572615_",
+                    "aggregation": 6
+                  }
+                },
+                "resultTransformation": {
+                  "analyticalFunction": 0,
+                  "isRelativeToBase": false,
+                  "bypassCanvasFilters": false
+                }
+              },
+              {
+                "name": "qt_o52d68bk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "componentId": "cd-0av7orqp2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 56,
+                "width": 723,
+                "top": 1564,
+                "left": 22
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "📢 O QUE DIZEM 244 postagens | Análise das postagens por IA com supervisão humana"
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "componentId": "cd-49vbshrq2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 35,
+                "width": 677,
+                "top": 1379,
+                "left": 19
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "🎯 O QUE MOBILIZOU"
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "componentId": "cd-11wbshrq2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 719,
+                "top": 1417,
+                "left": 25
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "A aprovação da proposta no Senado, em novembro de 2026, gerou reação imediata nas redes. O dólar em alta e a pressão sobre as contas públicas criaram um ambiente de incerteza. Setores como saúde e pequenas empresas temeram perdas. A divisão dentro da própria base do governo ampliou o debate e levou mais pessoas a se posicionar."
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "componentId": "cd-3av7orqp2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 1127,
+                "width": 723,
+                "top": 1920,
+                "left": 25
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "1 - AJUSTE ONERA SETOR PRODUTIVO | 48 ocorrências (19,7%) O argumento central é que o pacote aumenta a carga sobre empresas ao restringir créditos tributários, elevar alíquotas sobre o lucro presumido e cortar incentivos fiscais. Para os autores, o efeito prático é um imposto indireto que pressiona o caixa das empresas e eleva os preços ao consumidor final. Postagem representativa: \"Ao dobrar de 10% para 20% o corte linear de incentivos fiscais, elevar a tributação sobre empresas do lucro presumido e autorizar o bloqueio no uso de créditos tributários, o texto drena o capital de giro de indústrias, cooperativas e prestadores de serviço.\" 2 - JUROS DA DÍVIDA BLINDADOS | 37 ocorrências (15,2%) O ponto central é a percepção de que o ajuste distribui os custos de forma desigual. Empresas, estados e serviços públicos são afetados, mas os juros da dívida e o sistema financeiro ficam fora do escopo do projeto. O argumento aparece tanto em postagens técnicas quanto em críticas mais diretas. Postagem representativa: \"Continuar a repetir acriticamente a ladainha do ajuste fiscal é perpetuar essa distorção, com prejuízo para o país e benefícios exclusivamente para o sistema financeiro.\" 3 - AJUSTE NECESSÁRIO P/ META FISCAL | 34 ocorrências (13,9%) Para esses autores, o PLP 299 é uma resposta necessária ao risco de deterioração das contas públicas. O argumento valoriza a sinalização de compromisso com a meta fiscal e com a credibilidade do país junto ao mercado. A maioria não defende o projeto como ideal, mas como passo indispensável. Postagem representativa: \"A aprovação do PLP 299/2026 no Senado mostrou que existe capacidade de articulação entre o governo e parte da oposição. Os cidadãos precisam pressionar seus representantes para que tratem com seriedade dos problemas importantes para o país.\" 4 - CORTE EM ESTADOS E MUNICÍPIOS | 29 ocorrências (11,9%) Governos estaduais, prefeituras e entidades como a CNM alertam para perdas nos repasses da Lei Kandir e na compensação previdenciária. Os autores apontam que a medida transfere o custo do ajuste federal para os entes subnacionais, sem participação deles na decisão. Postagem representativa: \"A limitação da compensação previdenciária pode gerar perdas de R$ 2,9 bilhões por ano aos municípios, chegando a R$ 11,5 bilhões até 2030.\" 5 - REDUÇÃO DE INCENTIVOS PREJUDICA | 24 ocorrências (9,8%) O argumento é que o corte de incentivos fiscais e o bloqueio de créditos tributários geram insegurança jurídica e comprometem setores como indústria, cooperativas e prestadores de serviço. Para os autores, a medida é pouco transparente e tem efeito semelhante ao de um aumento direto de imposto. Postagem representativa: \"A empresa pode ter que pagar em dinheiro tributos que hoje quita com créditos.\""
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-dmiy1d748d",
+            "type": "simple-table",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 53,
+                "width": 718,
+                "top": 286,
+                "left": 24
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_fmiy1d748d"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "row": 1,
+                "sort": [
+                  {
+                    "sortDir": 1,
+                    "sortColumn": "qt_fmiy1d748d"
+                  }
+                ],
+                "dateRangeDimension": "qt_emiy1d748d",
+                "filters": [],
+                "inheritFilters": true
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_fmiy1d748d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_2079193502_"
+                  }
+                }
+              },
+              {
+                "name": "qt_emiy1d748d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "attributeConfig": {
+          "pageAttribute": {
+            "displayConfigVersion": 0,
+            "name": "Cópia de Cópia de Cópia de Cópia de Cópia de Página sem título",
+            "height": 3146,
+            "width": 768
+          }
+        },
+        "propertyConfig": {
+          "pageProperty": {
+            "dataset": {
+              "datasetType": 1,
+              "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+            },
+            "dateDuration": {
+              "startAnchor": "20261116",
+              "endAnchor": "20261122"
+            },
+            "dateRangeDimension": "qt_zyjo4ax61d",
+            "filters": [
+              "filterbmpewlmk9d"
+            ],
+            "inheritFilters": true
+          }
+        },
+        "conceptDefs": []
+      },
+      "position": 0
+    },
+    {
+      "pageId": "p_idzy03qp2d",
+      "page": {
+        "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+        "componentConfig": [
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-pjyy03qp2d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 50,
+                "width": 183,
+                "top": 233,
+                "left": 42
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_bcrudedk2d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [
+                  {
+                    "sortDir": 1,
+                    "sortColumn": "qt_2pdedyp51d"
+                  }
+                ],
+                "dateRangeDimension": "qt_1yvudedk2d",
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Visão geral de Semanal Monitora - Relatório",
+                    "chartTitleAutoGenerateText": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_2pdedyp51d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "datastudio_record_count_system_field_id_98323387"
+                  }
+                }
+              },
+              {
+                "name": "qt_bcrudedk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_2433849_"
+                  }
+                }
+              },
+              {
+                "name": "qt_1yvudedk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-wjyy03qp2d",
+            "type": "simple-table",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 48,
+                "width": 718,
+                "top": 319,
+                "left": 27
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_vln0436l2d"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "row": 1,
+                "sort": [
+                  {
+                    "sortDir": 1,
+                    "sortColumn": "qt_vln0436l2d"
+                  }
+                ],
+                "dateRangeDimension": "qt_5rt0436l2d",
+                "filters": [],
+                "inheritFilters": true
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_vln0436l2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_2079193502_"
+                  }
+                }
+              },
+              {
+                "name": "qt_5rt0436l2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "componentId": "cd-iczy03qp2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 57,
+                "width": 723,
+                "top": 1562,
+                "left": 22
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "📢 O QUE DIZEM 152 postagens | Análise das postagens por IA com supervisão humana"
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "componentId": "cd-ntod1wrq2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 35,
+                "width": 677,
+                "top": 1372,
+                "left": 19
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "🎯 O QUE MOBILIZOU"
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "componentId": "cd-stod1wrq2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 105,
+                "width": 719,
+                "top": 1415,
+                "left": 25
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "O debate sobre o ajuste fiscal do governo, aprovado no Senado em novembro de 2026, impulsionou a participação. A proposta de cortar até R$ 60 bilhões dividiu opiniões. Parte da esquerda defendeu taxar os mais ricos como alternativa aos cortes sociais. Isso acendeu a discussão sobre quem deve arcar com o esforço fiscal e movimentou o debate nas redes."
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-nhxyo47g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 90,
+                "width": 165,
+                "top": 442,
+                "left": 25
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_phxyo47g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_ohxyo47g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Engajamento",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_phxyo47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_1130619538_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_ohxyo47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-qhxyo47g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 177,
+                "top": 441,
+                "left": 197
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_shxyo47g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_rhxyo47g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Postagens",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_shxyo47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1676408622_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_rhxyo47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-thxyo47g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 177,
+                "top": 441,
+                "left": 381
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_vhxyo47g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_uhxyo47g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Autores",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_vhxyo47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n938720731_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_uhxyo47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-whxyo47g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 181,
+                "top": 441,
+                "left": 564
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_yhxyo47g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_xhxyo47g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Alcance",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_yhxyo47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_744572615_",
+                    "aggregation": 6
+                  }
+                },
+                "resultTransformation": {
+                  "analyticalFunction": 0,
+                  "isRelativeToBase": false,
+                  "bypassCanvasFilters": false
+                }
+              },
+              {
+                "name": "qt_xhxyo47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "componentId": "cd-57jar38r3d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 1268,
+                "width": 720,
+                "top": 1925,
+                "left": 24
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "1 - IGF REDUZ DESIGUALDADE SOCIAL | 42 ocorrências (27,6%) A ideia central é que o imposto sobre grandes fortunas corrige uma distorção histórica: quem acumula mais riqueza contribui menos, proporcionalmente, do que quem vive de salário. As postagens associam o IGF à redução da concentração de renda e à construção de uma sociedade mais justa. O argumento aparece com força em perfis de partidos de esquerda, sindicatos e movimentos sociais. Postagem representativa: \"Quem tem mais deve contribuir mais. É por isso que a bancada do PT protocolou na Câmara projetos para taxar os super-ricos, reduzir privilégios fiscais e ampliar os recursos para políticas sociais.\" 2 - CONGRESSO BLOQUEIA O IGF | 24 ocorrências (15,8%) O argumento é que, independentemente do mérito da proposta, a composição atual do Congresso torna a aprovação improvável. Aparece tanto como crítica à proposta — vista como discurso sem viabilidade — quanto como crítica ao Congresso, visto como protetor dos mais ricos. Em muitos casos, o tom é de alerta sobre expectativas irreais. Postagem representativa: \"É apenas proposta e enfrenta resistência. O projeto foi protocolado como uma reação da própria base governista ao ajuste fiscal, mas não tem apoio garantido para ser aprovado no Congresso.\" 3 - IGF FINANCIA POLÍTICAS SOCIAIS | 22 ocorrências (14,5%) As postagens deste grupo defendem que a arrecadação do IGF deve ser direcionada a saúde, educação e programas de combate à pobreza. O argumento conecta a tributação de fortunas à manutenção de serviços públicos, em resposta direta ao debate sobre corte de gastos sociais. É frequente a comparação: tirar da saúde ou cobrar de quem tem muito. Postagem representativa: \"Não dá pra aceitar que tirem da saúde enquanto mantêm privilégios. Taxar as grandes fortunas e revisar esses gastos mudaria o jogo.\" 4 - IGF ATINGE CLASSE MÉDIA E PEQUENOS EMPRESÁRIOS | 15 ocorrências (9,9%) A crítica central é que o pacote tributário, ao tributar dividendos a partir de valores baixos, atinge micro e pequenos empresários e não apenas os muito ricos. O argumento contesta o discurso de \"taxar o andar de cima\" e é concentrado no Twitter e em perfis liberais e de oposição. Postagem representativa: \"Nova proposta de tributação de 15% sobre dividendos afeta em cheio os micro e pequenos empresários. A ideia não era taxar os super-ricos? Mais uma vez, a classe média vai pagar a conta.\" 5 - IGF PREVISTO NA CF/88 SEM REGULAMENTAÇÃO | 14 ocorrências (9,2%) O argumento aponta que o IGF está previsto na Constituição Federal desde 1988 e nunca foi regulamentado. As postagens usam esse fato para criticar a omissão histórica do Congresso e para reforçar que a proposta tem base constitucional, não é novidade. O tom é de cobrança por uma lacuna de mais de 37 anos. Postagem representativa: \"O Imposto sobre Grandes Fortunas está na Constituição desde 1988. Trinta e sete anos depois, o Congresso ainda não regulamentou. O projeto existe. A vontade política é que falta.\""
+                }
+              }
+            },
+            "conceptDefs": []
+          }
+        ],
+        "attributeConfig": {
+          "pageAttribute": {
+            "displayConfigVersion": 0,
+            "name": "Cópia de Cópia de Cópia de Cópia de Cópia de Cópia de Cópia de Cópia de Página sem título",
+            "height": 3496,
+            "width": 768
+          }
+        },
+        "propertyConfig": {
+          "pageProperty": {
+            "dataset": {
+              "datasetType": 1,
+              "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+            },
+            "dateDuration": {
+              "startAnchor": "20261116",
+              "endAnchor": "20261122"
+            },
+            "dateRangeDimension": "qt_zyjo4ax61d",
+            "filters": [
+              "filtervkf1nink9d"
+            ],
+            "inheritFilters": true
+          }
+        },
+        "conceptDefs": []
+      },
+      "position": 0
+    },
+    {
+      "pageId": "p_625xg3qp2d",
+      "page": {
+        "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+        "componentConfig": [
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-lh4xg3qp2d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 31,
+                "width": 418,
+                "top": 230,
+                "left": 40
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_bcrudedk2d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [
+                  {
+                    "sortDir": 1,
+                    "sortColumn": "qt_2pdedyp51d"
+                  }
+                ],
+                "dateRangeDimension": "qt_1yvudedk2d",
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Visão geral de Semanal Monitora - Relatório",
+                    "chartTitleAutoGenerateText": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_2pdedyp51d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "datastudio_record_count_system_field_id_98323387"
+                  }
+                }
+              },
+              {
+                "name": "qt_bcrudedk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_2433849_"
+                  }
+                }
+              },
+              {
+                "name": "qt_1yvudedk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-sh4xg3qp2d",
+            "type": "simple-table",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 62,
+                "width": 718,
+                "top": 308,
+                "left": 27
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_vln0436l2d"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "row": 1,
+                "sort": [
+                  {
+                    "sortDir": 1,
+                    "sortColumn": "qt_vln0436l2d"
+                  }
+                ],
+                "dateRangeDimension": "qt_5rt0436l2d",
+                "filters": [],
+                "inheritFilters": true
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_vln0436l2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_2079193502_"
+                  }
+                }
+              },
+              {
+                "name": "qt_5rt0436l2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "componentId": "cd-ea5xg3qp2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 56,
+                "width": 727,
+                "top": 1575,
+                "left": 18
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "📢 O QUE DIZEM 292 postagens | Análise das postagens por IA com supervisão humana"
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "componentId": "cd-ha5xg3qp2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 1252,
+                "width": 720,
+                "top": 1896,
+                "left": 25
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "1 - BITRIBUTAÇÃO SOBRE LUCROS DISTRIBUÍDOS | 54 ocorrências (18,5%) A proposta cria uma cobrança de IR sobre lucros que já foram tributados na pessoa jurídica, via IRPJ e CSLL. Para quem defende esse argumento, isso representa tributar duas vezes a mesma riqueza — uma vez na empresa, outra no sócio ao receber os dividendos. O debate é técnico e tem forte presença entre perfis com conhecimento contábil e jurídico. Postagem representativa: \"O sistema tributário brasileiro já cobra IR da empresa, por isso o IR do sócio na distribuição é isento, evitando bitributação. O PL 5889/26 basicamente institui um sistema de IRPJ + IRPF sobre a mesma riqueza.\" 2 - IMPACTO EM PEQUENOS EMPRESÁRIOS E MEI | 51 ocorrências (17,5%) A proposta é vista como medida que atinge micro e pequenos empresários, contrariando o discurso de taxar apenas os mais ricos. O argumento recorrente é que a classe média pagaria a conta no lugar dos grandes. Há confusão legítima sobre o alcance real dos textos aos optantes do Simples Nacional e aos MEIs, o que alimenta a rejeição. Postagem representativa: \"Nova proposta de tributação de 15% sobre dividendos afeta em cheio os micro e pequenos empresários. A ideia não era taxar os super ricos? Mais uma vez, a classe média vai pagar a conta!\" 3 - ALÍQUOTA PROGRESSIVA ATÉ 25% DIVIDENDOS | 44 ocorrências (15,1%) O PL 5889/2026 propõe alíquotas por faixa, de 10% a 25%, com isenção até R$ 5 mil mensais. As postagens debatem se esse modelo é mais justo do que o do PL 5854/2026, que cobra 15% desde o primeiro real. O ponto central é o desenho da tabela: até que ponto a progressividade protege os menores recebedores e onde começa a penalizar. Postagem representativa: \"O PL 5889/2026 prevê isenção para lucros e dividendos de até R$ 5 mil mensais e alíquotas progressivas que chegam a 25% para valores superiores a R$ 150 mil por mês.\" 4 - ISENÇÃO INSUFICIENTE OU MAL CALIBRADA | 38 ocorrências (13,0%) Mesmo entre quem aceita a ideia de tributar dividendos, há crítica ao valor do piso de isenção. O limite de R$ 5 mil mensais é apontado como baixo para pequenos empresários que usam o lucro como único rendimento. A comparação com o teto anterior de R$ 50 mil aparece com frequência como referência de calibragem mais adequada. Postagem representativa: \"O problema não é tributar dividendos. O problema é o piso de isenção em R$ 5 mil. Para um pequeno empresário que tira R$ 8 mil por mês da empresa, já passa da faixa. Deveria ser pelo menos R$ 20 mil.\" 5 - REJEIÇÃO DIRETA À PROPOSTA | 29 ocorrências (9,9%) Parte das postagens expressa oposição direta aos projetos, sem detalhar argumentos técnicos. O tom é de pressão a parlamentares, com pedidos de arquivamento ou rejeição. A mobilização é individual e direta, com menções a deputados e ao líder da bancada do PT. Postagem representativa: \"@uczai Não ao PL 5854/2026.\""
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "componentId": "cd-woua6jrq2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 35,
+                "width": 677,
+                "top": 1365,
+                "left": 19
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "🎯 O QUE MOBILIZOU"
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "componentId": "cd-1oua6jrq2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 121,
+                "width": 719,
+                "top": 1406,
+                "left": 25
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "A apresentação dos projetos coincidiu com um momento de pressão econômica, com dólar alto e inflação acima da meta. Isso ampliou o impacto da notícia. A ideia de taxar lucros e dividendos gerou reação rápida de pequenos empresários e investidores. Os autores apresentaram requerimentos de retirada das proposições no dia 19 de novembro."
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-fs8gd47g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 90,
+                "width": 165,
+                "top": 448,
+                "left": 25
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_hs8gd47g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_gs8gd47g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Engajamento",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_hs8gd47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_1130619538_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_gs8gd47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-is8gd47g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 177,
+                "top": 447,
+                "left": 197
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_ks8gd47g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_js8gd47g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Postagens",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_ks8gd47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1676408622_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_js8gd47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-ls8gd47g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 177,
+                "top": 447,
+                "left": 381
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_ns8gd47g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_ms8gd47g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Autores",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_ns8gd47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n938720731_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_ms8gd47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-os8gd47g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 181,
+                "top": 447,
+                "left": 564
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_qs8gd47g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_ps8gd47g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Alcance",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_qs8gd47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_744572615_",
+                    "aggregation": 6
+                  }
+                },
+                "resultTransformation": {
+                  "analyticalFunction": 0,
+                  "isRelativeToBase": false,
+                  "bypassCanvasFilters": false
+                }
+              },
+              {
+                "name": "qt_ps8gd47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "attributeConfig": {
+          "pageAttribute": {
+            "displayConfigVersion": 0,
+            "name": "Cópia de Cópia de Cópia de Cópia de Cópia de Cópia de Página sem título",
+            "height": 3239,
+            "width": 768
+          }
+        },
+        "propertyConfig": {
+          "pageProperty": {
+            "dataset": {
+              "datasetType": 1,
+              "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+            },
+            "dateDuration": {
+              "startAnchor": "20261116",
+              "endAnchor": "20261122"
+            },
+            "dateRangeDimension": "qt_zyjo4ax61d",
+            "filters": [
+              "filter423smrmk9d"
+            ],
+            "inheritFilters": true
+          }
+        },
+        "conceptDefs": []
+      },
+      "position": 0
+    },
+    {
+      "pageId": "p_ks7xr4yw1d",
+      "page": {
+        "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+        "componentConfig": [
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-675xr4yw1d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 93,
+                "width": 174,
+                "top": 254,
+                "left": 25
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_l7dbwjt51d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_tahbwjt51d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [
+                  "filterzgwsait51d"
+                ],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Engajamento Geral",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_l7dbwjt51d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_1130619538_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_tahbwjt51d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-975xr4yw1d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 93,
+                "width": 159,
+                "top": 253,
+                "left": 205
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_k79j3kt51d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_sadk3kt51d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [
+                  "filterzgwsait51d"
+                ],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Postagens",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_k79j3kt51d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1676408622_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_sadk3kt51d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-5z6xr4yw1d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 93,
+                "width": 208,
+                "top": 253,
+                "left": 535
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_mmvihkt51d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_e9zihkt51d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [
+                  "filterzgwsait51d"
+                ],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Alcance",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_mmvihkt51d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_744572615_",
+                    "aggregation": 6
+                  }
+                },
+                "resultTransformation": {
+                  "analyticalFunction": 0,
+                  "isRelativeToBase": false,
+                  "bypassCanvasFilters": false
+                }
+              },
+              {
+                "name": "qt_e9zihkt51d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "attributeConfig": {
+          "pageAttribute": {
+            "displayConfigVersion": 0,
+            "name": "Cópia de Cópia de Cópia de Página sem título",
+            "height": 1829,
+            "width": 768
+          }
+        },
+        "propertyConfig": {
+          "pageProperty": {
+            "dataset": {
+              "datasetType": 1,
+              "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+            },
+            "dateDuration": {
+              "startAnchor": "20261116",
+              "endAnchor": "20261122"
+            },
+            "dateRangeDimension": "qt_65p0qjt51d",
+            "filters": [],
+            "inheritFilters": true
+          }
+        },
+        "conceptDefs": []
+      },
+      "position": 0
+    },
+    {
+      "pageId": "p_efj7dnzx1d",
+      "page": {
+        "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+        "componentConfig": [
+          {
+            "componentId": "cd-u1gs7n8r3d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 1092,
+                "width": 721,
+                "top": 1891,
+                "left": 26
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "1 - DIAS ÚTEIS AMPLIAM DESCANSO EFETIVO | 38 ocorrências (46,3%) As férias contadas em dias corridos incluem sábados, domingos e feriados, o que reduz o tempo real de descanso para cerca de 20 a 22 dias úteis. A proposta corrige essa conta ao garantir 30 dias úteis de folga, o que equivale a aproximadamente seis semanas fora do trabalho. Postagem representativa: \"Suas férias de 30 dias são, na verdade, uns 20 dias de folga do trabalho. O resto é sábado, domingo e feriado que já seriam seus.\" 2 - CUSTO ELEVADO PARA EMPRESAS/EMPREGADORES | 10 ocorrências (12,2%) A ampliação do período de afastamento exige que as empresas reorganizem escalas e reponham a ausência dos trabalhadores por mais tempo. O argumento aparece com frequência associado ao pequeno empresário, apontado como o principal afetado pela mudança. Postagem representativa: \"Na prática, seis semanas fora por ano. Quem paga? O pequeno empresário, como sempre.\" 3 - FERIADOS E FINS DE SEMANA JÁ SÃO DIREITO | 9 ocorrências (11,0%) O repouso semanal e os feriados são direitos que o trabalhador já teria independentemente das férias. Ao incluí-los na contagem, a legislação atual absorve dias que não deveriam ser descontados do período de descanso, reduzindo o benefício real. Postagem representativa: \"O repouso semanal e os feriados são direitos autônomos, que o trabalhador teria de qualquer forma; ao absorvê-los, a lei reduz o descanso efetivo.\" 4 - PROPOSTA GARANTE IGUALDADE NO DESCANSO | 7 ocorrências (8,5%) A regra atual é desigual: quem tira férias no período de Natal descansa menos do que quem as tira em período sem feriados, mesmo tendo o mesmo direito. A contagem em dias úteis uniformiza o tempo efetivo de descanso para todos os trabalhadores. Postagem representativa: \"A distorção é também desigual: quem tira férias no período de Natal e Ano Novo descansa menos do que quem as tira em período sem feriados, embora ambos tenham o mesmo direito.\" 5 - BAIXA CHANCE DE APROVAÇÃO LEGISLATIVA | 5 ocorrências (6,1%) O projeto foi apresentado por um partido com bancada reduzida e eleva custos para o setor produtivo. Propostas com esse perfil costumam encontrar resistência no Congresso e têm tramitação lenta. O texto ainda estava na Mesa Diretora, sem relator designado. Postagem representativa: \" O PL 5858/2026 foi apresentado só em 16/11 e ainda está na Mesa Diretora da Câmara, sem relator nem comissões. Projetos de partidos minoritários que elevam custos para empresas enfrentam forte resistência e raramente avançam rápido.\""
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-0pdedyp51d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 50,
+                "width": 190,
+                "top": 233,
+                "left": 40
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_bcrudedk2d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [
+                  {
+                    "sortDir": 1,
+                    "sortColumn": "qt_2pdedyp51d"
+                  }
+                ],
+                "dateRangeDimension": "qt_1yvudedk2d",
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Visão geral de Semanal Monitora - Relatório",
+                    "chartTitleAutoGenerateText": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_2pdedyp51d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "datastudio_record_count_system_field_id_98323387"
+                  }
+                }
+              },
+              {
+                "name": "qt_bcrudedk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_2433849_"
+                  }
+                }
+              },
+              {
+                "name": "qt_1yvudedk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "componentId": "cd-4rs30lck2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 56,
+                "width": 723,
+                "top": 1519,
+                "left": 26
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "📢 O QUE DIZEM 82 postagens | Análise das postagens por IA com supervisão humana"
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "componentId": "cd-4r570oqq2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 35,
+                "width": 677,
+                "top": 1327,
+                "left": 19
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "🎯 O QUE MOBILIZOU"
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "componentId": "cd-lg9zmpqq2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 123,
+                "width": 719,
+                "top": 1364,
+                "left": 25
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "O debate foi impulsionado pela apresentação do projeto logo após a aprovação do fim da escala 6x1. O tema caiu em um momento em que os direitos trabalhistas já estavam em destaque nas redes. A ideia de ter mais dias reais de descanso ressoou de forma imediata entre trabalhadores e veículos de comunicação, o que acelerou a repercussão."
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-jkv2u37g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 90,
+                "width": 165,
+                "top": 465,
+                "left": 25
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_lkv2u37g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_kkv2u37g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Engajamento",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_lkv2u37g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_1130619538_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_kkv2u37g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-mkv2u37g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 177,
+                "top": 464,
+                "left": 197
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_okv2u37g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_nkv2u37g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Postagens",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_okv2u37g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1676408622_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_nkv2u37g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-pkv2u37g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 177,
+                "top": 464,
+                "left": 381
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_rkv2u37g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_qkv2u37g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Autores",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_rkv2u37g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n938720731_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_qkv2u37g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-skv2u37g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 181,
+                "top": 464,
+                "left": 564
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_ukv2u37g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_tkv2u37g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Alcance",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_ukv2u37g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_744572615_",
+                    "aggregation": 6
+                  }
+                },
+                "resultTransformation": {
+                  "analyticalFunction": 0,
+                  "isRelativeToBase": false,
+                  "bypassCanvasFilters": false
+                }
+              },
+              {
+                "name": "qt_tkv2u37g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-au1tk1if7d",
+            "type": "simple-table",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 39,
+                "width": 718,
+                "top": 282,
+                "left": 27
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_cu1tk1if7d"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "row": 1,
+                "sort": [
+                  {
+                    "sortDir": 1,
+                    "sortColumn": "qt_cu1tk1if7d"
+                  }
+                ],
+                "dateRangeDimension": "qt_bu1tk1if7d",
+                "filters": [],
+                "inheritFilters": true
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_cu1tk1if7d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_2079193502_"
+                  }
+                }
+              },
+              {
+                "name": "qt_bu1tk1if7d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "attributeConfig": {
+          "pageAttribute": {
+            "displayConfigVersion": 0,
+            "name": "Cópia de Cópia de Cópia de Cópia de Página sem título",
+            "height": 3076,
+            "width": 768
+          }
+        },
+        "propertyConfig": {
+          "pageProperty": {
+            "dataset": {
+              "datasetType": 1,
+              "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+            },
+            "dateDuration": {
+              "startAnchor": "20261116",
+              "endAnchor": "20261122"
+            },
+            "dateRangeDimension": "qt_zyjo4ax61d",
+            "filters": [
+              "filterksr0apmk9d"
+            ],
+            "inheritFilters": true
+          }
+        },
+        "conceptDefs": []
+      },
+      "position": 0
+    },
+    {
+      "pageId": "p_hzblo3qp2d",
+      "page": {
+        "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+        "componentConfig": [
+          {
+            "componentId": "cd-kyblo3qp2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 1117,
+                "width": 720,
+                "top": 1871,
+                "left": 24
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "1 - APOIO DIRETO À PROPOSTA | 387 ocorrências (40,9%) A maioria das manifestações apoia o projeto sem apresentar justificativa específica. O apoio se expressa por meio de emojis de aplauso, palavras de aprovação e frases curtas de concordância. O volume expressivo indica identificação imediata da população com a proposta, ainda que sem aprofundamento nos critérios do texto legal. Postagem representativa: \"Até que enfim uma proposta boa.\" 2 - PRIORIDADE DO BÁSICO SOBRE SHOWS | 198 ocorrências (20,9%) Parte relevante dos cidadãos defende que saúde, educação e saneamento devem ser atendidos antes de qualquer gasto público com shows. O argumento central é que recursos escassos não deveriam financiar entretenimento enquanto a população enfrenta carências em serviços essenciais. Postagem representativa: \"Não tinha que ter nem carnaval, dinheiro público gasto com festa e gente morrendo em hospitais por falta de atendimento e remédios, sistema de educação em situação precária.\" 3 - SHOWS PÚBLICOS COMO DESVIO/CORRUPÇÃO | 97 ocorrências (10,3%) Um grupo significativo associa a contratação de shows com recursos públicos a práticas de corrupção, superfaturamento e desvio de verbas. Esses cidadãos enxergam o projeto como instrumento de combate a irregularidades e não apenas como medida de priorização de gastos. Postagem representativa: \"Nada mais justo, muitas das vezes esses shows são lavagem de dinheiro ou desvio de verba.\" 4 - CRITÉRIOS EXCESSIVOS IMPEDEM APLICAÇÃO | 68 ocorrências (7,2%) Há críticas relevantes à viabilidade prática do projeto. O argumento é que as cinco metas simultâneas são tão rigorosas que quase nenhum município brasileiro conseguiria cumpri-las, tornando o projeto de difícil aplicação. Parte desse grupo também alerta para o risco de manipulação dos indicadores. Postagem representativa: \"Li o projeto ontem. Pede simultaneamente nota municipal de 7,0 e água/esgoto 90%. Nenhuma cidade do interior de São Paulo tem isso. Imagine do meu Estado (Pará). Ou seja, se passar, vão diminuir o índice.\" 5 - RESTRIÇÃO A ARTISTAS VIOLA LIBERDADE | 41 ocorrências (4,3%) Uma parcela dos cidadãos questiona a cláusula que impede artistas com manifestações políticas nos últimos cinco anos de serem contratados pelo poder público. O argumento é que essa regra limita o direito de expressão e pode ser usada de forma seletiva ou inconstitucional. Postagem representativa: \"E caso o artista tenha exercido seu direito a se manifestar politicamente!\""
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-o5alo3qp2d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 50,
+                "width": 188,
+                "top": 233,
+                "left": 42
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_bcrudedk2d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [
+                  {
+                    "sortDir": 1,
+                    "sortColumn": "qt_2pdedyp51d"
+                  }
+                ],
+                "dateRangeDimension": "qt_1yvudedk2d",
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Visão geral de Semanal Monitora - Relatório",
+                    "chartTitleAutoGenerateText": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_2pdedyp51d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "datastudio_record_count_system_field_id_98323387"
+                  }
+                }
+              },
+              {
+                "name": "qt_bcrudedk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_2433849_"
+                  }
+                }
+              },
+              {
+                "name": "qt_1yvudedk2d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "componentId": "cd-hyblo3qp2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 56,
+                "width": 722,
+                "top": 1527,
+                "left": 21
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "📢 O QUE DIZEM 25 posts + 921 comentários | Análise das postagens por IA com supervisão humana"
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "componentId": "cd-e88c8rrq2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 35,
+                "width": 677,
+                "top": 1337,
+                "left": 19
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "🎯 O QUE MOBILIZOU"
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "componentId": "cd-j88c8rrq2d",
+            "type": "simple-description",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 132,
+                "width": 719,
+                "top": 1375,
+                "left": 25
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "descriptionProperty": {
+                  "text": "A mobilização foi marcada pelo apoio à proposta e pela cobrança de prioridade para serviços essenciais, como saúde, educação e saneamento, em vez de gastos com shows. Também ganharam espaço denúncias de possíveis desvios de recursos públicos e críticas às exigências previstas, consideradas difíceis de cumprir por parte dos participantes."
+                }
+              }
+            },
+            "conceptDefs": []
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-udefy47g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 90,
+                "width": 165,
+                "top": 486,
+                "left": 25
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_wdefy47g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_vdefy47g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Engajamento",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_wdefy47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_1130619538_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_vdefy47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-xdefy47g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 177,
+                "top": 485,
+                "left": 197
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_zdefy47g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_ydefy47g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Postagens",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_zdefy47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1676408622_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_ydefy47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-0defy47g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 177,
+                "top": 485,
+                "left": 381
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_2defy47g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_1defy47g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Autores",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_2defy47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n938720731_",
+                    "aggregation": 6
+                  }
+                }
+              },
+              {
+                "name": "qt_1defy47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-3defy47g3d",
+            "type": "kpi-metric",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 91,
+                "width": 181,
+                "top": 485,
+                "left": 564
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    },
+                    {
+                      "key": "sparkline",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_5defy47g3d"
+                        ]
+                      }
+                    },
+                    {
+                      "key": "target",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "sort": [],
+                "dateRangeDimension": "qt_4defy47g3d",
+                "compareDateDuration": {
+                  "anchorType": 1,
+                  "config": {
+                    "startOffsetUnit": 9,
+                    "startOffset": 1,
+                    "endOffsetUnit": 9,
+                    "endOffset": 1
+                  }
+                },
+                "filters": [],
+                "inheritFilters": true,
+                "kpiMetricProperty": {
+                  "chartTitleProperty": {
+                    "chartTitleText": "Alcance",
+                    "chartTitleTextAlignment": 2,
+                    "chartTitleColor": {
+                      "color": "#434343",
+                      "opacity": 1
+                    },
+                    "chartTitleFontSize": 14,
+                    "chartTitleBold": true,
+                    "chartTitleShowTitle": true
+                  }
+                }
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_5defy47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_744572615_",
+                    "aggregation": 6
+                  }
+                },
+                "resultTransformation": {
+                  "analyticalFunction": 0,
+                  "isRelativeToBase": false,
+                  "bypassCanvasFilters": false
+                }
+              },
+              {
+                "name": "qt_4defy47g3d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+            "componentId": "cd-00smaxtc9d",
+            "type": "simple-table",
+            "componentConfig": [],
+            "attributeConfig": {
+              "componentAttribute": {
+                "height": 48,
+                "width": 718,
+                "top": 296,
+                "left": 26
+              }
+            },
+            "propertyConfig": {
+              "componentProperty": {
+                "dataset": {
+                  "datasetType": 1,
+                  "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+                },
+                "dimensions": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": [
+                          "qt_20smaxtc9d"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "metrics": {
+                  "labeledConcepts": [
+                    {
+                      "key": "primary",
+                      "value": {
+                        "conceptNames": []
+                      }
+                    }
+                  ]
+                },
+                "row": 1,
+                "sort": [
+                  {
+                    "sortDir": 1,
+                    "sortColumn": "qt_20smaxtc9d"
+                  }
+                ],
+                "dateRangeDimension": "qt_10smaxtc9d",
+                "filters": [],
+                "inheritFilters": true
+              }
+            },
+            "conceptDefs": [
+              {
+                "name": "qt_20smaxtc9d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_2079193502_"
+                  }
+                }
+              },
+              {
+                "name": "qt_10smaxtc9d",
+                "namespace": "t0",
+                "queryTimeTransformation": {
+                  "dataTransformation": {
+                    "sourceFieldName": "_n1621481318_"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "attributeConfig": {
+          "pageAttribute": {
+            "displayConfigVersion": 0,
+            "name": "Cópia de Cópia de Cópia de Cópia de Cópia de Cópia de Cópia de Página sem título",
+            "height": 3080,
+            "width": 768
+          }
+        },
+        "propertyConfig": {
+          "pageProperty": {
+            "dataset": {
+              "datasetType": 1,
+              "datasetId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a"
+            },
+            "dateDuration": {
+              "startAnchor": "20261116",
+              "endAnchor": "20261122"
+            },
+            "dateRangeDimension": "qt_zyjo4ax61d",
+            "filters": [
+              "filterzvwtvnnk9d"
+            ],
+            "inheritFilters": true
+          }
+        },
+        "conceptDefs": []
+      },
+      "position": 0
+    }
+  ],
+  "report": {
+    "propertyConfig": {
+      "reportProperty": {
+        "globalObjectPosition": 2,
+        "themeConfig": "themevn6w1xg40d",
+        "coordinatedColoring": 3,
+        "filters": []
+      }
+    },
+    "conceptDefs": [],
+    "resource": {
+      "filter": {
+        "entry": [
+          {
+            "key": "filterzgwsait51d",
+            "value": {
+              "name": "Origem",
+              "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+              "filterDefinition": {
+                "filterExpression": {
+                  "include": true,
+                  "conceptType": 0,
+                  "concept": {
+                    "ns": "t0",
+                    "name": "qt_o4gd3ht51d"
+                  },
+                  "filterConditionType": "EQ",
+                  "stringValues": [
+                    "Origem"
+                  ],
+                  "numberValues": [],
+                  "queryTimeTransformation": {
+                    "dataTransformation": {
+                      "sourceFieldName": "_n725155565_"
+                    }
+                  }
+                }
+              },
+              "version": 3
+            }
+          },
+          {
+            "key": "filterbmpewlmk9d",
+            "value": {
+              "name": "PLP 299/2026",
+              "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+              "filterDefinition": {
+                "filterExpression": {
+                  "include": true,
+                  "conceptType": 0,
+                  "concept": {
+                    "ns": "t0",
+                    "name": "qt_xfdfolmk9d"
+                  },
+                  "filterConditionType": "EQ",
+                  "stringValues": [
+                    "PLP 299/2026"
+                  ],
+                  "numberValues": [],
+                  "queryTimeTransformation": {
+                    "dataTransformation": {
+                      "sourceFieldName": "_2433849_"
+                    }
+                  }
+                }
+              },
+              "version": 3
+            }
+          },
+          {
+            "key": "filterksr0apmk9d",
+            "value": {
+              "name": "PL 5858/2026",
+              "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+              "filterDefinition": {
+                "filterExpression": {
+                  "include": true,
+                  "conceptType": 0,
+                  "concept": {
+                    "ns": "t0",
+                    "name": "qt_ke9b6omk9d"
+                  },
+                  "filterConditionType": "EQ",
+                  "stringValues": [
+                    "PL 5858/2026"
+                  ],
+                  "numberValues": [],
+                  "queryTimeTransformation": {
+                    "dataTransformation": {
+                      "sourceFieldName": "_2433849_"
+                    }
+                  }
+                }
+              },
+              "version": 3
+            }
+          },
+          {
+            "key": "filter423smrmk9d",
+            "value": {
+              "name": "Imposto sobre Lucros e Dividendos",
+              "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+              "filterDefinition": {
+                "filterExpression": {
+                  "include": true,
+                  "conceptType": 0,
+                  "concept": {
+                    "ns": "t0",
+                    "name": "qt_44u0grmk9d"
+                  },
+                  "filterConditionType": "EQ",
+                  "stringValues": [
+                    "Imposto sobre Lucros e Dividendos"
+                  ],
+                  "numberValues": [],
+                  "queryTimeTransformation": {
+                    "dataTransformation": {
+                      "sourceFieldName": "_2433849_"
+                    }
+                  }
+                }
+              },
+              "version": 3
+            }
+          },
+          {
+            "key": "filtervkf1nink9d",
+            "value": {
+              "name": "Imposto sobre Grandes Fortunas",
+              "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+              "filterDefinition": {
+                "filterExpression": {
+                  "include": true,
+                  "conceptType": 0,
+                  "concept": {
+                    "ns": "t0",
+                    "name": "qt_bdp4hink9d"
+                  },
+                  "filterConditionType": "EQ",
+                  "stringValues": [
+                    "Imposto sobre Grandes Fortunas"
+                  ],
+                  "numberValues": [],
+                  "queryTimeTransformation": {
+                    "dataTransformation": {
+                      "sourceFieldName": "_2433849_"
+                    }
+                  }
+                }
+              },
+              "version": 3
+            }
+          },
+          {
+            "key": "filterzvwtvnnk9d",
+            "value": {
+              "name": "PL 5870/2026",
+              "datasourceId": "a9839f8a-db0f-4c59-b8e5-c8309462d56a",
+              "filterDefinition": {
+                "filterExpression": {
+                  "include": true,
+                  "conceptType": 0,
+                  "concept": {
+                    "ns": "t0",
+                    "name": "qt_jnb3qnnk9d"
+                  },
+                  "filterConditionType": "EQ",
+                  "stringValues": [
+                    "PL 5870/2026"
+                  ],
+                  "numberValues": [],
+                  "queryTimeTransformation": {
+                    "dataTransformation": {
+                      "sourceFieldName": "_2433849_"
+                    }
+                  }
+                }
+              },
+              "version": 3
+            }
+          }
+        ]
+      }
+    }
+  },
+  "navigationInfo": {
+    "navItems": [
+      {
+        "page": {
+          "pageId": "p_ks7xr4yw1d",
+          "displayName": "Analítico"
+        }
+      },
+      {
+        "page": {
+          "pageId": "p_efnfprqp2d",
+          "displayName": "Projeto1"
+        }
+      },
+      {
+        "page": {
+          "pageId": "p_efj7dnzx1d",
+          "displayName": "Projeto2"
+        }
+      },
+      {
+        "page": {
+          "pageId": "p_625xg3qp2d",
+          "displayName": "Projeto3"
+        }
+      },
+      {
+        "page": {
+          "pageId": "p_idzy03qp2d",
+          "displayName": "Projeto4"
+        }
+      },
+      {
+        "page": {
+          "pageId": "p_hzblo3qp2d",
+          "displayName": "Projeto5"
+        }
+      }
+    ]
+  }
+}

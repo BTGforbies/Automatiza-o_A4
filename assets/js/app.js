@@ -1,6 +1,6 @@
-import { readPdf, imageData } from './pdf-reader.js';
-import { normalizeReport, safeReportUrl } from './report-model.js?v=4';
-import { extractReport } from './report-parser.js?v=3';
+import { normalizeReport } from './report-model.js?v=4';
+import { readReportLink, reportLink } from './report-source.js?v=5';
+import { generateQrCode } from './qr-code.js?v=5';
 import { renderReport } from './report-renderer.js?v=4';
 import { downloadReportPdf, reportFilename } from './pdf-download.js?v=3';
 import { generateNarratives } from './report-narratives.js?v=4';
@@ -203,32 +203,21 @@ $('generator-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const withoutPreview = event.submitter?.dataset.mode === 'direct';
   run(async () => {
-    const source = $('source').files[0], qr = $('qr').files[0];
-    reportUrl = safeReportUrl($('url').value.trim());
-    if (!source || !qr || !reportUrl) throw new Error('Informe o PDF, a imagem do QR code e um link http ou https.');
-    if (!/\.pdf$/i.test(source.name) && source.type !== 'application/pdf') throw new Error('Selecione um PDF de origem.');
-    if (!['image/png', 'image/jpeg'].includes(qr.type)) throw new Error('Selecione um QR code em PNG ou JPEG.');
-    status('Lendo os dados das propostas…');
-    const [pages, image] = await Promise.all([readPdf(source), imageData(qr)]);
-    qrData = image;
-    const report = normalizeReport(extractReport(pages));
+    const url = reportLink($('url').value);
+    $('source-status').hidden = true;
+    status('Consultando o painel e lendo os dados das propostas…');
+    const imported = await readReportLink(url);
+    const image = generateQrCode(url);
+    const report = normalizeReport(imported.report);
     const generated = await generateNarratives(report);
+    reportUrl = url;
+    qrData = image;
     openEditor({ ...report, ...generated });
+    $('source-status').textContent = `Dados lidos de ${imported.source.title || 'Câmara nas Redes'}. QR code gerado automaticamente para o link informado.`;
+    $('source-status').hidden = false;
     if (withoutPreview) await saveReport(true); else await showPreview();
   });
 });
-
-$('load-example').addEventListener('click', () => run(async () => {
-  const response = await fetch('assets/data/example-report.json');
-  if (!response.ok) throw new Error('Não foi possível abrir os dados do modelo.');
-  qrData = new URL('../data/example-qr.png?v=2', import.meta.url).href;
-  reportUrl = 'https://cd.leg.br/CDRedes1_Semana47';
-  const report = normalizeReport(await response.json());
-  const generated = await generateNarratives(report);
-  openEditor({ ...report, ...generated });
-  $('editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  status('Dados do modelo carregados com novos textos de destaques. Escolha visualizar ou salvar diretamente.', 'ok');
-}));
 
 $('editor-form').addEventListener('submit', (event) => {
   event.preventDefault();

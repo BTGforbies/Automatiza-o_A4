@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import threading
+import base64
 import pymupdf
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -16,7 +17,30 @@ from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1]
 output = root / 'output' / 'pdf'
 output.mkdir(parents=True, exist_ok=True)
-handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root))
+report_url = 'https://cd.leg.br/CDRedes1_Semana47'
+source_fixture = json.loads((root / 'assets/data/example-report.json').read_text(encoding='utf-8'))
+class TestHandler(http.server.SimpleHTTPRequestHandler):
+    def do_POST(self):
+        if self.path != '/api/scrape':
+            self.send_error(404)
+            return
+        request = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+        if 'indisponivel' in request['url']:
+            self.send_response(502)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
+            self.wfile.write(json.dumps({'error': 'Painel indisponível para leitura.'}).encode())
+            return
+        data = json.loads(json.dumps(source_fixture))
+        data['evolution'] = 'EVOLUCAO ORIGINAL NAO COPIAR'
+        data['panorama'] = 'PANORAMA ORIGINAL NAO COPIAR'
+        if 'queda=1' in request['url']:
+            data['growth'] = '-12,5%'
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json')
+        self.end_headers()
+        self.wfile.write(json.dumps({'report': data, 'source': {'url': request['url'], 'title': 'Câmara nas Redes | 47ª Semana'}}).encode())
+handler = functools.partial(TestHandler, directory=str(root))
 server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{server.server_port}'
@@ -48,9 +72,10 @@ with sync_playwright() as playwright:
     # Exercise the actual editor and preview using the same UI that the user uses.
     page.emulate_media(media='screen')
     page.goto(base + '/index.html')
-    page.get_by_role('button', name='Testar com dados do modelo').click()
-    page.locator('#editor').wait_for(state='visible')
-    page.locator('#render').click()
+    assert page.locator('#load-example, #source, #qr, input[type=file]').count() == 0
+    assert page.get_by_role('button', name='Testar com dados do modelo').count() == 0
+    page.locator('#url').fill(report_url)
+    page.locator('#generate').click()
     page.wait_for_function("!document.getElementById('print').disabled")
     assert page.locator('#output .report-page').count() == 4
     assert 'concentrou a maior participação' in page.locator('.report-evolution .report-section-copy').inner_text()
@@ -79,7 +104,11 @@ with sync_playwright() as playwright:
     edition = page.locator('.report-edition').first
     assert edition.evaluate("node => getComputedStyle(node).backgroundColor") == 'rgba(0, 0, 0, 0)'
     assert edition.bounding_box()['width'] < page.locator('.report-header').first.bounding_box()['width'] * .4
-    qr = Image.open(root / 'assets/data/example-qr.png').convert('RGB')
+    qr_data = page.locator('.report-qr img').first.get_attribute('src')
+    assert qr_data.startswith('data:image/png;base64,')
+    qr_path = output / 'qr-gerado-pelo-link.png'
+    qr_path.write_bytes(base64.b64decode(qr_data.split(',')[1]))
+    qr = Image.open(qr_path).convert('RGB')
     assert all(qr.getpixel(point) == (255, 255, 255) for point in [(0,0), (qr.width-1,0), (0,qr.height-1), (qr.width-1,qr.height-1)])
     page.locator('.report-header').first.screenshot(path=str(output / 'cabecalho-corrigido.png'))
     assert page.locator('#download-actions').is_visible()
@@ -138,15 +167,14 @@ with sync_playwright() as playwright:
 
     # The second route downloads without ever opening the visible preview.
     page.goto(base + '/index.html')
-    page.locator('#load-example').click()
-    page.locator('#editor').wait_for(state='visible')
-    page.locator('.data-review summary').click()
-    page.locator('[data-key="growth"]').fill('-12,5%')
+    page.locator('#url').fill(report_url + '?queda=1')
+    page.evaluate("() => { window.previewOpened = false; new MutationObserver(() => { if (!document.getElementById('output').hidden) window.previewOpened = true; }).observe(document.getElementById('output'), {attributes:true, attributeFilter:['hidden']}); }")
     with page.expect_download(timeout=60000) as direct_info:
-        page.locator('#save-no-preview').click()
+        page.locator('#save-direct').click()
     direct_info.value.save_as(str(output / 'relatorio-sem-visualizar.pdf'))
     page.wait_for_function("!document.getElementById('save-no-preview').disabled")
     assert page.locator('#output').is_hidden()
+    assert not page.evaluate('window.previewOpened')
     assert not page.locator('#output .report-page').count()
     assert not page.locator('#export-stage .report-page').count()
     assert 'PL 5870/2026' in page.locator('[data-key="panorama"]').input_value()
@@ -155,27 +183,21 @@ with sync_playwright() as playwright:
     assert len(direct[0].get_images()) > 0
     direct.close()
 
-    # Upload flow: original overview prose is not used as generated text.
-    fixture = pymupdf.open()
-    pages = ['12ª Semana\n1 de janeiro de 2026\n7 de janeiro de 2026\n-15,2%\nO engajamento diminuiu.\nEVOLUCAO ORIGINAL NAO COPIAR\nPANORAMA ORIGINAL NAO COPIAR',
-             'Engajamento Geral 100.000\nPostagens 1.000\nAlcance 200.000']
-    pages += [f'PL {i+1}/2026\nPROPOSTAS\nEngajamento {10000-i*1000}\nPostagens 100\nAutores 100\nAlcance 50.000\nO QUE MOBILIZOU\nA proposta gerou debate sobre os critérios da medida.\n1 - Argumento da proposta | 100 ocorrências (30,0%)' for i in range(5)]
-    for text in pages:
-        fixture.new_page().insert_text((40, 50), text, fontsize=12)
-    source = output / 'fixture-upload.pdf'
-    fixture.save(source)
-    fixture.close()
-    page.goto(base + '/index.html')
-    page.locator('#source').set_input_files(source)
-    page.locator('#qr').set_input_files(root / 'assets/data/example-qr.png')
-    page.locator('#url').fill('https://example.com/relatorio')
-    page.locator('#generate').click()
-    page.wait_for_function("!document.getElementById('print').disabled", timeout=45000)
+    # The URL import excludes old overview prose and still allows opening the editor.
+    page.locator('#render').click()
+    page.wait_for_function("!document.getElementById('print').disabled")
     assert page.locator('.report-growth-symbol.negative').count() == 1
-    assert 'queda de 15,2%' in page.locator('.report-evolution .report-section-copy').inner_text()
+    assert 'queda de 12,5%' in page.locator('.report-evolution .report-section-copy').inner_text()
     assert 'ORIGINAL NAO COPIAR' not in page.locator('#output').inner_text()
+    # A failed read is shown explicitly; no example data or report are opened.
+    page.goto(base + '/index.html')
+    page.locator('#url').fill('https://cd.leg.br/indisponivel')
+    page.locator('#generate').click()
+    page.wait_for_function("document.getElementById('status').classList.contains('error')")
+    assert 'indisponível' in page.locator('#status').inner_text()
+    assert page.locator('#editor').is_hidden()
     assert not errors, errors
-    results['application'] = {'exampleLoaded': True, 'newNarratives': True, 'inlineEditing': True, 'coverLimitsEnforced': True, 'overviewStaysOnFirstPage': True, 'manualCorrectionsPreserved': True, 'negativeArrowRed': True, 'saveWithoutPreview': True, 'uploadFlow': True, 'headerUncovered': True, 'qrCornersClean': True, 'downloadAtEnd': True, 'automaticDownload': download.suggested_filename, 'downloadPages': 4, 'printDialogOpened': False, 'browserErrors': errors}
+    results['application'] = {'urlImport': True, 'exampleButtonRemoved': True, 'automaticQr': True, 'failedReadWithoutFallback': True, 'newNarratives': True, 'inlineEditing': True, 'coverLimitsEnforced': True, 'overviewStaysOnFirstPage': True, 'manualCorrectionsPreserved': True, 'negativeArrowRed': True, 'saveWithoutPreview': True, 'headerUncovered': True, 'qrCornersClean': True, 'downloadAtEnd': True, 'automaticDownload': download.suggested_filename, 'downloadPages': 4, 'printDialogOpened': False, 'browserErrors': errors}
     print(json.dumps(results, ensure_ascii=False, indent=2))
     (output / 'checks.json').write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')
     browser.close()

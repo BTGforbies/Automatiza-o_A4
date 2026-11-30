@@ -1,0 +1,1871 @@
+{
+  "cd-675xr4yw1d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_l7dbwjt51d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    4851199
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_l7dbwjt51d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    2799942
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-975xr4yw1d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_k79j3kt51d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    56555
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_k79j3kt51d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    37354
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-5z6xr4yw1d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_mmvihkt51d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    259243153
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_mmvihkt51d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    117899704
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-7hu7orqp2d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_bcrudedk2d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "stringColumn": {
+                  "values": [
+                    "PLP 299/2026"
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-dmiy1d748d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_fmiy1d748d"
+              }
+            ],
+            "totalCount": 2,
+            "column": [
+              {
+                "nullIndex": [],
+                "stringColumn": {
+                  "values": [
+                    "Amplia instrumentos federais de gestão econômica."
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-1iu7orqp2d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_g52d68bk2d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    2243294
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_g52d68bk2d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-2iu7orqp2d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_j52d68bk2d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    24368
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_j52d68bk2d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-vav7orqp2d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_m52d68bk2d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    16513
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_m52d68bk2d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-wav7orqp2d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_p52d68bk2d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    120899039
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_p52d68bk2d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-0pdedyp51d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_bcrudedk2d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "stringColumn": {
+                  "values": [
+                    "PL 5858/2026"
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-au1tk1if7d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_cu1tk1if7d"
+              }
+            ],
+            "totalCount": 2,
+            "column": [
+              {
+                "nullIndex": [],
+                "stringColumn": {
+                  "values": [
+                    "Determina o cálculo das férias anuais em dias úteis."
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-jkv2u37g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_lkv2u37g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    913835
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_lkv2u37g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-mkv2u37g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_okv2u37g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    3802
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_okv2u37g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-pkv2u37g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_rkv2u37g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    3676
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_rkv2u37g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-skv2u37g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_ukv2u37g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    21651532
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_ukv2u37g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-lh4xg3qp2d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_bcrudedk2d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "stringColumn": {
+                  "values": [
+                    "Imposto sobre Lucros e Dividendos"
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-sh4xg3qp2d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_vln0436l2d"
+              }
+            ],
+            "totalCount": 2,
+            "column": [
+              {
+                "nullIndex": [],
+                "stringColumn": {
+                  "values": [
+                    "Regulamenta a tributação do Imposto de Renda sobre lucros e dividendos distribuídos por empresas."
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-fs8gd47g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_hs8gd47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    561263
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_hs8gd47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-is8gd47g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_ks8gd47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    5592
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_ks8gd47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-ls8gd47g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_ns8gd47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    4694
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_ns8gd47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-os8gd47g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_qs8gd47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    50115675
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_qs8gd47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-pjyy03qp2d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_bcrudedk2d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "stringColumn": {
+                  "values": [
+                    "Imposto sobre Grandes Fortunas"
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-wjyy03qp2d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_vln0436l2d"
+              }
+            ],
+            "totalCount": 2,
+            "column": [
+              {
+                "nullIndex": [],
+                "stringColumn": {
+                  "values": [
+                    "Institui o Imposto sobre Grandes Fortunas."
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-nhxyo47g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_phxyo47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    317377
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_phxyo47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-qhxyo47g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_shxyo47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    5224
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_shxyo47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-thxyo47g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_vhxyo47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    4545
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_vhxyo47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-whxyo47g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_yhxyo47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    18570258
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_yhxyo47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-o5alo3qp2d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_bcrudedk2d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "stringColumn": {
+                  "values": [
+                    "PL 5870/2026"
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-00smaxtc9d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_20smaxtc9d"
+              }
+            ],
+            "totalCount": 2,
+            "column": [
+              {
+                "nullIndex": [],
+                "stringColumn": {
+                  "values": [
+                    "Regulamenta a contratação de artistas pelo poder público."
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-udefy47g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_wdefy47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    236331
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_wdefy47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-xdefy47g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_zdefy47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    1089
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_zdefy47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-0defy47g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_2defy47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    1000
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_2defy47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  },
+  "cd-3defy47g3d": {
+    "dataSubset": [
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_5defy47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [],
+                "doubleColumn": {
+                  "values": [
+                    8179509
+                  ]
+                }
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": false,
+        "isTotals": false
+      },
+      {
+        "dataset": {
+          "tableDataset": {
+            "columnInfo": [
+              {
+                "ns": "t0",
+                "name": "qt_5defy47g3d"
+              }
+            ],
+            "column": [
+              {
+                "nullIndex": [
+                  0
+                ]
+              }
+            ],
+            "size": 1,
+            "metadata": {
+              "columnMetadata": [
+                {
+                  "imageContainsDynamicData": false
+                }
+              ]
+            }
+          }
+        },
+        "isCompare": true,
+        "isTotals": false
+      }
+    ]
+  }
+}
