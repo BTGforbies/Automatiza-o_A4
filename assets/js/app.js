@@ -6,9 +6,11 @@ import { downloadReportPdf, reportFilename } from './pdf-download.js?v=3';
 import { generateNarratives } from './report-narratives.js?v=4';
 import { attachReportEditing, setReportField } from './report-editing.js?v=4';
 import { COVER_TEXT_LIMITS, limitCoverText } from './cover-text.js';
+import { historyKey, useHistoryKey, listHistory, getHistoryReport, saveHistoryReport, deleteHistoryReport } from './report-history.js';
 
 const $ = id => document.getElementById(id);
 let currentReport, previewReport, qrData = '', reportUrl = '', busy = false, previewDirty = false;
+let historyId = null;
 let narrativeInputsDirty = false;
 const manualNarratives = new Set();
 
@@ -24,6 +26,38 @@ function updateControls() {
   $('apply-preview').disabled = busy || !previewReport || !previewDirty;
   $('output').setAttribute('aria-busy', String(busy));
   $('output').querySelectorAll('[data-field]').forEach(node => { node.contentEditable = busy ? 'false' : 'plaintext-only'; });
+  $('history').querySelectorAll('button').forEach(node => { node.disabled = busy; });
+}
+
+function historyStatus(message, type = '') {
+  $('history-status').textContent = message;
+  $('history-status').className = 'hint ' + type;
+}
+
+async function refreshHistory() {
+  const reports = await listHistory();
+  const list = $('history-list'); list.replaceChildren();
+  if (!reports.length) { historyStatus('Ainda não há relatórios salvos.'); return; }
+  historyStatus(`${reports.length} ${reports.length === 1 ? 'relatório salvo' : 'relatórios salvos'}.`);
+  for (const item of reports) {
+    const row = document.createElement('article'); row.className = 'history-item';
+    const info = document.createElement('div'); info.className = 'history-info';
+    const title = document.createElement('strong'); title.textContent = `${item.week} · ${item.period}`;
+    const details = document.createElement('span');
+    details.textContent = `Atualizado em ${new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(item.updatedAt))} · ${item.url}`;
+    info.append(title, details);
+    const actions = document.createElement('div'); actions.className = 'history-buttons';
+    const edit = document.createElement('button'); edit.type = 'button'; edit.textContent = 'Abrir e editar'; edit.dataset.historyEdit = item.id;
+    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'delete'; remove.textContent = 'Excluir'; remove.dataset.historyDelete = item.id;
+    actions.append(edit, remove); row.append(info, actions); list.append(row);
+  }
+  updateControls();
+}
+
+async function persistHistory(report) {
+  const saved = await saveHistoryReport(historyId, reportUrl, report);
+  historyId = saved.id;
+  await refreshHistory().catch(error => historyStatus(error.message, 'error'));
 }
 
 async function run(action) {
@@ -152,7 +186,7 @@ function validateInlineEdits() {
   if (invalid) throw new Error(invalid.dataset.editError || 'Corrija o campo destacado antes de salvar.');
 }
 
-async function showPreview(scroll = true) {
+async function showPreview(scroll = true, save = true) {
   validateInlineEdits();
   const input = await ensureNarratives();
   $('output').hidden = false;
@@ -166,8 +200,9 @@ async function showPreview(scroll = true) {
     ? `${coverAdjustments.map(item => item.label).join(' e ')} ajustado ao espaço da linha vertical. Revise os textos antes de salvar.`
     : 'Clique nos textos e números do A4 para corrigir. Evolução e Panorama têm limites fixos. O texto inicial e a metodologia são fixos.';
   $('download-status').textContent = 'As correções feitas no relatório serão incluídas no PDF.';
+  if (save) await persistHistory(report);
   if (scroll) $('preview-actions').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  status('Prévia pronta. Corrija diretamente no A4 e salve o relatório.', 'ok');
+  status('Prévia pronta e salva no histórico. Corrija diretamente no A4 ou baixe o PDF.', 'ok');
 }
 
 async function saveReport(withoutPreview = false) {
@@ -183,6 +218,7 @@ async function saveReport(withoutPreview = false) {
       const rendered = await renderReport(target, report, { qrData, url: reportUrl, summarizeCover });
       report = rendered.report;
       for (const field of Object.keys(COVER_TEXT_LIMITS)) syncField(field, report[field]);
+      await persistHistory(report);
     } else {
       if (previewDirty) await showPreview(false);
       report = previewReport;
@@ -194,7 +230,7 @@ async function saveReport(withoutPreview = false) {
         status(message); $('download-status').textContent = message;
       }
     });
-    const message = 'Download iniciado. Confira o arquivo na pasta de downloads.';
+    const message = 'Download iniciado. O relatório também está no histórico.';
     status(message, 'ok'); $('download-status').textContent = message;
   } finally { $('export-stage').replaceChildren(); }
 }
@@ -212,6 +248,7 @@ $('generator-form').addEventListener('submit', (event) => {
     const generated = await generateNarratives(report);
     reportUrl = url;
     qrData = image;
+    historyId = null;
     openEditor({ ...report, ...generated });
     $('source-status').textContent = `Dados lidos de ${imported.source.title || 'Câmara nas Redes'}. QR code gerado automaticamente para o link informado.`;
     $('source-status').hidden = false;
@@ -250,5 +287,37 @@ $('regenerate-texts').addEventListener('click', () => run(async () => {
   if (previewReport) await showPreview(false);
   status('Evolução e Panorama gerados novamente a partir dos dados e argumentos das propostas.', 'ok');
 }));
+$('history-list').addEventListener('click', event => {
+  const edit = event.target.closest('[data-history-edit]');
+  const remove = event.target.closest('[data-history-delete]');
+  if (edit) run(async () => {
+    const saved = await getHistoryReport(edit.dataset.historyEdit);
+    reportUrl = reportLink(saved.url); qrData = generateQrCode(reportUrl); historyId = saved.id;
+    $('url').value = reportUrl;
+    openEditor(saved.report);
+    await showPreview(true, false);
+    status('Relatório aberto do histórico. Corrija no A4 e salve suas alterações.', 'ok');
+  });
+  if (remove) {
+    const id = remove.dataset.historyDelete;
+    if (!confirm('Excluir este relatório do histórico? Esta ação não pode ser desfeita.')) return;
+    run(async () => {
+      await deleteHistoryReport(id);
+      if (historyId === id) historyId = null;
+      await refreshHistory();
+      historyStatus('Relatório excluído do histórico.', 'ok');
+    });
+  }
+});
+$('history-copy').addEventListener('click', () => run(async () => {
+  await navigator.clipboard.writeText(historyKey());
+  historyStatus('Chave copiada. Guarde-a em local privado.', 'ok');
+}));
+$('history-import').addEventListener('click', () => run(async () => {
+  useHistoryKey($('history-key-import').value);
+  location.reload();
+}));
+try { $('history-key-value').value = historyKey(); refreshHistory().catch(error => historyStatus(error.message, 'error')); }
+catch (error) { historyStatus(error.message || 'Histórico indisponível neste navegador.', 'error'); }
 if (location.protocol === 'file:') status('Abra o projeto por um servidor local. Consulte as instruções do README.', 'error');
 updateControls();

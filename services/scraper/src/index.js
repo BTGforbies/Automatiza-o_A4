@@ -1,4 +1,5 @@
 import { scrapeReport, SourceError, validateSourceUrl } from './looker-source.js';
+import { handleHistory } from './history.js';
 
 const DEFAULT_ORIGINS = ['https://btgforbies.github.io'];
 
@@ -18,9 +19,11 @@ export function createHandler({ scraper = scrapeReport, clock = () => Date.now()
     if (allowed) headers['Access-Control-Allow-Origin'] = allowed;
     const reply = (body, status = 200, extra = {}) => new Response(JSON.stringify(body), { status, headers: { ...headers, ...extra } });
     if (['/', '/health'].includes(url.pathname) && request.method === 'GET') return reply({ status: 'ok', service: 'a4-link-scraper', adapter: 'camara-looker-v1' });
-    if (url.pathname !== '/api/scrape') return reply({ error: 'Endereço não encontrado.' }, 404);
+    const historyRoute = url.pathname === '/api/history' || url.pathname.startsWith('/api/history/');
+    if (url.pathname !== '/api/scrape' && !historyRoute) return reply({ error: 'Endereço não encontrado.' }, 404);
     if (origin && !allowed) return reply({ error: 'Origem não autorizada.' }, 403);
-    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...headers, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600' } });
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...headers, 'Access-Control-Allow-Methods': historyRoute ? 'GET, POST, PUT, DELETE, OPTIONS' : 'POST, OPTIONS', 'Access-Control-Allow-Headers': historyRoute ? 'Content-Type, X-A4-History-Key' : 'Content-Type', 'Access-Control-Max-Age': '600' } });
+    if (historyRoute) return handleHistory(request, env, url.pathname, reply);
     if (request.method !== 'POST') return reply({ error: 'Use POST com o link do relatório.' }, 405, { Allow: 'POST, OPTIONS' });
     if (!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type') || '')) return reply({ error: 'Envie o link em JSON.' }, 415);
     try {

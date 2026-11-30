@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, extname, sep } from 'node:path';
 import worker from '../src/index.js';
+import { localDb } from './local-db.mjs';
 
 const root = resolve(fileURLToPath(new URL('../../../', import.meta.url)));
 const port = Number(process.env.PORT || 8000);
@@ -14,11 +15,11 @@ const server = http.createServer(async (incoming, outgoing) => {
       const chunks = []; let size = 0;
       for await (const chunk of incoming) {
         size += chunk.length;
-        if (size > 4096) { outgoing.writeHead(413); outgoing.end(); return; }
+        if (size > (url.pathname.startsWith('/api/history') ? 120_000 : 4096)) { outgoing.writeHead(413); outgoing.end(); return; }
         chunks.push(chunk);
       }
       const request = new Request(url, { method: incoming.method, headers: incoming.headers, ...(!['GET', 'HEAD'].includes(incoming.method) ? { body: Buffer.concat(chunks) } : {}) });
-      const response = await worker.fetch(request, process.env);
+      const response = await worker.fetch(request, { ...process.env, DB: localDb });
       outgoing.writeHead(response.status, Object.fromEntries(response.headers)); outgoing.end(Buffer.from(await response.arrayBuffer()));
       return;
     }

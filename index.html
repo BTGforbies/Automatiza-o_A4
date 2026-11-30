@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A4 nas Redes | Gerador de relatórios</title>
   <meta name="description" content="Transforme o relatório Câmara nas Redes em um resumo PDF com QR code e link para a versão completa.">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
   <link rel="stylesheet" href="assets/css/report.css?v=5">
 </head>
 <body>
@@ -32,6 +32,12 @@
         <details class="data-review"><summary>Ajustar dados e textos antes de gerar</summary><button id="regenerate-texts" class="secondary" type="button">Gerar novamente Evolução e Panorama</button><div id="editor-fields" class="editor-grid"></div></details>
       </form>
     </section>
+    <section id="history" class="panel history" aria-labelledby="history-title">
+      <div class="panel-head"><div><h2 id="history-title">Histórico de relatórios</h2><p>Os relatórios gerados ficam salvos para você abrir, corrigir e baixar novamente.</p></div><span class="step">03 / Histórico</span></div>
+      <p id="history-status" class="hint" role="status" aria-live="polite">Carregando histórico…</p>
+      <div id="history-list" class="history-list"></div>
+      <details class="history-access"><summary>Usar o histórico em outro dispositivo</summary><p class="hint">Guarde esta chave em privado: quem a tiver poderá editar e excluir seus relatórios.</p><div class="history-key-row"><input id="history-key-value" type="text" readonly aria-label="Chave de acesso ao histórico"><button id="history-copy" type="button" class="secondary">Copiar chave</button></div><div class="history-key-row"><input id="history-key-import" type="text" placeholder="Cole uma chave existente" aria-label="Chave de outro dispositivo"><button id="history-import" type="button" class="secondary">Usar chave</button></div></details>
+    </section>
     <footer>Dados do painel Câmara nas Redes, com revisão antes do download. O QR code sempre aponta para o link informado.</footer>
   </main>
   <section id="preview-actions" class="preview-actions" hidden aria-label="Correção do relatório A4">
@@ -46,6 +52,6 @@
     <p id="download-status" role="status" aria-live="polite">Baixe o relatório A4 para o seu dispositivo.</p>
   </section>
 
-  <script type="module" src="assets/js/app.js?v=5"></script>
+  <script type="module" src="assets/js/app.js?v=6"></script>
 </body>
 </html>

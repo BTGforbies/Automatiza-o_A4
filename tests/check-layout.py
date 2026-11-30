@@ -10,6 +10,8 @@ import os
 from pathlib import Path
 import threading
 import base64
+import uuid
+from datetime import datetime, timezone
 import pymupdf
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -20,7 +22,55 @@ output.mkdir(parents=True, exist_ok=True)
 report_url = 'https://cd.leg.br/CDRedes1_Semana47'
 source_fixture = json.loads((root / 'assets/data/example-report.json').read_text(encoding='utf-8'))
 class TestHandler(http.server.SimpleHTTPRequestHandler):
+    reports = {}
+
+    def history(self, method):
+        key = self.headers.get('X-A4-History-Key', '')
+        if len(key) != 64:
+            return self.json_response(401, {'error': 'Chave inválida.'})
+        report_id = self.path.removeprefix('/api/history/').split('/')[0] if self.path.startswith('/api/history/') else None
+        if method == 'GET' and report_id is None:
+            items = [{k: v for k, v in item.items() if k not in ('report', 'owner')} for item in self.reports.values() if item['owner'] == key]
+            return self.json_response(200, {'reports': items})
+        if method == 'GET':
+            item = self.reports.get(report_id)
+            return self.json_response(200, {k: v for k, v in item.items() if k != 'owner'}) if item and item['owner'] == key else self.json_response(404, {'error': 'Não encontrado.'})
+        if method == 'DELETE':
+            item = self.reports.get(report_id)
+            if not item or item['owner'] != key:
+                return self.json_response(404, {'error': 'Não encontrado.'})
+            del self.reports[report_id]
+            return self.json_response(200, {'deleted': True})
+        body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+        if method == 'POST':
+            report_id = uuid.uuid4().hex
+        elif report_id not in self.reports or self.reports[report_id]['owner'] != key:
+            return self.json_response(404, {'error': 'Não encontrado.'})
+        now = datetime.now(timezone.utc).isoformat()
+        item = {'id': report_id, 'owner': key, 'url': body['url'], 'report': body['report'], 'week': body['report']['week'], 'period': body['report']['period'], 'createdAt': self.reports[report_id]['createdAt'] if method == 'PUT' else now, 'updatedAt': now}
+        self.reports[report_id] = item
+        return self.json_response(200 if method == 'PUT' else 201, {'report': {k: v for k, v in item.items() if k not in ('owner', 'report')}})
+
+    def json_response(self, status, data):
+        self.send_response(status)
+        self.send_header('Content-Type', 'application/json')
+        self.end_headers()
+        self.wfile.write(json.dumps(data).encode())
+
+    def do_GET(self):
+        if self.path.startswith('/api/history'):
+            return self.history('GET')
+        return super().do_GET()
+
+    def do_PUT(self):
+        return self.history('PUT') if self.path.startswith('/api/history/') else self.send_error(404)
+
+    def do_DELETE(self):
+        return self.history('DELETE') if self.path.startswith('/api/history/') else self.send_error(404)
+
     def do_POST(self):
+        if self.path == '/api/history':
+            return self.history('POST')
         if self.path != '/api/scrape':
             self.send_error(404)
             return
@@ -189,6 +239,23 @@ with sync_playwright() as playwright:
     assert page.locator('.report-growth-symbol.negative').count() == 1
     assert 'queda de 12,5%' in page.locator('.report-evolution .report-section-copy').inner_text()
     assert 'ORIGINAL NAO COPIAR' not in page.locator('#output').inner_text()
+    # The generated reports survive a reload and can be edited and deleted from history.
+    assert page.locator('#history-list .history-item').count() == 2
+    page.reload()
+    page.wait_for_function("document.querySelectorAll('#history-list .history-item').length === 2")
+    page.locator('#history-list .history-item').first.get_by_role('button', name='Abrir e editar').click()
+    page.wait_for_function("!document.getElementById('print').disabled")
+    page.locator('#output [data-field="evolution"]').fill('Evolução guardada no histórico.')
+    page.locator('#apply-preview').click()
+    page.wait_for_function("document.getElementById('apply-preview').disabled")
+    page.reload()
+    page.wait_for_function("document.querySelectorAll('#history-list .history-item').length === 2")
+    page.locator('#history-list .history-item').first.get_by_role('button', name='Abrir e editar').click()
+    page.wait_for_function("!document.getElementById('print').disabled")
+    assert page.locator('#output [data-field="evolution"]').inner_text() == 'Evolução guardada no histórico.'
+    page.on('dialog', lambda dialog: dialog.accept())
+    page.locator('#history-list .history-item').first.get_by_role('button', name='Excluir').click()
+    page.wait_for_function("document.querySelectorAll('#history-list .history-item').length === 1")
     # A failed read is shown explicitly; no example data or report are opened.
     page.goto(base + '/index.html')
     page.locator('#url').fill('https://cd.leg.br/indisponivel')
@@ -197,7 +264,7 @@ with sync_playwright() as playwright:
     assert 'indisponível' in page.locator('#status').inner_text()
     assert page.locator('#editor').is_hidden()
     assert not errors, errors
-    results['application'] = {'urlImport': True, 'exampleButtonRemoved': True, 'automaticQr': True, 'failedReadWithoutFallback': True, 'newNarratives': True, 'inlineEditing': True, 'coverLimitsEnforced': True, 'overviewStaysOnFirstPage': True, 'manualCorrectionsPreserved': True, 'negativeArrowRed': True, 'saveWithoutPreview': True, 'headerUncovered': True, 'qrCornersClean': True, 'downloadAtEnd': True, 'automaticDownload': download.suggested_filename, 'downloadPages': 4, 'printDialogOpened': False, 'browserErrors': errors}
+    results['application'] = {'urlImport': True, 'exampleButtonRemoved': True, 'automaticQr': True, 'failedReadWithoutFallback': True, 'newNarratives': True, 'inlineEditing': True, 'coverLimitsEnforced': True, 'overviewStaysOnFirstPage': True, 'manualCorrectionsPreserved': True, 'negativeArrowRed': True, 'saveWithoutPreview': True, 'historyEditDelete': True, 'headerUncovered': True, 'qrCornersClean': True, 'downloadAtEnd': True, 'automaticDownload': download.suggested_filename, 'downloadPages': 4, 'printDialogOpened': False, 'browserErrors': errors}
     print(json.dumps(results, ensure_ascii=False, indent=2))
     (output / 'checks.json').write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')
     browser.close()

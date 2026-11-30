@@ -11,6 +11,10 @@ Página pública: [A4 nas Redes](https://btgforbies.github.io/Automatiza-o_A4/).
 3. Na prévia, clique nos textos, números e argumentos para corrigir no próprio relatório. O texto inicial e a metodologia são fixos.
 4. Use **Aplicar correções no A4** ou **Salvar PDF automaticamente**. O download incorpora também as correções pendentes.
 
+Cada relatório visualizado ou salvo entra no **Histórico de relatórios**. Use **Abrir e editar** para retomar a versão salva, corrigir o A4 e baixar outro PDF. **Excluir** remove o registro após confirmação. O banco guarda os dados e textos do relatório, além do link de origem; o PDF é gerado novamente no navegador quando solicitado.
+
+O histórico é protegido por uma chave aleatória criada neste navegador. Em **Usar o histórico em outro dispositivo**, copie a chave e informe-a no outro navegador para acessar os mesmos registros. Guarde-a em privado: ela dá permissão para editar e excluir. Se perder a chave, os registros antigos não poderão ser recuperados. Relatórios anteriores à criação do histórico não aparecem automaticamente.
+
 O painel **Ajustar dados e textos antes de gerar** oferece os mesmos campos em formulário. As duas formas de edição são sincronizadas. **Gerar novamente Evolução e Panorama** substitui os dois textos por uma nova síntese dos dados atuais.
 
 A entrada passou a ser o link: o sistema não solicita o PDF de origem nem uma imagem de QR code. O botão de teste com dados do modelo foi removido. Os dados de referência existentes no repositório são usados apenas pelos testes.
@@ -23,6 +27,7 @@ Link informado → serviço de raspagem → painel público Câmara nas Redes
                  métricas e propostas
                          ↓
 Navegador → novos textos → revisão no A4 → PDF
+    └─────→ histórico no banco D1 ←────┘
     └────→ QR code do link informado ──────┘
 ```
 
@@ -54,7 +59,9 @@ O serviço exporta um Worker ES Module independente da interface. O projeto de h
 
 `POST /api/scrape` recebe JSON `{ "url": "https://cd.leg.br/…" }` e responde `{ "report": { ... }, "source": { "url", "resolvedUrl", "title", "fetchedAt", "adapter" } }`. Erros usam `{ "error": "mensagem" }` com status HTTP correspondente. `GET /health` retorna o estado do serviço.
 
-O CORS permite a origem do GitHub Pages do projeto e origens locais. `ALLOWED_ORIGINS` pode definir outra lista separada por vírgula. Leituras simultâneas do mesmo link são agrupadas; há limites de tamanho, tempo, concorrência e frequência por instância. O serviço não grava relatórios em banco de dados.
+O CORS permite a origem do GitHub Pages do projeto e origens locais. `ALLOWED_ORIGINS` pode definir outra lista separada por vírgula. Leituras simultâneas do mesmo link são agrupadas; há limites de tamanho, tempo, concorrência e frequência por instância. O histórico usa Cloudflare D1 com chave de acesso individual enviada em `X-A4-History-Key`. O banco armazena apenas o hash dessa chave e separa as consultas e alterações por ela. A versão local usa SQLite em `services/scraper/.sites-runtime/history.sqlite`.
+
+`GET /api/history` lista os relatórios da chave. `POST /api/history` cria um registro com `{ "url", "report" }`. `GET`, `PUT` e `DELETE /api/history/:id` abrem, atualizam e excluem um registro, respectivamente. O tamanho do JSON é limitado a 120 KB.
 
 ## Saída e edição
 
@@ -79,6 +86,7 @@ O download captura as páginas em alta resolução e preserva os links dos QR co
 ```text
 index.html                       Interface de importação por link e revisão
 assets/js/app.js                 Importação, editor e prévia
+assets/js/report-history.js      Cliente do histórico e chave do navegador
 assets/js/report-source.js       Cliente da API e validação da resposta
 assets/js/source-config.js       Endereço do serviço de leitura
 assets/js/qr-code.js             Geração local do QR code
@@ -94,7 +102,8 @@ assets/css/                     Interface, layout A4 e impressão
 assets/templates/               Cabeçalho e rodapé aprovados
 assets/fonts/                   Inter e licença OFL
 assets/vendor/                  Bibliotecas locais e licenças
-services/scraper/src/            Adaptador Looker Studio e API
+services/scraper/src/            Adaptador Looker Studio, API e histórico
+services/scraper/drizzle/        Migração do banco D1
 services/scraper/scripts/        Servidor local e build
 tests/                          Testes de dados, interface e layout
 tests/fixtures/                 Respostas públicas de referência
