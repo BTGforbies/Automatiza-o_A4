@@ -121,6 +121,9 @@ with sync_playwright() as playwright:
         assert result['qrCodes'] == result['pageCount'], result
         assert result['proposalPages'] == [[0, 1], [2, 3], [4]], (mode, result)
         assert result['proposalsFit'], (mode, result)
+        assert result['titleSeparators'], (mode, result)
+        if mode == 'week48':
+            assert result['wrappedTitleSeparator'], result
         if mode == 'expanded':
             assert result['compactPages'] >= 1, result
         if mode in ['normal', 'week48', 'expanded', 'uppercase', 'wide']:

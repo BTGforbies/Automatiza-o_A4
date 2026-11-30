@@ -64,9 +64,9 @@
 .report-proposals.very-compact .report-context .report-section-copy { font-size: 9.5pt; line-height: 1.15; padding-top: 3pt; padding-bottom: 2pt; }
 .report-proposals.very-compact .report-chart-row { min-height: 13pt; }
 .report-proposals.very-compact .report-chart-bar { height: 13pt; }
-.report-proposal-title { padding: 2.5pt 16pt; font-size: 10pt; font-weight: 400; letter-spacing: -.35pt; background: linear-gradient(110deg, #092e36, #3d665b 85%); }
-.report-proposal-title strong { font-size: 13.5pt; font-weight: 600; }
-.report-proposal-title .report-title-description { border-left: .75pt solid white; margin-left: 5pt; padding-left: 5pt; }
+.report-proposal-title { display: flex; align-items: stretch; gap: 5pt; padding: 2.5pt 16pt; font-size: 10pt; font-weight: 400; letter-spacing: -.35pt; background: linear-gradient(110deg, #092e36, #3d665b 85%); }
+.report-proposal-title strong { flex: 0 1 auto; min-width: 0; max-width: 50%; overflow-wrap: anywhere; font-size: 13.5pt; font-weight: 600; }
+.report-proposal-title .report-title-description { flex: 1; min-width: 0; padding-left: 5pt; border-left: .75pt solid white; overflow-wrap: anywhere; }
 .report-related { margin-top: 2pt; padding: 3pt 17pt; border-radius: 0 0 20pt 20pt; background: #d9d9d9; font-size: 9pt; }
 .report-detail-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9pt; margin-top: 6pt; }
 .report-detail-stats .report-stat { min-height: 55pt; }

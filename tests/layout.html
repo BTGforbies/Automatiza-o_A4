@@ -45,6 +45,10 @@ try {
   const checks = { pageCount: result.pageCount, overflows, fixedIntroduction: checkText(INTRODUCTION), fixedMethodology: METHODOLOGY.every(checkText), evolutionMatchesBoundedText: prose('.report-evolution .report-section-copy') === normalized(result.report.evolution), panoramaMatchesBoundedText: prose('.report-panorama .report-section-copy') === normalized(result.report.panorama), contextsComplete: prose('.report-context .report-section-copy') === normalized(data.details.map(item=>item.context).join(' ')), qrCodes: document.querySelectorAll('.report-qr img').length, chartRows: document.querySelectorAll('.report-chart-row').length, textEscaped: !document.querySelector('.report-section-copy img'), emptyPages: pages.filter(page=>!page.querySelector('.report-body').childElementCount).length };
   checks.proposalPages = pages.map(page => [...page.querySelectorAll('.report-detail')].map(node => Number(node.dataset.proposalIndex))).filter(indices => indices.length);
   checks.proposalsFit = [...document.querySelectorAll('.report-detail')].every(node => node.getBoundingClientRect().bottom <= node.closest('.report-body').getBoundingClientRect().bottom + .5);
+  checks.titleSeparators = [...document.querySelectorAll('.report-detail .report-title-description')].every(node =>
+    getComputedStyle(node).borderLeftWidth !== '0px' && node.getClientRects().length === 1 && getComputedStyle(node.parentElement).display === 'flex');
+  const wrappedTitle = document.querySelector('.report-detail[data-proposal-index="1"] .report-title-description');
+  checks.wrappedTitleSeparator = wrappedTitle?.getBoundingClientRect().height > 20 && wrappedTitle.getClientRects().length === 1;
   checks.compactPages = pages.filter(page => page.querySelector('.report-body.compact')).length;
   checks.coverOnFirstPage = coverFields.every(node => node.closest('.report-page') === pages[0]) && document.querySelectorAll('.report-panorama, .report-evolution').length === 2;
   checks.coverCharsWithinLimits = coverFields.every(node => node.textContent.length <= COVER_TEXT_LIMITS[node.dataset.field].maxChars);
