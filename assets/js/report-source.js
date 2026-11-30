@@ -27,7 +27,7 @@ export function validateScrapedReport(payload, requestedUrl) {
       analyzed: typeof item.analyzed === 'string' ? item.analyzed : '', engagement: item.engagement, posts: item.posts, authors: item.authors, reach: item.reach,
       percent: typeof item.percent === 'string' ? item.percent : '', arguments: item.arguments.map(({ label, percent }) => ({ label, percent })) };
   });
-  // Source overview paragraphs are deliberately excluded from synthesis inputs.
+  // Prewritten Evolution and Panorama are excluded; the per-project executive summaries remain.
   return { report: { week: input.week, edition: input.edition, period: input.period, growth: input.growth,
     totalEngagement: input.totalEngagement, totalPosts: input.totalPosts, totalReach: input.totalReach, details }, source: payload.source };
 }

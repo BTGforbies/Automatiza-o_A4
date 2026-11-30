@@ -10,6 +10,23 @@ import { createHandler } from '../services/scraper/src/index.js';
 const url = 'https://cd.leg.br/CDRedes1_Semana47';
 const model = JSON.parse(await readFile(new URL('fixtures/looker-model.json', import.meta.url)));
 const values = JSON.parse(await readFile(new URL('fixtures/looker-values.json', import.meta.url)));
+const executiveSummaries = [
+  'O Resumo Executivo apresenta a aprovação da primeira proposta no Senado e sintetiza as principais reações ao seu impacto econômico.',
+  'O Resumo Executivo destaca o apoio à contagem das férias em dias úteis e registra a posição contrária de representantes empresariais.',
+  'O Resumo Executivo descreve a reação à tributação de lucros e dividendos e a retirada das propostas para novos estudos.',
+  'O Resumo Executivo reúne os argumentos favoráveis e contrários ao Imposto sobre Grandes Fortunas e seu alcance nas redes.',
+  'O Resumo Executivo relata o apoio à regulamentação de contratos com artistas e as prioridades citadas pelos participantes.'
+];
+const description = (top, text) => ({ type: 'simple-description', attributeConfig: { componentAttribute: { top, left: 40 } },
+  propertyConfig: { componentProperty: { descriptionProperty: { text } } } });
+const highlightsPageId = 'p_destaques_fixture';
+model.navigationInfo.navItems.unshift({ page: { pageId: highlightsPageId, displayName: 'Destaques' } });
+model.page.push({ pageId: highlightsPageId, page: { attributeConfig: { pageAttribute: { width: 1000 } },
+  componentConfig: executiveSummaries.flatMap((summary, index) => {
+    const top = 1200 + index * 320;
+    return [description(top, String(index + 1)), description(top + 45, `Descrição do projeto ${index + 1} no cartão.`),
+      description(top + 95, summary), description(top + 308, `PL ${index + 2}/2026 | Postagens: 100 Engajamento: 100 pts.`)];
+  }) } });
 const json = data => new Response(")]}'\n\n" + JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
 
 function fixtureFetch(calls = []) {
@@ -26,7 +43,7 @@ function fixtureFetch(calls = []) {
   };
 }
 
-test('extracts real public metrics and proposal facts without a PDF or source overview', async () => {
+test('extracts proposal summaries from the first page and metrics from the public panel', async () => {
   const calls = [];
   const { report, source } = await scrapeReport(url, { fetcher: fixtureFetch(calls), now: () => new Date('2026-11-30T10:00:00Z') });
   assert.equal(report.week, '47'); assert.equal(report.totalEngagement, 4851199); assert.equal(report.totalPosts, 56555);
@@ -34,7 +51,8 @@ test('extracts real public metrics and proposal facts without a PDF or source ov
   assert.equal(report.details[0].title, 'PLP 299/2026'); assert.equal(report.details[0].engagement, 2243294);
   assert.equal(report.details[0].percent, '46,2%'); assert.equal(report.details[4].title, 'PL 5870/2026');
   assert.equal(report.details[0].arguments[0].percent, 19.7);
-  assert.match(report.details[0].context, /Senado/); assert.equal(report.evolution, undefined); assert.equal(report.panorama, undefined);
+  assert.deepEqual(report.details.map(item => item.context), executiveSummaries);
+  assert.equal(report.evolution, undefined); assert.equal(report.panorama, undefined);
   assert.equal(source.url, url); assert.equal(source.fetchedAt, '2026-11-30T10:00:00.000Z');
   assert.equal(calls.length, 8);
   const get = JSON.parse(calls.find(call => call.target.endsWith('/getReport')).options.body);
@@ -43,6 +61,7 @@ test('extracts real public metrics and proposal facts without a PDF or source ov
 
 test('keeps the report filters, dates, comparisons and table limits in its queries', () => {
   const plan = planExtraction(model);
+  assert.deepEqual(plan.report.details.map(item => item.context), executiveSummaries);
   const total = plan.tasks.find(task => task.key === 'totalEngagement').request.datasetSpec;
   assert.deepEqual(total.dateRanges.map(({ startDate, endDate }) => [startDate, endDate]), [[20261116, 20261122], [20261109, 20261115]]);
   assert.equal(total.filters[0].filterDefinition.filterExpression.stringValues[0], 'Origem');
@@ -56,6 +75,7 @@ test('keeps the report filters, dates, comparisons and table limits in its queri
 
 test('rejects unsupported layouts and incomplete indicator responses', async () => {
   assert.throws(() => planExtraction({ ...model, navigationInfo: { navItems: [] } }), /cinco páginas/);
+  assert.throws(() => planExtraction({ ...model, navigationInfo: { navItems: model.navigationInfo.navItems.slice(1) } }), /Destaques/);
   assert.throws(() => dataValue({ dataSubset: [] }), /vazio ou ambíguo/);
   assert.throws(() => dataValue({ dataSubset: [{ dataset: { tableDataset: { size: 2, column: [{ stringColumn: { values: ['a', 'b'] } }] } } }] }), /ambíguo/);
   await assert.rejects(scrapeReport(url, { fetcher: async (target, options) => target.endsWith('/batchedDataV2') ? json({ dataResponse: [] }) : fixtureFetch()(target, options) }), /incompleta/);

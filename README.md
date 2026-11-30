@@ -33,7 +33,7 @@ Navegador → novos textos → revisão no A4 → PDF
 
 O GitHub Pages hospeda a interface estática, a fonte e os recursos do relatório. O serviço em `services/scraper/` resolve o link, extrai a configuração do painel e consulta os indicadores com seus próprios filtros e períodos. O navegador recebe os dados estruturados necessários ao A4. Não são usadas credenciais Google.
 
-O adaptador suporta o formato **Câmara nas Redes com a página Analítico e cinco páginas de propostas** no Looker Studio/Data Studio. Ele lê títulos, descrições, contexto, três argumentos, amostra analisada, engajamento, postagens, autores e alcance. A variação usa a comparação da semana anterior disponibilizada no painel; os percentuais usam o total de engajamento extraído.
+O adaptador suporta o formato **Câmara nas Redes com as páginas Destaques e Analítico e cinco páginas de propostas** no Looker Studio/Data Studio. O contexto de cada projeto vem do respectivo texto no Resumo Executivo da primeira página. As páginas de propostas fornecem títulos, descrições, três argumentos, amostra analisada, engajamento, postagens, autores e alcance. A variação usa a comparação da semana anterior disponibilizada no painel; os percentuais usam o total de engajamento extraído.
 
 São aceitos links HTTPS de `cd.leg.br`, `camara.leg.br`, `www.camara.leg.br`, `lookerstudio.google.com` e `datastudio.google.com`. Os redirecionamentos são validados e somente os endpoints públicos do painel são consultados. Links privados, dados incompletos, layouts diferentes e falhas de rede são informados sem substituição por dados demonstrativos. Mudanças no formato do Looker Studio podem exigir atualização do adaptador.
 
@@ -65,7 +65,7 @@ O CORS permite a origem do GitHub Pages do projeto e origens locais. `ALLOWED_OR
 
 ## Saída e edição
 
-Evolução e Panorama são produzidos novamente com as métricas, contextos e argumentos das propostas. Os parágrafos prontos da página de destaques da fonte não entram na geração.
+Evolução e Panorama são produzidos novamente com as métricas, os resumos executivos de cada proposta e os argumentos. Os textos prontos de Evolução e Panorama da fonte não são copiados.
 
 Como ainda não há um serviço de IA configurado, o site usa **síntese local por regras**, identificada na interface. Os prompts ficam em `assets/js/narrative-prompts.js`. A síntese ordena as propostas pelo engajamento e usa fatos presentes nos contextos; não inventa mediana anual nem posição no ranking do ano.
 

@@ -187,9 +187,6 @@ export function buildDataRequest(config, page, component) {
 
 function proposalText(page) {
   const texts = textComponents(page);
-  const heading = texts.find(item => /O QUE MOBILIZOU/i.test(item.text));
-  const context = heading && texts.find(item => item.top > heading.top + 5 && item.left < heading.left + 100 && item.text.length > 50 && !/ocorrências\s*\(/i.test(item.text))?.text;
-  if (!context) throw new SourceError('Não foi possível identificar o contexto de uma das propostas no painel.');
   const args = [];
   for (const item of texts) {
     const pattern = /(?:^|\s)([1-5])\s*[-–]\s*([^|]+?)\s*\|\s*\d+[.\d]*\s*ocorr[eê]ncias\s*\(([\d.,]+)%\)/gi;
@@ -199,7 +196,23 @@ function proposalText(page) {
   }
   if (!args.length) throw new SourceError('Não foi possível identificar os argumentos das propostas no painel.');
   const analyzed = clean(texts.find(item => /O QUE DIZEM/i.test(item.text))?.text.match(/\d[\d.]*\s*(?:postagens|posts)(?:\s*[+e]\s*\d[\d.]*\s*comentários)?/i)?.[0]);
-  return { context, analyzed, arguments: args.sort((a, b) => a.rank - b.rank).slice(0, 3).map(({ label, percent }) => ({ label, percent })) };
+  return { analyzed, arguments: args.sort((a, b) => a.rank - b.rank).slice(0, 3).map(({ label, percent }) => ({ label, percent })) };
+}
+
+function executiveSummaries(page) {
+  const texts = textComponents(page);
+  const ranks = [1, 2, 3, 4, 5].map(number => texts.find(item => item.text === String(number) && item.left < 120));
+  if (ranks.some(rank => !rank) || ranks.some((rank, index) => index && rank.top <= ranks[index - 1].top)) {
+    throw new SourceError('A primeira página não contém os cinco projetos do Resumo Executivo na ordem esperada.');
+  }
+  return ranks.map((rank, index) => {
+    const nextTop = ranks[index + 1]?.top ?? Infinity;
+    const summary = texts.filter(item => item.left < 120 && item.top > rank.top + 60 && item.top < nextTop - 30
+      && item.text.length > 80 && !/postagens\s*:.*engajamento\s*:/i.test(item.text))
+      .sort((a, b) => a.top - b.top).at(-1)?.text;
+    if (!summary) throw new SourceError(`Não foi possível identificar o texto do projeto ${index + 1} no Resumo Executivo da primeira página.`);
+    return summary;
+  });
 }
 
 export function planExtraction(config) {
@@ -209,11 +222,13 @@ export function planExtraction(config) {
   const pages = new Map(config.page.map(page => [page.pageId, page]));
   const navigation = config.navigationInfo?.navItems || [];
   const entries = navigation.flatMap(item => item.page ? [item.page] : []);
+  const highlights = pages.get(entries.find(item => ['destaques', 'resumo executivo'].includes(folded(item.displayName)))?.pageId);
   const analytics = pages.get(entries.find(item => folded(item.displayName) === 'analitico')?.pageId);
   const proposals = entries.filter(item => /^(projeto|proposta)\s*\d+$/i.test(item.displayName)).map(item => pages.get(item.pageId));
-  if (!analytics || proposals.length !== 5 || proposals.some(page => !page)) {
-    throw new SourceError('O painel precisa conter a página Analítico e as cinco páginas de propostas do Câmara nas Redes.');
+  if (!highlights || !analytics || proposals.length !== 5 || proposals.some(page => !page)) {
+    throw new SourceError('O painel precisa conter Destaques, Analítico e as cinco páginas de propostas do Câmara nas Redes.');
   }
+  const summaries = executiveSummaries(highlights);
   const tasks = [];
   const add = (key, page, component) => tasks.push({ key, request: buildDataRequest(config, page, component) });
   const engagement = metricByTitle(analytics, 'Engajamento Geral');
@@ -230,7 +245,7 @@ export function planExtraction(config) {
     for (const [key, label] of [['engagement', 'Engajamento'], ['posts', 'Postagens'], ['authors', 'Autores'], ['reach', 'Alcance']]) {
       add(`details.${index}.${key}`, page, metricByTitle(page, label));
     }
-    return proposalText(page);
+    return { ...proposalText(page), context: summaries[index] };
   });
   const range = dateRange(config, analytics, engagement);
   const date = value => {
