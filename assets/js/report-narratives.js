@@ -19,7 +19,8 @@ export function narrativeData(report) {
     proposals: (report.details || []).map(item => ({
       title: clean(item.title), description: clean(item.description), context: clean(item.context),
       engagement: count(item.engagement), percent: clean(item.percent),
-      arguments: (item.arguments || []).map(argument => ({ label: clean(argument.label), percent: count(argument.percent) }))
+      arguments: (item.arguments || []).filter(argument => clean(argument.label) && argument.percent != null)
+        .map(argument => ({ label: clean(argument.label), percent: count(argument.percent) }))
     })).sort((a, b) => b.engagement - a.engagement)
   };
 }

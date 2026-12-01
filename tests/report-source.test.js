@@ -29,11 +29,11 @@ model.page.push({ pageId: highlightsPageId, page: { attributeConfig: { pageAttri
   }) } });
 const json = data => new Response(")]}'\n\n" + JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
 
-function fixtureFetch(calls = []) {
+function fixtureFetch(calls = [], panel = model) {
   return async (target, options) => {
     calls.push({ target, options });
-    if (target === url) return new Response(null, { status: 302, headers: { Location: 'https://datastudio.google.com/reporting/' + model.shareable.id } });
-    if (target.endsWith('/getReport')) return json({ reportConfig: structuredClone(model) });
+    if (target === url) return new Response(null, { status: 302, headers: { Location: 'https://datastudio.google.com/reporting/' + panel.shareable.id } });
+    if (target.endsWith('/getReport')) return json({ reportConfig: structuredClone(panel) });
     if (target.endsWith('/batchedDataV2')) {
       const tasks = JSON.parse(options.body).dataRequest;
       assert.equal(new Set(tasks.map(task => task.requestContext.reportContext.pageId)).size, 1, 'Batches preserve the public page context');
@@ -57,6 +57,20 @@ test('extracts proposal summaries from the first page and metrics from the publi
   assert.equal(calls.length, 8);
   const get = JSON.parse(calls.find(call => call.target.endsWith('/getReport')).options.body);
   assert.equal(get.updateViewedDate, false); assert.equal(get.updateFirestore, false);
+});
+
+test('preserves unreadable argument positions for manual completion', async () => {
+  const panel = structuredClone(model);
+  const component = panel.page.flatMap(page => page.page.componentConfig || [])
+    .find(item => item.propertyConfig?.componentProperty?.descriptionProperty?.text?.includes('AJUSTE ONERA SETOR PRODUTIVO'));
+  assert.ok(component);
+  component.propertyConfig.componentProperty.descriptionProperty.text = component.propertyConfig.componentProperty.descriptionProperty.text
+    .replace('2 - JUROS DA DÍVIDA BLINDADOS | 37 ocorrências (15,2%)', '2 : JUROS DA DÍVIDA BLINDADOS | 37 ocorrências (15,2%)');
+  const payload = await scrapeReport(url, { fetcher: fixtureFetch([], panel) });
+  assert.equal(payload.report.details[0].arguments.length, 3);
+  assert.deepEqual(payload.report.details[0].arguments[1], { label: '', percent: null });
+  assert.equal(payload.report.details[0].arguments[2].label, 'AJUSTE NECESSÁRIO P/ META FISCAL');
+  assert.equal(validateScrapedReport(payload, url).report.details[0].arguments[1].percent, null);
 });
 
 test('keeps the report filters, dates, comparisons and table limits in its queries', () => {

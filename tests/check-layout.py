@@ -86,6 +86,8 @@ class TestHandler(http.server.SimpleHTTPRequestHandler):
         data['panorama'] = 'PANORAMA ORIGINAL NAO COPIAR'
         if 'queda=1' in request['url']:
             data['growth'] = '-12,5%'
+        if 'argumento=ausente' in request['url']:
+            data['details'][0]['arguments'][1] = {'label': '', 'percent': None}
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
         self.end_headers()
@@ -116,7 +118,7 @@ with sync_playwright() as playwright:
         for key in ['fixedIntroduction', 'fixedMethodology', 'evolutionMatchesBoundedText', 'panoramaMatchesBoundedText', 'contextsComplete', 'textEscaped', 'coverOnFirstPage', 'coverCharsWithinLimits', 'coverFitsRules']:
             assert result[key], (mode, key, result)
         assert not result['emptyPages'], result
-        expected_rows = sum(len(item['arguments']) for item in (json.loads((root / 'tests/fixtures/week48-report.json').read_text(encoding='utf-8')) if mode == 'week48' else source_fixture)['details'])
+        expected_rows = 3 * len((json.loads((root / 'tests/fixtures/week48-report.json').read_text(encoding='utf-8')) if mode == 'week48' else source_fixture)['details'])
         assert result['chartRows'] == expected_rows, result
         assert result['qrCodes'] == result['pageCount'], result
         assert result['proposalPages'] == [[0, 1], [2, 3], [4]], (mode, result)
@@ -282,6 +284,31 @@ with sync_playwright() as playwright:
     page.wait_for_function("document.getElementById('status').classList.contains('error')")
     assert 'indisponível' in page.locator('#status').inner_text()
     assert page.locator('#editor').is_hidden()
+    # A missing ranked argument remains in place and requires a manual value before export.
+    page.goto(base + '/index.html')
+    page.locator('#url').fill(report_url + '?argumento=ausente')
+    page.locator('#save-direct').click()
+    page.wait_for_function("document.getElementById('status').classList.contains('error')")
+    assert 'argumento precisa de texto e percentual' in page.locator('#status').inner_text()
+    assert page.locator('#editor').is_visible()
+    page.locator('#render').click()
+    page.locator('[data-fill-argument="0.1"]').wait_for()
+    assert page.locator('#output .report-chart-row').count() == 15
+    assert page.locator('#download-pdf').is_disabled()
+    page.locator('[data-fill-argument="0.1"]').click()
+    page.locator('#argument-label').fill('ARGUMENTO INSERIDO MANUALMENTE')
+    page.locator('#argument-percent').fill('15.2')
+    page.get_by_role('button', name='Aplicar no A4').click()
+    page.wait_for_function("!document.getElementById('download-pdf').disabled")
+    assert page.locator('[data-fill-argument]').count() == 0
+    assert page.locator('[data-field="details.0.arguments.1.label"]').inner_text() == 'ARGUMENTO INSERIDO MANUALMENTE'
+    assert page.locator('[data-field="details.0.arguments.1.percent"]').inner_text() == '15,2%'
+    with page.expect_download(timeout=60000) as filled_info:
+        page.locator('#download-pdf').click()
+    filled_info.value.save_as(str(output / 'argumento-preenchido.pdf'))
+    filled_pdf = pymupdf.open(output / 'argumento-preenchido.pdf')
+    assert len(filled_pdf) == 4 and filled_pdf[1].get_images()
+    filled_pdf.close()
     assert not errors, errors
     results['application'] = {'urlImport': True, 'exampleButtonRemoved': True, 'automaticQr': True, 'failedReadWithoutFallback': True, 'newNarratives': True, 'inlineEditing': True, 'coverLimitsEnforced': True, 'overviewStaysOnFirstPage': True, 'manualCorrectionsPreserved': True, 'negativeArrowRed': True, 'saveWithoutPreview': True, 'historyEditDelete': True, 'headerUncovered': True, 'qrCornersClean': True, 'downloadAtEnd': True, 'automaticDownload': download.suggested_filename, 'downloadPages': 4, 'printDialogOpened': False, 'browserErrors': errors}
     print(json.dumps(results, ensure_ascii=False, indent=2))

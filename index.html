@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A4 nas Redes | Gerador de relatórios</title>
   <meta name="description" content="Transforme o relatório Câmara nas Redes em um resumo PDF com QR code e link para a versão completa.">
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
-  <link rel="stylesheet" href="assets/css/report.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/report.css?v=8">
 </head>
 <body>
   <main class="shell">
@@ -46,12 +46,21 @@
     <div class="actions"><button id="apply-preview" class="secondary" type="button" disabled>Aplicar correções no A4</button><button id="print" class="secondary" type="button" disabled>Imprimir / Salvar PDF</button></div>
   </section>
   <div id="output" class="report-print-root" hidden aria-label="Prévia editável das páginas do relatório"></div>
+  <dialog id="argument-dialog" aria-labelledby="argument-dialog-title">
+    <form id="argument-form">
+      <h2 id="argument-dialog-title">Preencher argumento</h2>
+      <p>Informe o texto e o percentual que aparecem no painel original.</p>
+      <label class="field">Texto do argumento<input id="argument-label" type="text" maxlength="180" required></label>
+      <label class="field">Percentual (%)<input id="argument-percent" type="number" min="0" max="100" step="any" required></label>
+      <div class="actions"><button type="submit">Aplicar no A4</button><button id="argument-cancel" class="secondary" type="button">Cancelar</button></div>
+    </form>
+  </dialog>
   <div id="export-stage" class="export-stage" aria-hidden="true"></div>
   <section id="download-actions" class="download-actions" hidden aria-label="Salvar relatório">
     <button id="download-pdf" type="button" disabled>Salvar PDF automaticamente</button>
     <p id="download-status" role="status" aria-live="polite">Baixe o relatório A4 para o seu dispositivo.</p>
   </section>
 
-  <script type="module" src="assets/js/app.js?v=7"></script>
+  <script type="module" src="assets/js/app.js?v=8"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
-import { normalizeReport } from './report-model.js?v=4';
-import { readReportLink, reportLink } from './report-source.js?v=5';
+import { normalizeReport, missingArguments } from './report-model.js?v=5';
+import { readReportLink, reportLink } from './report-source.js?v=6';
 import { generateQrCode } from './qr-code.js?v=5';
-import { renderReport } from './report-renderer.js?v=5';
+import { renderReport } from './report-renderer.js?v=6';
 import { downloadReportPdf, reportFilename } from './pdf-download.js?v=3';
-import { generateNarratives } from './report-narratives.js?v=4';
+import { generateNarratives } from './report-narratives.js?v=5';
 import { attachReportEditing, setReportField } from './report-editing.js?v=4';
 import { COVER_TEXT_LIMITS, limitCoverText } from './cover-text.js';
 import { historyKey, useHistoryKey, listHistory, getHistoryReport, saveHistoryReport, deleteHistoryReport } from './report-history.js';
@@ -22,7 +22,7 @@ function status(message, type = '') {
 function updateControls() {
   document.querySelectorAll('#generator-form input, #generator-form button, #editor-form input, #editor-form textarea, #editor-form button, #preview-actions button, #download-actions button').forEach(node => { node.disabled = busy; });
   for (const id of ['render', 'save-no-preview', 'regenerate-texts']) $(id).disabled = busy || !currentReport;
-  for (const id of ['print', 'download-pdf']) $(id).disabled = busy || !previewReport;
+  for (const id of ['print', 'download-pdf']) $(id).disabled = busy || !previewReport || missingArguments(currentReport).length > 0;
   $('apply-preview').disabled = busy || !previewReport || !previewDirty;
   $('output').setAttribute('aria-busy', String(busy));
   $('output').querySelectorAll('[data-field]').forEach(node => { node.contentEditable = busy ? 'false' : 'plaintext-only'; });
@@ -77,7 +77,7 @@ function field(container, label, key, value, multiline = false, numeric = false)
   wrapper.className = multiline ? 'field full' : 'field';
   const caption = document.createElement('span'); caption.textContent = label;
   const input = document.createElement(multiline ? 'textarea' : 'input');
-  if (!multiline) { input.type = numeric ? 'number' : 'text'; if (numeric) { input.min = '0'; input.step = 'any'; } }
+  if (!multiline) { input.type = numeric ? 'number' : 'text'; if (numeric) { input.min = '0'; input.step = 'any'; if (/arguments\.\d+\.percent$/.test(key)) input.max = '100'; } }
   input.dataset.key = key; input.value = value ?? '';
   if (multiline) input.rows = key.endsWith('context') ? 5 : 3;
   wrapper.append(caption, input); container.append(wrapper);
@@ -158,11 +158,20 @@ function openEditor(input) {
 function readEditor() {
   const result = structuredClone(currentReport);
   for (const input of $('editor-fields').querySelectorAll('[data-key]')) {
-    const value = input.type === 'number' ? input.value === '' && input.dataset.key === 'annualMedian' ? null : Number(input.value) : input.value;
+    const value = input.type === 'number' ? input.value === '' && (input.dataset.key === 'annualMedian' || /arguments\.\d+\.percent$/.test(input.dataset.key)) ? null : Number(input.value) : input.value;
     setReportField(result, input.dataset.key, value);
   }
-  result.details.forEach(item => { item.arguments = item.arguments.filter(argument => argument.label.trim()); });
   return normalizeReport(result);
+}
+
+function requireCompleteArguments(report) {
+  const missing = missingArguments(report);
+  if (!missing.length) return;
+  $('editor').querySelector('.data-review').open = true;
+  const first = missing[0];
+  const label = `details.${first.proposalIndex}.arguments.${first.argumentIndex}.label`;
+  $('editor-fields').querySelector(`[data-key="${label}"]`)?.focus();
+  throw new Error(`${missing.length} ${missing.length === 1 ? 'argumento precisa' : 'argumentos precisam'} de texto e percentual. Preencha no gráfico A4 ou nos campos de revisão antes de salvar o PDF.`);
 }
 
 async function ensureNarratives(force = false) {
@@ -196,13 +205,14 @@ async function showPreview(scroll = true, save = true) {
   for (const field of Object.keys(COVER_TEXT_LIMITS)) syncField(field, report[field]);
   $('page-count').textContent = `${pageCount} páginas A4`;
   for (const id of ['preview-actions', 'download-actions']) $(id).hidden = false;
-  $('preview-edit-status').textContent = coverAdjustments.length
+  const gaps = missingArguments(report).length;
+  $('preview-edit-status').textContent = gaps ? `${gaps} ${gaps === 1 ? 'argumento não foi reconhecido' : 'argumentos não foram reconhecidos'}. Use o botão Preencher argumento no gráfico para informar texto e percentual.` : coverAdjustments.length
     ? `${coverAdjustments.map(item => item.label).join(' e ')} ajustado ao espaço da linha vertical. Revise os textos antes de salvar.`
     : 'Clique nos textos e números do A4 para corrigir. Evolução e Panorama têm limites fixos. O texto inicial e a metodologia são fixos.';
-  $('download-status').textContent = 'As correções feitas no relatório serão incluídas no PDF.';
-  if (save) await persistHistory(report);
+  $('download-status').textContent = gaps ? 'Complete os argumentos destacados antes de salvar o PDF.' : 'As correções feitas no relatório serão incluídas no PDF.';
+  if (save && !gaps) await persistHistory(report);
   if (scroll) $('preview-actions').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  status('Prévia pronta e salva no histórico. Corrija diretamente no A4 ou baixe o PDF.', 'ok');
+  status(gaps ? 'Prévia pronta. Complete os argumentos destacados para liberar o PDF.' : 'Prévia pronta e salva no histórico. Corrija diretamente no A4 ou baixe o PDF.', gaps ? 'error' : 'ok');
 }
 
 async function saveReport(withoutPreview = false) {
@@ -211,6 +221,7 @@ async function saveReport(withoutPreview = false) {
   try {
     if (withoutPreview) {
       report = await ensureNarratives();
+      requireCompleteArguments(report);
       for (const id of ['output', 'preview-actions', 'download-actions']) $(id).hidden = true;
       previewReport = undefined;
       target = $('export-stage');
@@ -222,6 +233,7 @@ async function saveReport(withoutPreview = false) {
     } else {
       if (previewDirty) await showPreview(false);
       report = previewReport;
+      requireCompleteArguments(report);
     }
     await downloadReportPdf(target, {
       filename: reportFilename(report),
@@ -252,6 +264,7 @@ $('generator-form').addEventListener('submit', (event) => {
     openEditor({ ...report, ...generated });
     $('source-status').textContent = `Dados lidos de ${imported.source.title || 'Câmara nas Redes'}. QR code gerado automaticamente para o link informado.`;
     $('source-status').hidden = false;
+    if (missingArguments(report).length) $('source-status').textContent += ' Alguns argumentos não foram reconhecidos; complete o texto e o percentual no A4.';
     if (withoutPreview) await saveReport(true); else await showPreview();
   });
 });
@@ -264,8 +277,35 @@ $('editor-form').addEventListener('submit', (event) => {
 $('editor-fields').addEventListener('input', (event) => {
   const input = event.target.closest('[data-key]');
   if (!input) return;
-  changed(input.dataset.key, input.type === 'number' ? input.value === '' && input.dataset.key === 'annualMedian' ? null : Number(input.value) : input.value);
+  changed(input.dataset.key, input.type === 'number' ? input.value === '' && (input.dataset.key === 'annualMedian' || /arguments\.\d+\.percent$/.test(input.dataset.key)) ? null : Number(input.value) : input.value);
 });
+
+$('output').addEventListener('click', event => {
+  const button = event.target.closest('[data-fill-argument]');
+  if (!button || busy) return;
+  const [proposalIndex, argumentIndex] = button.dataset.fillArgument.split('.').map(Number);
+  const argument = currentReport.details[proposalIndex].arguments[argumentIndex];
+  $('argument-dialog-title').textContent = `Proposta ${proposalIndex + 1} · Argumento ${argumentIndex + 1}`;
+  $('argument-dialog').dataset.proposalIndex = String(proposalIndex);
+  $('argument-dialog').dataset.argumentIndex = String(argumentIndex);
+  $('argument-label').value = argument.label;
+  $('argument-percent').value = argument.percent ?? '';
+  $('argument-dialog').showModal();
+  $('argument-label').focus();
+});
+$('argument-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const dialog = $('argument-dialog');
+  const { proposalIndex, argumentIndex } = dialog.dataset;
+  const label = $('argument-label').value.replace(/\s+/g, ' ').trim();
+  const percent = Number($('argument-percent').value);
+  if (!label || $('argument-percent').value === '' || !Number.isFinite(percent) || percent < 0 || percent > 100) return;
+  changed(`details.${proposalIndex}.arguments.${argumentIndex}.label`, label);
+  changed(`details.${proposalIndex}.arguments.${argumentIndex}.percent`, percent);
+  dialog.close();
+  run(() => showPreview(false));
+});
+$('argument-cancel').addEventListener('click', () => $('argument-dialog').close());
 
 attachReportEditing($('output'), {
   onChange: changed,
@@ -279,6 +319,7 @@ $('download-pdf').addEventListener('click', () => run(() => saveReport()));
 $('print').addEventListener('click', () => run(async () => {
   validateInlineEdits();
   if (previewDirty) await showPreview(false);
+  requireCompleteArguments(previewReport);
   window.print();
 }));
 $('regenerate-texts').addEventListener('click', () => run(async () => {

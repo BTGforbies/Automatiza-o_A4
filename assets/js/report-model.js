@@ -1,8 +1,16 @@
 import { growthInfo } from './report-growth.js';
-import { composeLocalNarratives } from './report-narratives.js?v=4';
+import { composeLocalNarratives } from './report-narratives.js?v=5';
 
 const text = (value) => String(value ?? '').trim();
 const numeric = (value) => Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0;
+const argumentPercent = value => value === '' || value == null || !Number.isFinite(Number(value)) ? null : Math.min(100, numeric(value));
+
+export function missingArguments(report) {
+  return (report.details || []).flatMap((item, proposalIndex) =>
+    Array.from({ length: 3 }, (_, argumentIndex) => ({ proposalIndex, argumentIndex,
+      argument: item.arguments?.[argumentIndex] })).filter(({ argument }) =>
+      !String(argument?.label ?? '').trim() || argument?.percent == null));
+}
 
 export function normalizeReport(input = {}) {
   const report = {
@@ -16,8 +24,8 @@ export function normalizeReport(input = {}) {
       related: text(item.related), analyzed: text(item.analyzed),
       engagement: numeric(item.engagement), posts: numeric(item.posts),
       authors: numeric(item.authors), reach: numeric(item.reach), percent: text(item.percent),
-      arguments: (item.arguments || []).map((argument) => ({
-        label: text(argument.label), percent: Math.min(100, numeric(argument.percent))
+      arguments: Array.from({ length: 3 }, (_, index) => ({
+        label: text(item.arguments?.[index]?.label), percent: argumentPercent(item.arguments?.[index]?.percent)
       }))
     }))
   };

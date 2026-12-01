@@ -69,6 +69,11 @@
     .preview-actions p { max-width:540px; margin:0; font-size:14px; }
     .preview-actions .actions { margin:0; }
     .export-stage { position:fixed; left:-10000px; top:0; width:210mm; height:1px; overflow:visible; pointer-events:none; }
+    #argument-dialog { width:min(460px,calc(100vw - 32px)); border:1px solid var(--line); border-radius:18px; padding:26px; color:var(--ink); box-shadow:0 28px 90px #092c3570; }
+    #argument-dialog::backdrop { background:#0829309c; }
+    #argument-form { display:flex; flex-direction:column; gap:16px; }
+    #argument-form p { margin:0; color:var(--muted); font-size:14px; }
+    #argument-form input { width:100%; min-height:42px; border:1px solid #b9cec7; border-radius:8px; padding:9px; font:inherit; }
     #page-count { font-size:13px; color:var(--muted); }
     #output { background:#e0e7e4; }
     .download-actions { display:flex; flex-direction:column; align-items:center; gap:12px; padding:8px 20px 36px; background:#e0e7e4; }

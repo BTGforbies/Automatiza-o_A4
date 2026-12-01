@@ -1,9 +1,9 @@
 import { fmt, short } from './utils.js';
 import { INTRODUCTION, METHODOLOGY } from './report-content.js';
-import { normalizeReport, safeReportUrl } from './report-model.js?v=4';
+import { normalizeReport, safeReportUrl } from './report-model.js?v=5';
 import { growthInfo } from './report-growth.js';
 import { COVER_TEXT_LIMITS, fitCoverText, coverTextFits } from './cover-text.js';
-import { composeLocalNarratives } from './report-narratives.js?v=4';
+import { composeLocalNarratives } from './report-narratives.js?v=5';
 
 const headerAsset = new URL('../templates/header-print.png?v=2', import.meta.url).href;
 const footerAsset = new URL('../templates/footer.svg', import.meta.url).href;
@@ -75,16 +75,26 @@ function proposalHeading(item, continued = false, index = 0) {
   return group;
 }
 
-function argumentChart(item, domain, index) {
+function argumentChart(item, domain, index, editable) {
   const node = el('section', 'report-arguments');
   const heading = el('h3', 'report-arguments-heading', 'Principais Argumentos');
   if (item.analyzed) heading.append(bindField(el('span', 'report-analyzed', item.analyzed), `details.${index}.analyzed`));
   const chart = el('div', 'report-chart');
-  chart.setAttribute('role', 'img');
-  chart.setAttribute('aria-label', item.arguments.map((argument) => `${argument.label}: ${argument.percent}%`).join('; ') || 'Argumentos não informados');
+  chart.setAttribute('role', editable ? 'group' : 'img');
+  chart.setAttribute('aria-label', item.arguments.filter(argument => argument.label && argument.percent != null).map((argument) => `${argument.label}: ${argument.percent}%`).join('; ') || 'Argumentos não informados');
   // Shared scale across all proposals, with room for percentages after the bars.
   for (const [argumentIndex, argument] of item.arguments.entries()) {
     const row = el('div', 'report-chart-row');
+    if (!argument.label || argument.percent == null) {
+      row.classList.add('report-chart-missing');
+      if (editable) {
+        const button = el('button', 'report-chart-fill', `+ Preencher argumento ${argumentIndex + 1}`);
+        button.type = 'button'; button.dataset.fillArgument = `${index}.${argumentIndex}`;
+        row.append(button);
+      } else row.append(el('span', 'report-empty', `Argumento ${argumentIndex + 1} não informado`));
+      chart.append(row);
+      continue;
+    }
     const track = el('div', 'report-chart-track');
     const bar = el('span', 'report-chart-bar');
     bar.style.width = `${argument.percent / domain * 78}%`;
@@ -92,18 +102,17 @@ function argumentChart(item, domain, index) {
     row.append(bindField(el('span', 'report-chart-label', argument.label), `details.${index}.arguments.${argumentIndex}.label`), track);
     chart.append(row);
   }
-  if (!item.arguments.length) chart.append(el('div', 'report-empty', 'Argumentos não informados.'));
   node.append(heading, chart);
   return node;
 }
 
-function detail(item, domain, index) {
+function detail(item, domain, index, editable) {
   const node = el('article', `report-detail${item.related ? ' has-related' : ''}`);
   node.dataset.proposalIndex = String(index);
   const stats = el('div', 'report-stats report-detail-stats');
   const prefix = `details.${index}.`;
   stats.append(metric('Engajamento', shortDetail(item.engagement), item.percent ? `${item.percent} do total da semana` : '', true, false, { path: prefix + 'engagement', value: item.engagement }), metric('Postagens', fmt(item.posts), '', false, false, { path: prefix + 'posts', value: item.posts }), metric('Autores das postagens', fmt(item.authors), '', false, false, { path: prefix + 'authors', value: item.authors }), metric('Alcance estimado', fmt(item.reach), '', false, false, { path: prefix + 'reach', value: item.reach }));
-  node.append(proposalHeading(item, false, index), stats, section('Contexto', item.context || 'Contexto não informado.', 'report-context', prefix + 'context'), argumentChart(item, domain, index));
+  node.append(proposalHeading(item, false, index), stats, section('Contexto', item.context || 'Contexto não informado.', 'report-context', prefix + 'context'), argumentChart(item, domain, index, editable));
   return node;
 }
 
@@ -233,11 +242,11 @@ export async function renderReport(container, input, { qrData = '', url = '', ed
   }
   if (!fits(body)) throw new Error('Os títulos ou descrições dos cartões excedem o espaço da página de destaques. Reduza esses textos antes de salvar.');
 
-  const chartDomain = Math.max(60, ...report.details.flatMap(item => item.arguments.map(argument => argument.percent)));
+  const chartDomain = Math.max(60, ...report.details.flatMap(item => item.arguments.map(argument => argument.percent ?? 0)));
   for (let index = 0; index < report.details.length; index += 2) {
     nextPage();
     body.classList.add('report-proposals');
-    body.append(...report.details.slice(index, index + 2).map((item, offset) => detail(item, chartDomain, index + offset)));
+    body.append(...report.details.slice(index, index + 2).map((item, offset) => detail(item, chartDomain, index + offset, editable)));
     if (!fits(body)) body.classList.add('compact');
     if (!fits(body)) body.classList.add('very-compact');
     if (!fits(body)) {

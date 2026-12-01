@@ -78,6 +78,8 @@
 .report-analyzed { font-size: 10pt; font-weight: 400; border-left: 1pt solid #152c33; margin-left: 4pt; padding-left: 5pt; }
 .report-chart { display: flex; flex-direction: column; gap: 4pt; padding: 6pt 18pt; min-height: 72pt; }
 .report-chart-row { display: grid; grid-template-columns: 55% minmax(0, 1fr); gap: 5pt; align-items: center; min-height: 17pt; }
+.report-chart-missing { grid-template-columns: 1fr; }
+.report-chart-fill { justify-self: center; padding: 2pt 8pt; border: 1px dashed #376b5c; border-radius: 5pt; background: #eef7f2; color: #164b3b; font-size: 8pt; font-weight: 700; cursor: pointer; }
 .report-chart-label { text-align: right; font-size: 8.25pt; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
 .report-chart-track { position: relative; display: flex; align-items: center; min-width: 0; }
 .report-chart-bar { display: block; flex: 0 0 auto; min-width: 0; height: 16pt; background: #284f40; border-radius: 0 2pt 2pt 0; }

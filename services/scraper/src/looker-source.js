@@ -194,9 +194,12 @@ function proposalText(page) {
       if (!args.some(argument => argument.rank === Number(match[1]))) args.push({ rank: Number(match[1]), label: clean(match[2]), percent: Number(match[3].replace(',', '.')) });
     }
   }
-  if (!args.length) throw new SourceError('Não foi possível identificar os argumentos das propostas no painel.');
   const analyzed = clean(texts.find(item => /O QUE DIZEM/i.test(item.text))?.text.match(/\d[\d.]*\s*(?:postagens|posts)(?:\s*[+e]\s*\d[\d.]*\s*comentários)?/i)?.[0]);
-  return { analyzed, arguments: args.sort((a, b) => a.rank - b.rank).slice(0, 3).map(({ label, percent }) => ({ label, percent })) };
+  // Preserve the ranking positions so an unreadable argument can be completed in the A4 preview.
+  return { analyzed, arguments: [1, 2, 3].map(rank => {
+    const found = args.find(argument => argument.rank === rank);
+    return found ? { label: found.label, percent: found.percent } : { label: '', percent: null };
+  }) };
 }
 
 function executiveSummaries(page) {

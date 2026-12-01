@@ -21,8 +21,9 @@ export function validateScrapedReport(payload, requestedUrl) {
   if (!input.totalEngagement || !input.totalPosts) fail();
   const details = input.details.map(item => {
     if (!['title', 'description', 'context'].every(key => text(item[key])) || !['engagement', 'posts', 'authors', 'reach'].every(key => numeric(item[key]))
-      || !Array.isArray(item.arguments) || !item.arguments.length || item.arguments.length > 3
-      || item.arguments.some(argument => !text(argument.label) || !numeric(argument.percent) || argument.percent > 100)) fail();
+      || !Array.isArray(item.arguments) || item.arguments.length > 3
+      || item.arguments.some(argument => !argument || (argument.label != null && typeof argument.label !== 'string')
+        || (argument.percent != null && (!numeric(argument.percent) || argument.percent > 100)))) fail();
     return { title: item.title, description: item.description, context: item.context, related: typeof item.related === 'string' ? item.related : '',
       analyzed: typeof item.analyzed === 'string' ? item.analyzed : '', engagement: item.engagement, posts: item.posts, authors: item.authors, reach: item.reach,
       percent: typeof item.percent === 'string' ? item.percent : '', arguments: item.arguments.map(({ label, percent }) => ({ label, percent })) };
