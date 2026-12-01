@@ -4,12 +4,13 @@ import { readFile } from 'node:fs/promises';
 import { readReportLink, reportLink, validateScrapedReport } from '../assets/js/report-source.js';
 import { qrMatrix } from '../assets/js/qr-code.js';
 import { sourceEndpoint } from '../assets/js/source-config.js';
-import { scrapeReport, planExtraction, dataValue, plainText, resolveReportLink, validateSourceUrl } from '../services/scraper/src/looker-source.js';
+import { scrapeReport, planExtraction, planThursdayExtraction, dataValue, plainText, resolveReportLink, validateSourceUrl } from '../services/scraper/src/looker-source.js';
 import { createHandler } from '../services/scraper/src/index.js';
 
 const url = 'https://cd.leg.br/CDRedes1_Semana47';
 const model = JSON.parse(await readFile(new URL('fixtures/looker-model.json', import.meta.url)));
 const values = JSON.parse(await readFile(new URL('fixtures/looker-values.json', import.meta.url)));
+const thursday = JSON.parse(await readFile(new URL('fixtures/thursday-report.json', import.meta.url)));
 const executiveSummaries = [
   'O Resumo Executivo apresenta a aprovação da primeira proposta no Senado e sintetiza as principais reações ao seu impacto econômico.',
   'O Resumo Executivo destaca o apoio à contagem das férias em dias úteis e registra a posição contrária de representantes empresariais.',
@@ -71,6 +72,29 @@ test('preserves unreadable argument positions for manual completion', async () =
   assert.deepEqual(payload.report.details[0].arguments[1], { label: '', percent: null });
   assert.equal(payload.report.details[0].arguments[2].label, 'AJUSTE NECESSÁRIO P/ META FISCAL');
   assert.equal(validateScrapedReport(payload, url).report.details[0].arguments[1].percent, null);
+});
+
+test('extracts the Thursday edition from editorial blocks without Monday metrics', async () => {
+  const componentConfig = [description(180, thursday.overview)];
+  thursday.details.forEach((item, index) => {
+    const top = 500 + index * 620;
+    componentConfig.push(description(top, String(index + 1)),
+      description(top + 1, `${item.title} | Postagens: ${item.posts.toLocaleString('pt-BR')} Engajamento: ${item.engagement.toLocaleString('pt-BR')} pts. (${item.percent})`),
+      description(top + 45, item.description), description(top + 130, `📊 Canal de Destaque: ${item.channel}`),
+      description(top + 250, `🎯 O que mobilizou: ${item.mobilized}`), description(top + 370, `📢 O que dizem: ${item.opinion}`));
+  });
+  const panel = { shareable: { id: model.shareable.id, name: 'Câmara nas Redes | 48ª Semana - 2ª edição' },
+    navigationInfo: { navItems: [{ page: { pageId: 'quinta', displayName: 'Destaques' } }] },
+    page: [{ pageId: 'quinta', page: { attributeConfig: { pageAttribute: { width: 768 } },
+      propertyConfig: { pageProperty: { dateDuration: { startAnchor: '20261123', endAnchor: '20261125' } } },
+      componentConfig: componentConfig.reverse() } }] };
+  assert.deepEqual(planThursdayExtraction(panel), thursday);
+  const payload = await scrapeReport(url, { fetcher: fixtureFetch([], panel) });
+  assert.equal(payload.report.kind, 'thursday');
+  assert.equal(payload.report.details[4].title, 'PL 4675/2025');
+  assert.equal(validateScrapedReport(payload, url, 'thursday').report.details.length, 5);
+  assert.throws(() => validateScrapedReport(payload, url), /aba Quinta/);
+  assert.throws(() => validateScrapedReport({ report: { ...payload.report, kind: undefined }, source: payload.source }, url, 'thursday'), /aba Segunda/);
 });
 
 test('keeps the report filters, dates, comparisons and table limits in its queries', () => {

@@ -1,10 +1,12 @@
 import { normalizeReport, missingArguments } from './report-model.js?v=5';
-import { readReportLink, reportLink } from './report-source.js?v=6';
+import { readReportLink, reportLink } from './report-source.js?v=7';
 import { generateQrCode } from './qr-code.js?v=5';
 import { renderReport } from './report-renderer.js?v=6';
-import { downloadReportPdf, reportFilename } from './pdf-download.js?v=3';
+import { renderThursdayReport } from './thursday-renderer.js?v=1';
+import { normalizeThursdayReport, missingThursdayFields } from './thursday-model.js?v=1';
+import { downloadReportPdf, reportFilename } from './pdf-download.js?v=4';
 import { generateNarratives } from './report-narratives.js?v=5';
-import { attachReportEditing, setReportField } from './report-editing.js?v=4';
+import { attachReportEditing, setReportField } from './report-editing.js?v=5';
 import { COVER_TEXT_LIMITS, limitCoverText } from './cover-text.js';
 import { historyKey, useHistoryKey, listHistory, getHistoryReport, saveHistoryReport, deleteHistoryReport } from './report-history.js';
 
@@ -13,6 +15,38 @@ let currentReport, previewReport, qrData = '', reportUrl = '', busy = false, pre
 let historyId = null;
 let narrativeInputsDirty = false;
 const manualNarratives = new Set();
+let currentMode = 'monday';
+const isThursday = () => currentMode === 'thursday';
+
+function selectMode(mode, reset = true) {
+  currentMode = mode;
+  document.body.dataset.edition = mode;
+  for (const tab of document.querySelectorAll('[data-mode-tab]')) {
+    const active = tab.dataset.modeTab === mode;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+  }
+  $('workflow-panel').setAttribute('aria-labelledby', mode === 'monday' ? 'tab-monday' : 'tab-thursday');
+  $('edition-eyebrow').textContent = mode === 'monday' ? 'Câmara nas Redes · 1ª edição' : 'Câmara nas Redes · 2ª edição';
+  $('edition-lede').textContent = mode === 'monday'
+    ? 'Informe o link do relatório para importar os dados e gerar o QR code. Visualize e corrija diretamente no A4 ou salve o PDF sem abrir a prévia.'
+    : 'Informe o link da edição de quinta. Visualize e corrija a prévia parcial da semana e as cinco propostas no A4, ou salve o PDF diretamente.';
+  $('form-description').textContent = mode === 'monday' ? 'Cole o link público da 1ª edição. O QR code é gerado automaticamente.' : 'Cole o link público da 2ª edição, publicada às quintas-feiras.';
+  $('privacy-description').textContent = mode === 'monday' ? 'O serviço consulta o painel público pelo link. A revisão, o QR code e a montagem do PDF acontecem no seu navegador.' : 'O serviço consulta o painel público pelo link. A revisão e a montagem do PDF acontecem no seu navegador.';
+  $('site-footer').textContent = mode === 'monday' ? 'Dados do painel Câmara nas Redes, com revisão antes do download. O QR code sempre aponta para o link informado.' : 'Dados da 2ª edição do painel Câmara nas Redes, com revisão antes do download.';
+  $('editor-description').textContent = mode === 'monday' ? 'Visualize para corrigir no próprio A4 ou salve diretamente. O texto inicial e a metodologia são fixos.' : 'Visualize para corrigir os textos e números da edição de quinta diretamente no A4 ou salve sem prévia.';
+  $('url').placeholder = mode === 'monday' ? 'https://cd.leg.br/CDRedes1_Semana48' : 'https://cd.leg.br/CDRedes2_Semana48';
+  $('regenerate-texts').hidden = mode === 'thursday';
+  $('cover-limit-status').hidden = mode === 'thursday';
+  if (reset) {
+    currentReport = previewReport = undefined; previewDirty = false; historyId = null; reportUrl = qrData = '';
+    $('url').value = ''; $('editor').hidden = true; $('output').replaceChildren();
+    for (const id of ['output', 'preview-actions', 'download-actions']) $(id).hidden = true;
+    $('source-status').hidden = true; $('page-count').textContent = ''; status('');
+  }
+  updateControls();
+}
 
 function status(message, type = '') {
   $('status').textContent = message;
@@ -22,7 +56,8 @@ function status(message, type = '') {
 function updateControls() {
   document.querySelectorAll('#generator-form input, #generator-form button, #editor-form input, #editor-form textarea, #editor-form button, #preview-actions button, #download-actions button').forEach(node => { node.disabled = busy; });
   for (const id of ['render', 'save-no-preview', 'regenerate-texts']) $(id).disabled = busy || !currentReport;
-  for (const id of ['print', 'download-pdf']) $(id).disabled = busy || !previewReport || missingArguments(currentReport).length > 0;
+  for (const id of ['print', 'download-pdf']) $(id).disabled = busy || !previewReport || (isThursday() ? missingThursdayFields(currentReport).length : missingArguments(currentReport).length) > 0;
+  document.querySelectorAll('[data-mode-tab]').forEach(tab => { tab.disabled = busy; });
   $('apply-preview').disabled = busy || !previewReport || !previewDirty;
   $('output').setAttribute('aria-busy', String(busy));
   $('output').querySelectorAll('[data-field]').forEach(node => { node.contentEditable = busy ? 'false' : 'plaintext-only'; });
@@ -42,7 +77,7 @@ async function refreshHistory() {
   for (const item of reports) {
     const row = document.createElement('article'); row.className = 'history-item';
     const info = document.createElement('div'); info.className = 'history-info';
-    const title = document.createElement('strong'); title.textContent = `${item.week} · ${item.period}`;
+    const title = document.createElement('strong'); title.textContent = `${item.kind === 'thursday' ? 'Quinta' : 'Segunda'} · ${item.week}ª semana · ${item.period}`;
     const details = document.createElement('span');
     details.textContent = `Atualizado em ${new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(item.updatedAt))} · ${item.url}`;
     info.append(title, details);
@@ -91,6 +126,7 @@ function field(container, label, key, value, multiline = false, numeric = false)
 }
 
 function refreshCoverCounters() {
+  if (isThursday()) { $('cover-limit-status').textContent = ''; return; }
   const summaries = [];
   for (const [field, limit] of Object.entries(COVER_TEXT_LIMITS)) {
     const length = String(currentReport?.[field] || '').length;
@@ -117,8 +153,10 @@ function changed(path, value) {
   for (const node of $('output').querySelectorAll('[data-field]')) {
     if (node.dataset.field === path) { node.removeAttribute('aria-invalid'); node.removeAttribute('data-edit-error'); }
   }
-  if (['evolution', 'panorama'].includes(path)) manualNarratives.add(path);
-  else if (/^(?:totalEngagement|growth|annualMedian|details\.)/.test(path)) narrativeInputsDirty = true;
+  if (!isThursday()) {
+    if (['evolution', 'panorama'].includes(path)) manualNarratives.add(path);
+    else if (/^(?:totalEngagement|growth|annualMedian|details\.)/.test(path)) narrativeInputsDirty = true;
+  }
   previewDirty = true;
   $('preview-edit-status').textContent = 'Correções pendentes. Aplique as correções ou salve para atualizar as páginas.';
   $('page-count').textContent = 'Há alterações para aplicar';
@@ -127,9 +165,22 @@ function changed(path, value) {
 }
 
 function openEditor(input) {
-  currentReport = normalizeReport(input);
+  currentReport = isThursday() ? normalizeThursdayReport(input) : normalizeReport(input);
   previewReport = undefined; previewDirty = false; narrativeInputsDirty = false; manualNarratives.clear();
   const editor = $('editor-fields'); editor.replaceChildren();
+  if (isThursday()) {
+    for (const [label, key] of [['Semana', 'week'], ['Período', 'period']]) field(editor, label, key, currentReport[key]);
+    field(editor, 'Parcial da semana', 'overview', currentReport.overview, true);
+    currentReport.details.forEach((item, index) => {
+      const group = document.createElement('fieldset'); group.className = 'proposal-editor full';
+      const legend = document.createElement('legend'); legend.textContent = `Proposta ${index + 1}`; group.append(legend);
+      const prefix = `details.${index}.`;
+      for (const [label, key] of [['Título', 'title'], ['Descrição', 'description'], ['Participação no total (%)', 'percent']]) field(group, label, prefix + key, item[key]);
+      for (const [label, key] of [['Postagens', 'posts'], ['Engajamento', 'engagement']]) field(group, label, prefix + key, item[key], false, true);
+      for (const [label, key] of [['Canal de Destaque', 'channel'], ['O que mobilizou', 'mobilized'], ['O que dizem', 'opinion']]) field(group, label, prefix + key, item[key], true);
+      editor.append(group);
+    });
+  } else {
   for (const [label, key] of [['Semana', 'week'], ['Período', 'period'], ['Edição', 'edition'], ['Variação (%)', 'growth']]) field(editor, label, key, currentReport[key]);
   for (const [label, key] of [['Engajamento geral', 'totalEngagement'], ['Postagens', 'totalPosts'], ['Alcance estimado', 'totalReach'], ['Mediana anual do engajamento (opcional)', 'annualMedian']]) field(editor, label, key, currentReport[key], false, true);
   field(editor, 'Evolução', 'evolution', currentReport.evolution, true);
@@ -147,10 +198,11 @@ function openEditor(input) {
     }
     editor.append(group);
   });
+  }
   $('editor').hidden = false;
   $('output').replaceChildren();
   for (const id of ['output', 'preview-actions', 'download-actions']) $(id).hidden = true;
-  $('narrative-status').textContent = currentReport.narrativeSource === 'ai' ? 'Textos de destaques gerados pelo serviço de IA.' : 'Textos de destaques gerados por síntese local a partir das propostas.';
+  $('narrative-status').textContent = isThursday() ? 'Textos e indicadores lidos da página de destaques da edição de quinta.' : currentReport.narrativeSource === 'ai' ? 'Textos de destaques gerados pelo serviço de IA.' : 'Textos de destaques gerados por síntese local a partir das propostas.';
   refreshCoverCounters();
   updateControls();
 }
@@ -161,7 +213,7 @@ function readEditor() {
     const value = input.type === 'number' ? input.value === '' && (input.dataset.key === 'annualMedian' || /arguments\.\d+\.percent$/.test(input.dataset.key)) ? null : Number(input.value) : input.value;
     setReportField(result, input.dataset.key, value);
   }
-  return normalizeReport(result);
+  return isThursday() ? normalizeThursdayReport(result) : normalizeReport(result);
 }
 
 function requireCompleteArguments(report) {
@@ -175,6 +227,7 @@ function requireCompleteArguments(report) {
 }
 
 async function ensureNarratives(force = false) {
+  if (isThursday()) return readEditor();
   let report = readEditor();
   if (force || narrativeInputsDirty) {
     status('Gerando os textos de Evolução e Panorama a partir das propostas…');
@@ -200,13 +253,15 @@ async function showPreview(scroll = true, save = true) {
   const input = await ensureNarratives();
   $('output').hidden = false;
   const summarizeCover = input.narrativeSource === 'local' ? Object.keys(COVER_TEXT_LIMITS).filter(field => !manualNarratives.has(field)) : [];
-  const { pageCount, report, coverAdjustments } = await renderReport($('output'), input, { qrData, url: reportUrl, editable: true, summarizeCover });
+  const { pageCount, report, coverAdjustments } = isThursday()
+    ? await renderThursdayReport($('output'), input, { url: reportUrl, editable: true })
+    : await renderReport($('output'), input, { qrData, url: reportUrl, editable: true, summarizeCover });
   currentReport = report; previewReport = report; previewDirty = false;
-  for (const field of Object.keys(COVER_TEXT_LIMITS)) syncField(field, report[field]);
+  if (!isThursday()) for (const field of Object.keys(COVER_TEXT_LIMITS)) syncField(field, report[field]);
   $('page-count').textContent = `${pageCount} páginas A4`;
   for (const id of ['preview-actions', 'download-actions']) $(id).hidden = false;
-  const gaps = missingArguments(report).length;
-  $('preview-edit-status').textContent = gaps ? `${gaps} ${gaps === 1 ? 'argumento não foi reconhecido' : 'argumentos não foram reconhecidos'}. Use o botão Preencher argumento no gráfico para informar texto e percentual.` : coverAdjustments.length
+  const gaps = isThursday() ? 0 : missingArguments(report).length;
+  $('preview-edit-status').textContent = isThursday() ? 'Clique nos textos e números do A4 para corrigir a edição de quinta.' : gaps ? `${gaps} ${gaps === 1 ? 'argumento não foi reconhecido' : 'argumentos não foram reconhecidos'}. Use o botão Preencher argumento no gráfico para informar texto e percentual.` : coverAdjustments.length
     ? `${coverAdjustments.map(item => item.label).join(' e ')} ajustado ao espaço da linha vertical. Revise os textos antes de salvar.`
     : 'Clique nos textos e números do A4 para corrigir. Evolução e Panorama têm limites fixos. O texto inicial e a metodologia são fixos.';
   $('download-status').textContent = gaps ? 'Complete os argumentos destacados antes de salvar o PDF.' : 'As correções feitas no relatório serão incluídas no PDF.';
@@ -221,19 +276,20 @@ async function saveReport(withoutPreview = false) {
   try {
     if (withoutPreview) {
       report = await ensureNarratives();
-      requireCompleteArguments(report);
+      if (!isThursday()) requireCompleteArguments(report);
       for (const id of ['output', 'preview-actions', 'download-actions']) $(id).hidden = true;
       previewReport = undefined;
       target = $('export-stage');
       const summarizeCover = report.narrativeSource === 'local' ? Object.keys(COVER_TEXT_LIMITS).filter(field => !manualNarratives.has(field)) : [];
-      const rendered = await renderReport(target, report, { qrData, url: reportUrl, summarizeCover });
+      const rendered = isThursday() ? await renderThursdayReport(target, report, { url: reportUrl })
+        : await renderReport(target, report, { qrData, url: reportUrl, summarizeCover });
       report = rendered.report;
-      for (const field of Object.keys(COVER_TEXT_LIMITS)) syncField(field, report[field]);
+      if (!isThursday()) for (const field of Object.keys(COVER_TEXT_LIMITS)) syncField(field, report[field]);
       await persistHistory(report);
     } else {
       if (previewDirty) await showPreview(false);
       report = previewReport;
-      requireCompleteArguments(report);
+      if (!isThursday()) requireCompleteArguments(report);
     }
     await downloadReportPdf(target, {
       filename: reportFilename(report),
@@ -254,17 +310,17 @@ $('generator-form').addEventListener('submit', (event) => {
     const url = reportLink($('url').value);
     $('source-status').hidden = true;
     status('Consultando o painel e lendo os dados das propostas…');
-    const imported = await readReportLink(url);
-    const image = generateQrCode(url);
-    const report = normalizeReport(imported.report);
-    const generated = await generateNarratives(report);
+    const imported = await readReportLink(url, { expectedKind: currentMode });
+    const image = isThursday() ? '' : generateQrCode(url);
+    const report = isThursday() ? normalizeThursdayReport(imported.report) : normalizeReport(imported.report);
+    const generated = isThursday() ? {} : await generateNarratives(report);
     reportUrl = url;
     qrData = image;
     historyId = null;
     openEditor({ ...report, ...generated });
-    $('source-status').textContent = `Dados lidos de ${imported.source.title || 'Câmara nas Redes'}. QR code gerado automaticamente para o link informado.`;
+    $('source-status').textContent = `Dados lidos de ${imported.source.title || 'Câmara nas Redes'}.` + (isThursday() ? ' Prévia parcial da semana e cinco propostas importadas.' : ' QR code gerado automaticamente para o link informado.');
     $('source-status').hidden = false;
-    if (missingArguments(report).length) $('source-status').textContent += ' Alguns argumentos não foram reconhecidos; complete o texto e o percentual no A4.';
+    if (!isThursday() && missingArguments(report).length) $('source-status').textContent += ' Alguns argumentos não foram reconhecidos; complete o texto e o percentual no A4.';
     if (withoutPreview) await saveReport(true); else await showPreview();
   });
 });
@@ -333,6 +389,7 @@ $('history-list').addEventListener('click', event => {
   const remove = event.target.closest('[data-history-delete]');
   if (edit) run(async () => {
     const saved = await getHistoryReport(edit.dataset.historyEdit);
+    selectMode(saved.report.kind === 'thursday' ? 'thursday' : 'monday');
     reportUrl = reportLink(saved.url); qrData = generateQrCode(reportUrl); historyId = saved.id;
     $('url').value = reportUrl;
     openEditor(saved.report);
@@ -358,6 +415,15 @@ $('history-import').addEventListener('click', () => run(async () => {
   useHistoryKey($('history-key-import').value);
   location.reload();
 }));
+document.querySelectorAll('[data-mode-tab]').forEach(tab => {
+  tab.addEventListener('click', () => { if (!busy && tab.dataset.modeTab !== currentMode) selectMode(tab.dataset.modeTab); });
+  tab.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const next = tab.dataset.modeTab === 'monday' ? $('tab-thursday') : $('tab-monday');
+    next.click(); next.focus();
+  });
+});
 try { $('history-key-value').value = historyKey(); refreshHistory().catch(error => historyStatus(error.message, 'error')); }
 catch (error) { historyStatus(error.message || 'Histórico indisponível neste navegador.', 'error'); }
 if (location.protocol === 'file:') status('Abra o projeto por um servidor local. Consulte as instruções do README.', 'error');

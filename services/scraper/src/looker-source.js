@@ -265,6 +265,44 @@ export function planExtraction(config) {
   };
 }
 
+/** The Thursday edition keeps its five proposals as editorial text on Destaques. */
+export function planThursdayExtraction(config) {
+  const name = clean(config?.shareable?.name);
+  const entry = config?.navigationInfo?.navItems?.find(item => folded(item.page?.displayName) === 'destaques')?.page;
+  const page = config?.page?.find(item => item.pageId === entry?.pageId);
+  if (!/2\s*[ªº°]?\s*edi[çc][aã]o/i.test(name) || !page) throw new SourceError('O link não contém a página de destaques da edição de quinta.');
+  const texts = textComponents(page);
+  const ranks = [1, 2, 3, 4, 5].map(rank => texts.find(item => item.text === String(rank) && item.left < 100));
+  if (ranks.some(rank => !rank) || ranks.some((rank, index) => index > 0 && rank.top <= ranks[index - 1].top)) {
+    throw new SourceError('Não foi possível identificar as cinco propostas da edição de quinta.');
+  }
+  const overview = texts.find(item => item.top < ranks[0].top && item.text.length > 100 && !/espaçamento/i.test(item.text))?.text;
+  const duration = pageProps(page).dateDuration;
+  const date = value => {
+    const digits = String(value ?? '');
+    if (!/^\d{8}$/.test(digits)) throw new SourceError('O período da edição de quinta não foi identificado.');
+    return `${Number(digits.slice(6, 8))} de ${['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'][Number(digits.slice(4, 6)) - 1]} de ${digits.slice(0, 4)}`;
+  };
+  const week = name.match(/(\d{1,2})\s*[ªº°]?\s*Semana/i)?.[1];
+  if (!week || !overview || !duration?.startAnchor || !duration?.endAnchor) throw new SourceError('Os destaques ou o período da edição de quinta estão incompletos.');
+  const details = ranks.map((rank, index) => {
+    const block = texts.filter(item => item.top >= rank.top && item.top < (ranks[index + 1]?.top ?? Infinity));
+    const heading = block.find(item => /\bPostagens\s*:/i.test(item.text) && /\bEngajamento\s*:/i.test(item.text));
+    const match = heading?.text.match(/((?:PLP?|PEC)\s*\d+\s*\/\s*\d{4})\s*\|\s*Postagens\s*:\s*([\d.]+)\s+Engajamento\s*:\s*([\d.]+)\s*pts?\.?\s*\(\s*([\d.,]+)\s*%\s*\)/i);
+    const description = block.find(item => item.top > (heading?.top ?? rank.top) && !/^(?:📊|🎯|📢)/u.test(item.text) && !/espaçamento/i.test(item.text) && item.text.length > 30)?.text;
+    const section = prefix => block.find(item => folded(item.text).includes(prefix))?.text.replace(/^[^:]+:\s*/u, '').trim();
+    const channel = section('canal de destaque');
+    const mobilized = section('o que mobilizou');
+    const opinion = section('o que dizem');
+    if (!match || !description || !channel || !mobilized || !opinion) {
+      throw new SourceError(`Os dados da proposta ${index + 1} da edição de quinta estão incompletos.`);
+    }
+    return { title: clean(match[1]), description, posts: Number(match[2].replaceAll('.', '')),
+      engagement: Number(match[3].replaceAll('.', '')), percent: match[4].replace('.', ',') + '%', channel, mobilized, opinion };
+  });
+  return { kind: 'thursday', week, edition: '2ª Edição', period: `${date(duration.startAnchor)} a ${date(duration.endAnchor)}`, overview, details };
+}
+
 export function dataValue(response, previous = false) {
   const datasets = (response?.dataSubset || []).filter(item => Boolean(item.isCompare) === previous && !item.isTotals).map(item => item.dataset?.tableDataset).filter(Boolean);
   const table = datasets[0], column = table?.column?.[0];
@@ -281,6 +319,10 @@ export async function scrapeReport(value, { fetcher = fetch, now = () => new Dat
   const url = validateSourceUrl(value).href;
   const source = await resolveReportLink(url, fetcher);
   const model = await googleRequest('getReport', { reportId: source.reportId, includePages: true, updateViewedDate: false, updateFirestore: false, draftRequestMode: 0, mobileFriendlyView: false }, fetcher);
+  if (/2\s*[ªº°]?\s*edi[çc][aã]o/i.test(model.reportConfig?.shareable?.name || '')) {
+    return { report: planThursdayExtraction(model.reportConfig), source: { url, resolvedUrl: source.resolvedUrl,
+      title: clean(model.reportConfig.shareable.name), fetchedAt: now().toISOString(), adapter: 'camara-looker-thursday-v1' } };
+  }
   const plan = planExtraction(model.reportConfig);
   // Google validates each batch in the context of one visible report page.
   const groups = Map.groupBy(plan.tasks, task => task.request.requestContext.reportContext.pageId);

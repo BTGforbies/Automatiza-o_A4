@@ -21,6 +21,7 @@ output = root / 'output' / 'pdf'
 output.mkdir(parents=True, exist_ok=True)
 report_url = 'https://cd.leg.br/CDRedes1_Semana47'
 source_fixture = json.loads((root / 'assets/data/example-report.json').read_text(encoding='utf-8'))
+thursday_fixture = json.loads((root / 'tests/fixtures/thursday-report.json').read_text(encoding='utf-8'))
 class TestHandler(http.server.SimpleHTTPRequestHandler):
     reports = {}
 
@@ -30,7 +31,7 @@ class TestHandler(http.server.SimpleHTTPRequestHandler):
             return self.json_response(401, {'error': 'Chave inválida.'})
         report_id = self.path.removeprefix('/api/history/').split('/')[0] if self.path.startswith('/api/history/') else None
         if method == 'GET' and report_id is None:
-            items = [{k: v for k, v in item.items() if k not in ('report', 'owner')} for item in self.reports.values() if item['owner'] == key]
+            items = [{**{k: v for k, v in item.items() if k not in ('report', 'owner')}, 'kind': item['report'].get('kind', 'monday')} for item in self.reports.values() if item['owner'] == key]
             return self.json_response(200, {'reports': items})
         if method == 'GET':
             item = self.reports.get(report_id)
@@ -81,7 +82,7 @@ class TestHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(json.dumps({'error': 'Painel indisponível para leitura.'}).encode())
             return
-        data = json.loads(json.dumps(source_fixture))
+        data = json.loads(json.dumps(thursday_fixture if 'CDRedes2_' in request['url'] else source_fixture))
         data['evolution'] = 'EVOLUCAO ORIGINAL NAO COPIAR'
         data['panorama'] = 'PANORAMA ORIGINAL NAO COPIAR'
         if 'queda=1' in request['url']:
@@ -309,8 +310,56 @@ with sync_playwright() as playwright:
     filled_pdf = pymupdf.open(output / 'argumento-preenchido.pdf')
     assert len(filled_pdf) == 4 and filled_pdf[1].get_images()
     filled_pdf.close()
+    # The second tab imports the Thursday edition and uses its text-only A4 layout.
+    page.goto(base + '/index.html')
+    page.locator('#tab-thursday').click()
+    assert page.locator('#tab-thursday').get_attribute('aria-selected') == 'true'
+    page.locator('#url').fill('https://cd.leg.br/CDRedes2_Semana48')
+    page.locator('#generate').click()
+    page.wait_for_function("!document.getElementById('print').disabled")
+    assert page.locator('#output .thursday-page').count() == 3
+    assert page.evaluate("[...document.querySelectorAll('#output .thursday-page')].map(p=>[...p.querySelectorAll('.thursday-proposal')].map(x=>x.dataset.proposalIndex)).every((group,i)=>JSON.stringify(group)===JSON.stringify(i===0?['0']:i===1?['1','2']:['3','4']))")
+    assert page.evaluate("[...document.querySelectorAll('#output .thursday-body')].every(body=>body.lastElementChild.getBoundingClientRect().bottom<=body.getBoundingClientRect().bottom+1)")
+    assert page.locator('#output .thursday-proposal').count() == 5
+    assert page.locator('#output .report-chart').count() == 0
+    assert 'PARCIAL DA SEMANA' in page.locator('#output').inner_text()
+    assert page.locator('#output .thursday-proposal').first.locator('.thursday-title').inner_text() == 'PLP 299/2026'
+    assert page.locator('#output .thursday-proposal').last.locator('.thursday-title').inner_text() == 'PL 4675/2025'
+    page.emulate_media(media='print')
+    page.pdf(path=str(output / 'quinta-previa-a4.pdf'), print_background=True, prefer_css_page_size=True)
+    page.emulate_media(media='screen')
+    page.locator('#output [data-field="details.0.opinion"]').fill('Texto de quinta corrigido diretamente no A4.')
+    page.locator('#apply-preview').click()
+    page.wait_for_function("!document.getElementById('download-pdf').disabled")
+    assert page.locator('#output [data-field="details.0.opinion"]').inner_text() == 'Texto de quinta corrigido diretamente no A4.'
+    with page.expect_download(timeout=60000) as thursday_info:
+        page.locator('#download-pdf').click()
+    assert thursday_info.value.suggested_filename == 'A4-nas-Redes-Semana-48-Quinta.pdf'
+    thursday_info.value.save_as(str(output / 'quinta-corrigida-a4.pdf'))
+    thursday_pdf = pymupdf.open(output / 'quinta-corrigida-a4.pdf')
+    assert len(thursday_pdf) == 3
+    assert all(abs(p.rect.width - 595.28) < 1 and abs(p.rect.height - 841.89) < 1 for p in thursday_pdf)
+    assert all(any(link.get('uri') == 'https://cd.leg.br/CDRedes2_Semana48' for link in p.get_links()) for p in thursday_pdf)
+    thursday_pdf.close()
+    page.reload()
+    page.locator('#history-list .history-item').filter(has_text='CDRedes2_Semana48').first.get_by_role('button', name='Abrir e editar').click()
+    page.wait_for_function("document.querySelector('#tab-thursday').getAttribute('aria-selected') === 'true' && document.querySelectorAll('#output .thursday-page').length === 3")
+    assert page.locator('#output [data-field="details.0.opinion"]').inner_text() == 'Texto de quinta corrigido diretamente no A4.'
+    page.goto(base + '/index.html')
+    page.locator('#tab-thursday').click()
+    page.locator('#url').fill('https://cd.leg.br/CDRedes2_Semana48?direto=1')
+    with page.expect_download(timeout=60000) as thursday_direct_info:
+        page.locator('#save-direct').click()
+    assert thursday_direct_info.value.suggested_filename == 'A4-nas-Redes-Semana-48-Quinta.pdf'
+    assert page.locator('#output').is_hidden()
+    page.goto(base + '/index.html')
+    page.locator('#url').fill('https://cd.leg.br/CDRedes2_Semana48')
+    page.locator('#generate').click()
+    page.wait_for_function("document.getElementById('status').classList.contains('error')")
+    assert 'aba Quinta' in page.locator('#status').inner_text()
+    assert page.locator('#editor').is_hidden()
     assert not errors, errors
-    results['application'] = {'urlImport': True, 'exampleButtonRemoved': True, 'automaticQr': True, 'failedReadWithoutFallback': True, 'newNarratives': True, 'inlineEditing': True, 'coverLimitsEnforced': True, 'overviewStaysOnFirstPage': True, 'manualCorrectionsPreserved': True, 'negativeArrowRed': True, 'saveWithoutPreview': True, 'historyEditDelete': True, 'headerUncovered': True, 'qrCornersClean': True, 'downloadAtEnd': True, 'automaticDownload': download.suggested_filename, 'downloadPages': 4, 'printDialogOpened': False, 'browserErrors': errors}
+    results['application'] = {'urlImport': True, 'exampleButtonRemoved': True, 'automaticQr': True, 'failedReadWithoutFallback': True, 'newNarratives': True, 'inlineEditing': True, 'coverLimitsEnforced': True, 'overviewStaysOnFirstPage': True, 'manualCorrectionsPreserved': True, 'negativeArrowRed': True, 'saveWithoutPreview': True, 'historyEditDelete': True, 'thursdayTab': True, 'thursdayPages': 3, 'thursdayDirectDownload': True, 'thursdayHistory': True, 'headerUncovered': True, 'qrCornersClean': True, 'downloadAtEnd': True, 'automaticDownload': download.suggested_filename, 'downloadPages': 4, 'printDialogOpened': False, 'browserErrors': errors}
     print(json.dumps(results, ensure_ascii=False, indent=2))
     (output / 'checks.json').write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding='utf-8')
     browser.close()

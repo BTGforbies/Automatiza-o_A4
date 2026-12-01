@@ -5,40 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A4 nas Redes | Gerador de relatórios</title>
   <meta name="description" content="Transforme o relatório Câmara nas Redes em um resumo PDF com QR code e link para a versão completa.">
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
   <link rel="stylesheet" href="assets/css/report.css?v=8">
+  <link rel="stylesheet" href="assets/css/thursday.css?v=1">
 </head>
 <body>
   <main class="shell">
     <div class="brand"><span class="brand-mark" aria-hidden="true">A4</span> A4 nas Redes</div>
+    <div class="edition-tabs" role="tablist" aria-label="Dia do relatório">
+      <button id="tab-monday" class="edition-tab active" type="button" role="tab" aria-selected="true" aria-controls="workflow-panel" data-mode-tab="monday">Segunda <span>1ª edição</span></button>
+      <button id="tab-thursday" class="edition-tab" type="button" role="tab" aria-selected="false" aria-controls="workflow-panel" data-mode-tab="thursday" tabindex="-1">Quinta <span>2ª edição</span></button>
+    </div>
+    <div id="workflow-panel" role="tabpanel" aria-labelledby="tab-monday">
     <section class="hero" aria-labelledby="title">
-      <div><p class="eyebrow">Câmara nas Redes · resumo executivo</p><h1 id="title">Seu relatório no modelo A4.</h1><p class="lede">Informe o link do relatório para importar os dados e gerar o QR code. Visualize e corrija diretamente no A4 ou salve o PDF sem abrir a prévia.</p></div>
+      <div><p id="edition-eyebrow" class="eyebrow">Câmara nas Redes · resumo executivo</p><h1 id="title">Seu relatório no modelo A4.</h1><p id="edition-lede" class="lede">Informe o link do relatório para importar os dados e gerar o QR code. Visualize e corrija diretamente no A4 ou salve o PDF sem abrir a prévia.</p></div>
       <div class="hero-art" aria-hidden="true"><div class="sheet"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="bars"><i></i><i></i><i></i><i></i></div></div><div class="qr-art"></div></div>
     </section>
     <section class="panel" aria-labelledby="form-title">
-      <div class="panel-head"><div><h2 id="form-title">Preparar o relatório</h2><p>Cole o link público do Câmara nas Redes. O QR code é gerado automaticamente.</p></div><span class="step">01 / Dados</span></div>
+      <div class="panel-head"><div><h2 id="form-title">Preparar o relatório</h2><p id="form-description">Cole o link público do Câmara nas Redes. O QR code é gerado automaticamente.</p></div><span class="step">01 / Dados</span></div>
       <form id="generator-form">
         <div class="field full"><label for="url">Link do relatório</label><span id="url-hint" class="hint">Use o link de cd.leg.br ou do painel público do Looker Studio.</span><input id="url" type="url" placeholder="https://cd.leg.br/…" aria-describedby="url-hint" autocomplete="url" required></div>
-        <div class="actions"><button id="generate" type="submit">Visualizar e salvar</button><button id="save-direct" class="secondary" type="submit" data-mode="direct">Salvar sem visualizar</button><p class="privacy">O serviço consulta o painel público pelo link. A revisão, o QR code e a montagem do PDF acontecem no seu navegador.</p></div>
+        <div class="actions"><button id="generate" type="submit">Visualizar e salvar</button><button id="save-direct" class="secondary" type="submit" data-mode="direct">Salvar sem visualizar</button><p id="privacy-description" class="privacy">O serviço consulta o painel público pelo link. A revisão, o QR code e a montagem do PDF acontecem no seu navegador.</p></div>
       </form>
       <p id="status" class="status" role="status" aria-live="polite"></p>
       <p id="source-status" class="hint" hidden></p>
     </section>
     <section id="editor" class="panel editor" hidden aria-labelledby="editor-title">
-      <div class="panel-head"><div><h2 id="editor-title">Seu relatório está pronto para revisão</h2><p>Visualize para corrigir no próprio A4 ou salve diretamente. O texto inicial e a metodologia são fixos.</p></div><span class="step">02 / Saída</span></div>
+      <div class="panel-head"><div><h2 id="editor-title">Seu relatório está pronto para revisão</h2><p id="editor-description">Visualize para corrigir no próprio A4 ou salve diretamente. O texto inicial e a metodologia são fixos.</p></div><span class="step">02 / Saída</span></div>
       <p id="narrative-status" class="privacy"></p>
       <form id="editor-form">
         <div class="actions"><button id="render" type="submit">Visualizar e salvar</button><button id="save-no-preview" class="secondary" type="submit" data-mode="direct">Salvar sem visualizar</button><span id="page-count" role="status"></span></div>
         <details class="data-review"><summary>Ajustar dados e textos antes de gerar</summary><button id="regenerate-texts" class="secondary" type="button">Gerar novamente Evolução e Panorama</button><div id="editor-fields" class="editor-grid"></div></details>
       </form>
     </section>
+    </div>
     <section id="history" class="panel history" aria-labelledby="history-title">
       <div class="panel-head"><div><h2 id="history-title">Histórico de relatórios</h2><p>Os relatórios gerados ficam salvos para você abrir, corrigir e baixar novamente.</p></div><span class="step">03 / Histórico</span></div>
       <p id="history-status" class="hint" role="status" aria-live="polite">Carregando histórico…</p>
       <div id="history-list" class="history-list"></div>
       <details class="history-access"><summary>Usar o histórico em outro dispositivo</summary><p class="hint">Guarde esta chave em privado: quem a tiver poderá editar e excluir seus relatórios.</p><div class="history-key-row"><input id="history-key-value" type="text" readonly aria-label="Chave de acesso ao histórico"><button id="history-copy" type="button" class="secondary">Copiar chave</button></div><div class="history-key-row"><input id="history-key-import" type="text" placeholder="Cole uma chave existente" aria-label="Chave de outro dispositivo"><button id="history-import" type="button" class="secondary">Usar chave</button></div></details>
     </section>
-    <footer>Dados do painel Câmara nas Redes, com revisão antes do download. O QR code sempre aponta para o link informado.</footer>
+    <footer id="site-footer">Dados do painel Câmara nas Redes, com revisão antes do download. O QR code sempre aponta para o link informado.</footer>
   </main>
   <section id="preview-actions" class="preview-actions" hidden aria-label="Correção do relatório A4">
     <p id="preview-edit-status" role="status" aria-live="polite">Clique nos textos e números do A4 para corrigir.</p>
@@ -61,6 +68,6 @@
     <p id="download-status" role="status" aria-live="polite">Baixe o relatório A4 para o seu dispositivo.</p>
   </section>
 
-  <script type="module" src="assets/js/app.js?v=8"></script>
+  <script type="module" src="assets/js/app.js?v=9"></script>
 </body>
 </html>

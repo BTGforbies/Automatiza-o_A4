@@ -42,7 +42,9 @@ function validReport(input) {
   return { url, report };
 }
 
-const summary = row => ({ id: row.id, url: row.url, week: row.week, period: row.period, createdAt: row.created_at, updatedAt: row.updated_at });
+const summary = row => ({ id: row.id, url: row.url, week: row.week, period: row.period,
+  kind: JSON.parse(row.report_json).kind === 'thursday' ? 'thursday' : 'monday',
+  createdAt: row.created_at, updatedAt: row.updated_at });
 
 export async function handleHistory(request, env, pathname, reply) {
   if (!env.DB) return reply({ error: 'Banco do histórico indisponível.' }, 503);
@@ -50,7 +52,7 @@ export async function handleHistory(request, env, pathname, reply) {
     const owner = await ownerHash(request);
     if (pathname === '/api/history') {
       if (request.method === 'GET') {
-        const rows = await env.DB.prepare('SELECT id, url, week, period, created_at, updated_at FROM reports WHERE owner_hash = ? ORDER BY updated_at DESC').bind(owner).all();
+        const rows = await env.DB.prepare('SELECT id, url, week, period, report_json, created_at, updated_at FROM reports WHERE owner_hash = ? ORDER BY updated_at DESC').bind(owner).all();
         return reply({ reports: (rows.results || []).map(summary) });
       }
       if (request.method === 'POST') {
@@ -58,7 +60,7 @@ export async function handleHistory(request, env, pathname, reply) {
         const id = crypto.randomUUID().replaceAll('-', ''), now = new Date().toISOString();
         await env.DB.prepare('INSERT INTO reports (id, owner_hash, url, week, period, report_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
           .bind(id, owner, url, report.week, report.period, JSON.stringify(report), now, now).run();
-        return reply({ report: { id, url, week: report.week, period: report.period, createdAt: now, updatedAt: now } }, 201);
+        return reply({ report: { id, url, week: report.week, period: report.period, kind: report.kind === 'thursday' ? 'thursday' : 'monday', createdAt: now, updatedAt: now } }, 201);
       }
       return reply({ error: 'Método não permitido.' }, 405, { Allow: 'GET, POST, OPTIONS' });
     }
@@ -73,7 +75,7 @@ export async function handleHistory(request, env, pathname, reply) {
       const now = new Date().toISOString();
       const result = await env.DB.prepare('UPDATE reports SET url = ?, week = ?, period = ?, report_json = ?, updated_at = ? WHERE id = ? AND owner_hash = ?')
         .bind(url, report.week, report.period, JSON.stringify(report), now, id, owner).run();
-      return result.meta?.changes ? reply({ report: { id, url, week: report.week, period: report.period, updatedAt: now } }) : reply({ error: 'Relatório não encontrado.' }, 404);
+      return result.meta?.changes ? reply({ report: { id, url, week: report.week, period: report.period, kind: report.kind === 'thursday' ? 'thursday' : 'monday', updatedAt: now } }) : reply({ error: 'Relatório não encontrado.' }, 404);
     }
     if (request.method === 'DELETE') {
       const result = await env.DB.prepare('DELETE FROM reports WHERE id = ? AND owner_hash = ?').bind(id, owner).run();

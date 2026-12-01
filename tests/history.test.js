@@ -61,6 +61,15 @@ test('histórico rejeita chave, fonte, origem e método inválidos', async () =>
   assert.match(preflight.headers.get('Access-Control-Allow-Headers'), /X-A4-History-Key/);
 });
 
+test('histórico identifica a edição de quinta mesmo com link direto do Looker', async () => {
+  const directUrl = 'https://lookerstudio.google.com/reporting/db9738ab-13fa-4594-b105-fd05b849c46d';
+  const thursday = { ...report, kind: 'thursday', week: '48', period: '23 a 25 nov. 2026' };
+  assert.equal((await request('POST', '/api/history', KEY_B, { url: directUrl, report: thursday })).status, 201);
+  const list = (await (await request('GET', '/api/history', KEY_B)).json()).reports;
+  assert.equal(list.length, 1);
+  assert.equal(list[0].kind, 'thursday');
+});
+
 test('chave do navegador é estável e pode ser transferida', () => {
   const values = new Map();
   const storage = { getItem: key => values.get(key), setItem: (key, value) => values.set(key, value) };

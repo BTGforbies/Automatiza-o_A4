@@ -1,7 +1,7 @@
 import { growthInfo } from './report-growth.js';
 import { fitCoverText } from './cover-text.js';
 
-const fieldPattern = /^(?:week|period|edition|growth|annualMedian|totalEngagement|totalPosts|totalReach|evolution|panorama|details\.\d+\.(?:title|description|context|related|analyzed|engagement|posts|authors|reach|percent|arguments\.\d+\.(?:label|percent)))$/;
+const fieldPattern = /^(?:week|period|edition|growth|annualMedian|totalEngagement|totalPosts|totalReach|evolution|panorama|overview|details\.\d+\.(?:title|description|context|related|analyzed|engagement|posts|authors|reach|percent|channel|mobilized|opinion|arguments\.\d+\.(?:label|percent)))$/;
 
 export function setReportField(report, path, value) {
   if (!fieldPattern.test(path)) throw new Error('Campo de edição inválido.');

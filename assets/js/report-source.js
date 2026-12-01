@@ -11,12 +11,23 @@ export function reportLink(value) {
   return url.href;
 }
 
-export function validateScrapedReport(payload, requestedUrl) {
+export function validateScrapedReport(payload, requestedUrl, expectedKind = 'monday') {
   const input = payload?.report;
   const fail = () => { throw new Error('A leitura do link retornou dados incompletos. Confira o painel e tente novamente.'); };
   if (!input || !Array.isArray(input.details) || input.details.length !== 5 || payload.source?.url !== requestedUrl) fail();
   const text = value => typeof value === 'string' && value.trim().length > 0;
   const numeric = value => typeof value === 'number' && Number.isFinite(value) && value >= 0;
+  if (expectedKind === 'thursday') {
+    if (input.kind !== 'thursday') throw new Error('Este link é da edição de segunda. Abra a aba Segunda para importá-lo.');
+    if (!text(input.week) || !text(input.period) || !text(input.overview) || !input.details.every(item =>
+      ['title', 'description', 'percent', 'channel', 'mobilized', 'opinion'].every(key => text(item[key]))
+      && numeric(item.posts) && numeric(item.engagement))) fail();
+    return { report: { kind: 'thursday', week: input.week, edition: '2ª Edição', period: input.period,
+      overview: input.overview, details: input.details.map(item => ({ title: item.title, description: item.description,
+        posts: item.posts, engagement: item.engagement, percent: item.percent,
+        channel: item.channel, mobilized: item.mobilized, opinion: item.opinion })) }, source: payload.source };
+  }
+  if (input.kind === 'thursday') throw new Error('Este link é da edição de quinta. Abra a aba Quinta para importá-lo.');
   if (!text(input.week) || !text(input.period) || !text(input.growth) || !['totalEngagement', 'totalPosts', 'totalReach'].every(key => numeric(input[key]))) fail();
   if (!input.totalEngagement || !input.totalPosts) fail();
   const details = input.details.map(item => {
@@ -33,7 +44,7 @@ export function validateScrapedReport(payload, requestedUrl) {
     totalEngagement: input.totalEngagement, totalPosts: input.totalPosts, totalReach: input.totalReach, details }, source: payload.source };
 }
 
-export async function readReportLink(value, { endpoint = sourceEndpoint(), fetcher = fetch, timeoutMs = SOURCE_CONFIG.timeoutMs } = {}) {
+export async function readReportLink(value, { endpoint = sourceEndpoint(), fetcher = fetch, timeoutMs = SOURCE_CONFIG.timeoutMs, expectedKind = 'monday' } = {}) {
   const url = reportLink(value);
   if (!endpoint) throw new Error('O serviço de leitura de links ainda não está configurado. Consulte as instruções de execução do projeto.');
   let response;
@@ -48,5 +59,5 @@ export async function readReportLink(value, { endpoint = sourceEndpoint(), fetch
   let payload;
   try { payload = await response.json(); } catch { throw new Error('O serviço de leitura não retornou uma resposta válida.'); }
   if (!response.ok) throw new Error(typeof payload.error === 'string' ? payload.error : 'Não foi possível ler o relatório pelo link.');
-  return validateScrapedReport(payload, url);
+  return validateScrapedReport(payload, url, expectedKind);
 }

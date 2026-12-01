@@ -1,0 +1,26 @@
+.thursday-page { color: #444; font-size: 11.5pt; line-height: 1.26; }
+.thursday-header { position: absolute; inset: 0 0 auto; height: 55pt; padding: 7pt 20pt; background: #1ca5d5; color: #fff; text-decoration: none; }
+.thursday-brand { font-size: 17pt; line-height: 1.15; font-weight: 400; }
+.thursday-brand strong { font-weight: 750; }
+.thursday-period { margin-top: 3pt; font-size: 12pt; line-height: 1.15; }
+.thursday-footer { height: 28.55pt; }
+.thursday-body { position: absolute; left: 22pt; right: 22pt; top: 73pt; bottom: 43pt; display: flex; flex-direction: column; gap: 23pt; }
+.thursday-body > * { flex: 0 0 auto; }
+.thursday-overview h2 { margin: 0 0 10pt; padding: 3pt; background: #f0f0f0; text-align: center; color: #666; font-size: 15pt; line-height: 1.2; }
+.thursday-overview p { margin: 0; padding: 0 4pt; color: #666; font-size: 12pt; line-height: 1.35; text-align: justify; }
+.thursday-participation { margin: 36pt 0 -11pt; border-bottom: 1pt solid #b9b9b9; color: #444; font-size: 13pt; line-height: 1.35; }
+.thursday-proposal { min-width: 0; }
+.thursday-proposal-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 0 3pt; min-height: 30pt; padding: 3pt 7pt; background: #ededed; font-size: 11pt; }
+.thursday-rank { display: inline-grid; place-items: center; flex: 0 0 19pt; height: 19pt; border-radius: 50%; background: #1ca5d5; color: white; font-size: 9pt; font-weight: 700; margin-right: 2pt; }
+.thursday-title { color: #07513b; text-decoration: underline; font-size: 12pt; white-space: nowrap; }
+.thursday-separator { color: #777; font-weight: 700; }
+.thursday-description { margin: 5pt 7pt 11pt; color: #111; font-size: 12pt; line-height: 1.25; }
+.thursday-paragraph { margin: 0 7pt 11pt; color: #626262; font-size: 11.5pt; line-height: 1.3; text-align: justify; }
+.thursday-paragraph:last-child { margin-bottom: 0; }
+.thursday-paragraph strong { font-weight: 750; }
+.thursday-icon { display: inline-block; width: 18pt; text-align: left; font-size: 12pt; }
+.thursday-body.compact { gap: 13pt; }
+.thursday-body.compact .thursday-overview p { font-size: 11pt; line-height: 1.28; }
+.thursday-body.compact .thursday-description { font-size: 11pt; margin-bottom: 7pt; }
+.thursday-body.compact .thursday-paragraph { font-size: 10.5pt; line-height: 1.25; margin-bottom: 7pt; }
+.thursday-body.compact .thursday-participation { margin-top: 8pt; }

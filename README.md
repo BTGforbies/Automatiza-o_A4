@@ -1,21 +1,23 @@
 # A4 nas Redes
 
-Aplicação para ler um relatório **Câmara nas Redes pelo link**, revisar seus dados e gerar um PDF no modelo A4 aprovado. O QR code é criado automaticamente a partir do mesmo endereço.
+Aplicação para ler as duas edições semanais do **Câmara nas Redes pelo link**, revisar seus dados e gerar PDFs A4. A edição de segunda mantém o QR code criado automaticamente a partir do endereço informado.
 
 Página pública: [A4 nas Redes](https://corip-direx.github.io/A4-nas-Redes/).
 
 ## Usar
 
-1. Cole o link público do relatório de `cd.leg.br` ou do Looker Studio.
+1. Escolha **Segunda** (1ª edição) ou **Quinta** (2ª edição) e cole o link público correspondente de `cd.leg.br` ou do Looker Studio.
 2. Escolha **Visualizar e salvar** para abrir o A4 ou **Salvar sem visualizar** para baixar o PDF diretamente.
-3. Na prévia, clique nos textos, números e argumentos para corrigir no próprio relatório. O texto inicial e a metodologia são fixos.
+3. Na prévia, clique nos textos e números para corrigir no próprio relatório. Na edição de segunda, os argumentos ausentes podem ser preenchidos com texto e percentual antes de salvar; o texto inicial e a metodologia são fixos.
 4. Use **Aplicar correções no A4** ou **Salvar PDF automaticamente**. O download incorpora também as correções pendentes.
 
 Cada relatório visualizado ou salvo entra no **Histórico de relatórios**. Use **Abrir e editar** para retomar a versão salva, corrigir o A4 e baixar outro PDF. **Excluir** remove o registro após confirmação. O banco guarda os dados e textos do relatório, além do link de origem; o PDF é gerado novamente no navegador quando solicitado.
 
 O histórico é protegido por uma chave aleatória criada neste navegador. Em **Usar o histórico em outro dispositivo**, copie a chave e informe-a no outro navegador para acessar os mesmos registros. Guarde-a em privado: ela dá permissão para editar e excluir. Se perder a chave, os registros antigos não poderão ser recuperados. Relatórios anteriores à criação do histórico não aparecem automaticamente.
 
-O painel **Ajustar dados e textos antes de gerar** oferece os mesmos campos em formulário. As duas formas de edição são sincronizadas. **Gerar novamente Evolução e Panorama** substitui os dois textos por uma nova síntese dos dados atuais.
+O painel **Ajustar dados e textos antes de gerar** oferece os mesmos campos em formulário. As duas formas de edição são sincronizadas. Na aba Segunda, **Gerar novamente Evolução e Panorama** substitui os dois textos por uma nova síntese dos dados atuais.
+
+Na aba Quinta, a saída segue o modelo azul da 2ª edição: **Parcial da semana** e cinco propostas com postagens, engajamento, participação, **Canal de Destaque**, **O que mobilizou** e **O que dizem**. O relatório de referência ocupa três páginas A4, com uma proposta na primeira página e duas nas seguintes. Essa edição não apresenta gráficos nem QR code; o cabeçalho continua abrindo o link completo.
 
 A entrada passou a ser o link: o sistema não solicita o PDF de origem nem uma imagem de QR code. O botão de teste com dados do modelo foi removido. Os dados de referência existentes no repositório são usados apenas pelos testes.
 
@@ -33,11 +35,13 @@ Navegador → novos textos → revisão no A4 → PDF
 
 O GitHub Pages hospeda a interface estática, a fonte e os recursos do relatório. O serviço em `services/scraper/` resolve o link, extrai a configuração do painel e consulta os indicadores com seus próprios filtros e períodos. O navegador recebe os dados estruturados necessários ao A4. Não são usadas credenciais Google.
 
-O adaptador suporta o formato **Câmara nas Redes com as páginas Destaques e Analítico e cinco páginas de propostas** no Looker Studio/Data Studio. O contexto de cada projeto vem do respectivo texto no Resumo Executivo da primeira página. As páginas de propostas fornecem títulos, descrições, três argumentos, amostra analisada, engajamento, postagens, autores e alcance. A variação usa a comparação da semana anterior disponibilizada no painel; os percentuais usam o total de engajamento extraído.
+O adaptador da **1ª edição** suporta o formato com as páginas Destaques e Analítico e cinco páginas de propostas no Looker Studio/Data Studio. O contexto de cada projeto vem do respectivo texto no Resumo Executivo da primeira página. As páginas de propostas fornecem títulos, descrições, três argumentos, amostra analisada, engajamento, postagens, autores e alcance. A variação usa a comparação da semana anterior disponibilizada no painel; os percentuais usam o total de engajamento extraído.
+
+O adaptador da **2ª edição** lê os cinco blocos editoriais da página Destaques e o período configurado no painel. Ele preserva a ordem das propostas e extrai os três textos de análise de cada uma. O navegador usa um modelo e um renderizador próprios para essa edição, sem passar pela síntese ou pelos gráficos de segunda.
 
 São aceitos links HTTPS de `cd.leg.br`, `camara.leg.br`, `www.camara.leg.br`, `lookerstudio.google.com` e `datastudio.google.com`. Os redirecionamentos são validados e somente os endpoints públicos do painel são consultados. Links privados, dados incompletos, layouts diferentes e falhas de rede são informados sem substituição por dados demonstrativos. Mudanças no formato do Looker Studio podem exigir atualização do adaptador.
 
-O QR é gerado localmente em PNG, com correção de erros média e margem branca de quatro módulos. Ele codifica o link informado e dispensa imagens ou serviços externos de QR. Todo o cabeçalho de cada página A4 é clicável e abre esse endereço na web, inclusive no PDF exportado. A área branca do cabeçalho é aproveitada para ampliar o QR sem remover a margem necessária à leitura.
+Na edição de segunda, o QR é gerado localmente em PNG, com correção de erros média e margem branca de quatro módulos. Ele codifica o link informado e dispensa imagens ou serviços externos de QR. Todo o cabeçalho de cada página A4 é clicável e abre esse endereço na web, inclusive no PDF exportado. A área branca do cabeçalho de segunda é aproveitada para ampliar o QR sem remover a margem necessária à leitura.
 
 ## Executar localmente
 
@@ -95,6 +99,8 @@ assets/js/report-content.js      Texto inicial e metodologia fixos
 assets/js/report-narratives.js   Síntese de Evolução e Panorama
 assets/js/narrative-prompts.js   Prompts e endpoint opcional de IA
 assets/js/report-renderer.js     Montagem e paginação do A4
+assets/js/thursday-model.js      Dados da edição de quinta
+assets/js/thursday-renderer.js   Montagem do A4 azul de quinta
 assets/js/report-editing.js      Edição no relatório
 assets/js/cover-text.js          Limites e encaixe dos destaques
 assets/js/pdf-download.js        Download do PDF

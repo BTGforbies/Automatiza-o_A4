@@ -26,7 +26,7 @@ function loadExportTools() {
 
 export function reportFilename(report = {}) {
   const week = String(report.week || 'relatorio').replace(/[^\p{L}\p{N}_-]/gu, '-');
-  return `A4-nas-Redes-Semana-${week}.pdf`;
+  return `A4-nas-Redes-Semana-${week}${report.kind === 'thursday' ? '-Quinta' : ''}.pdf`;
 }
 
 /** Download the actual preview, one A4 page at a time, without the print dialog. */
