@@ -6,7 +6,7 @@ export function normalizeThursdayReport(input = {}) {
     kind: 'thursday', week: text(input.week), edition: '2ª Edição', period: text(input.period),
     overview: text(input.overview),
     details: (input.details || []).map(item => ({
-      title: text(item.title), description: text(item.description), posts: count(item.posts),
+      title: text(item.title), description: text(item.description), related: text(item.related), posts: count(item.posts),
       engagement: count(item.engagement), percent: text(item.percent),
       channel: text(item.channel), mobilized: text(item.mobilized), opinion: text(item.opinion)
     }))

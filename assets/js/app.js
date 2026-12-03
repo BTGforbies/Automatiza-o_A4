@@ -1,9 +1,9 @@
 import { normalizeReport, missingArguments } from './report-model.js?v=5';
-import { readReportLink, reportLink } from './report-source.js?v=7';
+import { readReportLink, reportLink } from './report-source.js?v=8';
 import { generateQrCode } from './qr-code.js?v=5';
 import { renderReport } from './report-renderer.js?v=6';
-import { renderThursdayReport } from './thursday-renderer.js?v=1';
-import { normalizeThursdayReport, missingThursdayFields } from './thursday-model.js?v=1';
+import { renderThursdayReport } from './thursday-renderer.js?v=2';
+import { normalizeThursdayReport, missingThursdayFields } from './thursday-model.js?v=2';
 import { downloadReportPdf, reportFilename } from './pdf-download.js?v=4';
 import { generateNarratives } from './report-narratives.js?v=5';
 import { attachReportEditing, setReportField } from './report-editing.js?v=5';
@@ -175,7 +175,7 @@ function openEditor(input) {
       const group = document.createElement('fieldset'); group.className = 'proposal-editor full';
       const legend = document.createElement('legend'); legend.textContent = `Proposta ${index + 1}`; group.append(legend);
       const prefix = `details.${index}.`;
-      for (const [label, key] of [['Título', 'title'], ['Descrição', 'description'], ['Participação no total (%)', 'percent']]) field(group, label, prefix + key, item[key]);
+      for (const [label, key] of [['Título', 'title'], ['Descrição', 'description'], ['Propostas relacionadas', 'related'], ['Participação no total (%)', 'percent']]) field(group, label, prefix + key, item[key]);
       for (const [label, key] of [['Postagens', 'posts'], ['Engajamento', 'engagement']]) field(group, label, prefix + key, item[key], false, true);
       for (const [label, key] of [['Canal de Destaque', 'channel'], ['O que mobilizou', 'mobilized'], ['O que dizem', 'opinion']]) field(group, label, prefix + key, item[key], true);
       editor.append(group);

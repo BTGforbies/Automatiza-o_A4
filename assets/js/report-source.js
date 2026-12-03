@@ -21,9 +21,9 @@ export function validateScrapedReport(payload, requestedUrl, expectedKind = 'mon
     if (input.kind !== 'thursday') throw new Error('Este link é da edição de segunda. Abra a aba Segunda para importá-lo.');
     if (!text(input.week) || !text(input.period) || !text(input.overview) || !input.details.every(item =>
       ['title', 'description', 'percent', 'channel', 'mobilized', 'opinion'].every(key => text(item[key]))
-      && numeric(item.posts) && numeric(item.engagement))) fail();
+      && (item.related == null || typeof item.related === 'string') && numeric(item.posts) && numeric(item.engagement))) fail();
     return { report: { kind: 'thursday', week: input.week, edition: '2ª Edição', period: input.period,
-      overview: input.overview, details: input.details.map(item => ({ title: item.title, description: item.description,
+      overview: input.overview, details: input.details.map(item => ({ title: item.title, description: item.description, related: item.related || '',
         posts: item.posts, engagement: item.engagement, percent: item.percent,
         channel: item.channel, mobilized: item.mobilized, opinion: item.opinion })) }, source: payload.source };
   }

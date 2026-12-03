@@ -15,6 +15,7 @@
 .thursday-title { color: #07513b; text-decoration: underline; font-size: 12pt; white-space: nowrap; }
 .thursday-separator { color: #777; font-weight: 700; }
 .thursday-description { margin: 5pt 7pt 11pt; color: #111; font-size: 12pt; line-height: 1.25; }
+.thursday-related { margin: -4pt 7pt 9pt; color: #07513b; font-size: 10.5pt; }
 .thursday-paragraph { margin: 0 7pt 11pt; color: #626262; font-size: 11.5pt; line-height: 1.3; text-align: justify; }
 .thursday-paragraph:last-child { margin-bottom: 0; }
 .thursday-paragraph strong { font-weight: 750; }

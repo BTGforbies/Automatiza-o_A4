@@ -286,19 +286,27 @@ export function planThursdayExtraction(config) {
   const week = name.match(/(\d{1,2})\s*[ªº°]?\s*Semana/i)?.[1];
   if (!week || !overview || !duration?.startAnchor || !duration?.endAnchor) throw new SourceError('Os destaques ou o período da edição de quinta estão incompletos.');
   const details = ranks.map((rank, index) => {
-    const block = texts.filter(item => item.top >= rank.top && item.top < (ranks[index + 1]?.top ?? Infinity));
-    const heading = block.find(item => /\bPostagens\s*:/i.test(item.text) && /\bEngajamento\s*:/i.test(item.text));
-    const match = heading?.text.match(/((?:PLP?|PEC)\s*\d+\s*\/\s*\d{4})\s*\|\s*Postagens\s*:\s*([\d.]+)\s+Engajamento\s*:\s*([\d.]+)\s*pts?\.?\s*\(\s*([\d.,]+)\s*%\s*\)/i);
-    const description = block.find(item => item.top > (heading?.top ?? rank.top) && !/^(?:📊|🎯|📢)/u.test(item.text) && !/espaçamento/i.test(item.text) && item.text.length > 30)?.text;
+    // The heading can sit slightly above the rank, and some headings name a theme instead of one PL.
+    const block = texts.filter(item => item.top >= rank.top - 30 && item.top < (ranks[index + 1]?.top ?? Infinity));
+    const heading = block.find(item => Math.abs(item.top - rank.top) <= 30 && item.left > rank.left
+      && /\bPostagens\s*:/i.test(item.text) && /\bEngajamento\s*:/i.test(item.text));
+    const marker = heading?.text.search(/\bPostagens\s*:/i) ?? -1;
+    const title = marker > 0 ? heading.text.slice(0, marker).replace(/\|\s*$/, '').trim() : '';
+    const metrics = marker > 0 ? heading.text.slice(marker).match(/^Postagens\s*:\s*([\d.]+)\s+Engajamento\s*:\s*([\d.]+)\s*pts?\.?\s*\(\s*([\d.,]+)\s*%\s*\)/i) : null;
+    const description = block.find(item => item.top > (heading?.top ?? rank.top) && item.text.length > 30
+      && !/^(?:📊|🎯|📢)/u.test(item.text) && !/espaçamento/i.test(item.text) && !/\bPostagens\s*:/i.test(item.text))?.text;
+    const relatedHeading = block.find(item => /^Propostas relacionadas\s*:/i.test(item.text));
+    const related = relatedHeading ? block.filter(item => item.top === relatedHeading.top && item.left > relatedHeading.left
+      && /^(?:PLP?|PEC)\s*\d+\s*\/\s*\d{4}$/i.test(item.text)).sort((a, b) => a.left - b.left).map(item => item.text).join(' e ') : '';
     const section = prefix => block.find(item => folded(item.text).includes(prefix))?.text.replace(/^[^:]+:\s*/u, '').trim();
     const channel = section('canal de destaque');
     const mobilized = section('o que mobilizou');
     const opinion = section('o que dizem');
-    if (!match || !description || !channel || !mobilized || !opinion) {
+    if (!title || !metrics || !description || !channel || !mobilized || !opinion) {
       throw new SourceError(`Os dados da proposta ${index + 1} da edição de quinta estão incompletos.`);
     }
-    return { title: clean(match[1]), description, posts: Number(match[2].replaceAll('.', '')),
-      engagement: Number(match[3].replaceAll('.', '')), percent: match[4].replace('.', ',') + '%', channel, mobilized, opinion };
+    return { title: clean(title), description, related, posts: Number(metrics[1].replaceAll('.', '')),
+      engagement: Number(metrics[2].replaceAll('.', '')), percent: metrics[3].replace('.', ',') + '%', channel, mobilized, opinion };
   });
   return { kind: 'thursday', week, edition: '2ª Edição', period: `${date(duration.startAnchor)} a ${date(duration.endAnchor)}`, overview, details };
 }

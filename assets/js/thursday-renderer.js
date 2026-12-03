@@ -1,4 +1,4 @@
-import { normalizeThursdayReport, missingThursdayFields } from './thursday-model.js';
+import { normalizeThursdayReport, missingThursdayFields } from './thursday-model.js?v=2';
 import { safeReportUrl } from './report-model.js?v=5';
 
 const footerAsset = new URL('../templates/footer-thursday.svg', import.meta.url).href;
@@ -47,8 +47,13 @@ function proposal(item, index) {
     document.createTextNode(' pts. ('), bind(el('span', '', item.percent), prefix + 'percent', 'percentage'), document.createTextNode(')'));
   heading.append(el('span', 'thursday-rank', String(index + 1)), bind(el('strong', 'thursday-title', item.title), prefix + 'title'),
     el('span', 'thursday-separator', '|'), posts, engagement);
-  card.append(heading, bind(el('p', 'thursday-description', item.description), prefix + 'description', 'multiline'),
-    paragraph('📊', 'Canal de Destaque', item.channel, prefix + 'channel'),
+  card.append(heading, bind(el('p', 'thursday-description', item.description), prefix + 'description', 'multiline'));
+  if (item.related) {
+    const related = el('p', 'thursday-related');
+    related.append(el('strong', '', 'Propostas relacionadas: '), bind(el('span', '', item.related), prefix + 'related'));
+    card.append(related);
+  }
+  card.append(paragraph('📊', 'Canal de Destaque', item.channel, prefix + 'channel'),
     paragraph('🎯', 'O que mobilizou', item.mobilized, prefix + 'mobilized'),
     paragraph('📢', 'O que dizem', item.opinion, prefix + 'opinion'));
   return card;

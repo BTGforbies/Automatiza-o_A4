@@ -37,7 +37,7 @@ O GitHub Pages hospeda a interface estática, a fonte e os recursos do relatóri
 
 O adaptador da **1ª edição** suporta o formato com as páginas Destaques e Analítico e cinco páginas de propostas no Looker Studio/Data Studio. O contexto de cada projeto vem do respectivo texto no Resumo Executivo da primeira página. As páginas de propostas fornecem títulos, descrições, três argumentos, amostra analisada, engajamento, postagens, autores e alcance. A variação usa a comparação da semana anterior disponibilizada no painel; os percentuais usam o total de engajamento extraído.
 
-O adaptador da **2ª edição** lê os cinco blocos editoriais da página Destaques e o período configurado no painel. Ele preserva a ordem das propostas e extrai os três textos de análise de cada uma. O navegador usa um modelo e um renderizador próprios para essa edição, sem passar pela síntese ou pelos gráficos de segunda.
+O adaptador da **2ª edição** lê os cinco blocos editoriais da página Destaques e o período configurado no painel. Ele preserva a ordem das propostas, extrai os três textos de análise de cada uma e aceita tanto títulos de projetos quanto títulos temáticos com propostas relacionadas. O navegador usa um modelo e um renderizador próprios para essa edição, sem passar pela síntese ou pelos gráficos de segunda.
 
 São aceitos links HTTPS de `cd.leg.br`, `camara.leg.br`, `www.camara.leg.br`, `lookerstudio.google.com` e `datastudio.google.com`. Os redirecionamentos são validados e somente os endpoints públicos do painel são consultados. Links privados, dados incompletos, layouts diferentes e falhas de rede são informados sem substituição por dados demonstrativos. Mudanças no formato do Looker Studio podem exigir atualização do adaptador.
 

@@ -11,6 +11,7 @@ const url = 'https://cd.leg.br/CDRedes1_Semana47';
 const model = JSON.parse(await readFile(new URL('fixtures/looker-model.json', import.meta.url)));
 const values = JSON.parse(await readFile(new URL('fixtures/looker-values.json', import.meta.url)));
 const thursday = JSON.parse(await readFile(new URL('fixtures/thursday-report.json', import.meta.url)));
+const thursdayWeek49 = JSON.parse(await readFile(new URL('fixtures/thursday-week49-report.json', import.meta.url)));
 const executiveSummaries = [
   'O Resumo Executivo apresenta a aprovação da primeira proposta no Senado e sintetiza as principais reações ao seu impacto econômico.',
   'O Resumo Executivo destaca o apoio à contagem das férias em dias úteis e registra a posição contrária de representantes empresariais.',
@@ -18,7 +19,7 @@ const executiveSummaries = [
   'O Resumo Executivo reúne os argumentos favoráveis e contrários ao Imposto sobre Grandes Fortunas e seu alcance nas redes.',
   'O Resumo Executivo relata o apoio à regulamentação de contratos com artistas e as prioridades citadas pelos participantes.'
 ];
-const description = (top, text) => ({ type: 'simple-description', attributeConfig: { componentAttribute: { top, left: 40 } },
+const description = (top, text, left = 40) => ({ type: 'simple-description', attributeConfig: { componentAttribute: { top, left } },
   propertyConfig: { componentProperty: { descriptionProperty: { text } } } });
 const highlightsPageId = 'p_destaques_fixture';
 model.navigationInfo.navItems.unshift({ page: { pageId: highlightsPageId, displayName: 'Destaques' } });
@@ -78,8 +79,8 @@ test('extracts the Thursday edition from editorial blocks without Monday metrics
   const componentConfig = [description(180, thursday.overview)];
   thursday.details.forEach((item, index) => {
     const top = 500 + index * 620;
-    componentConfig.push(description(top, String(index + 1)),
-      description(top + 1, `${item.title} | Postagens: ${item.posts.toLocaleString('pt-BR')} Engajamento: ${item.engagement.toLocaleString('pt-BR')} pts. (${item.percent})`),
+    componentConfig.push(description(top, String(index + 1), 32),
+      description(top + 1, `${item.title} | Postagens: ${item.posts.toLocaleString('pt-BR')} Engajamento: ${item.engagement.toLocaleString('pt-BR')} pts. (${item.percent})`, 71),
       description(top + 45, item.description), description(top + 130, `📊 Canal de Destaque: ${item.channel}`),
       description(top + 250, `🎯 O que mobilizou: ${item.mobilized}`), description(top + 370, `📢 O que dizem: ${item.opinion}`));
   });
@@ -95,6 +96,28 @@ test('extracts the Thursday edition from editorial blocks without Monday metrics
   assert.equal(validateScrapedReport(payload, url, 'thursday').report.details.length, 5);
   assert.throws(() => validateScrapedReport(payload, url), /aba Quinta/);
   assert.throws(() => validateScrapedReport({ report: { ...payload.report, kind: undefined }, source: payload.source }, url, 'thursday'), /aba Segunda/);
+});
+
+test('accepts a thematic heading above rank 4 and keeps related proposals in week 49', async () => {
+  const components = [description(180, thursdayWeek49.overview)];
+  thursdayWeek49.details.forEach((item, index) => {
+    const top = 500 + index * 620;
+    components.push(description(top, String(index + 1), 32),
+      description(top + (index === 3 ? -10 : 1), `${item.title}${index === 3 ? ' ' : ' | '}Postagens: ${item.posts.toLocaleString('pt-BR')} Engajamento: ${item.engagement.toLocaleString('pt-BR')} pts. (${item.percent})`, 71),
+      description(top + 45, item.description), description(top + 130, `📊 Canal de Destaque: ${item.channel}`),
+      description(top + 250, `🎯 O que mobilizou: ${item.mobilized}`), description(top + 370, `📢 O que dizem: ${item.opinion}`));
+    if (item.related) components.push(description(top + 90, 'Propostas relacionadas:', 39),
+      ...item.related.split(' e ').map((title, relatedIndex) => description(top + 90, title, 269 + 168 * relatedIndex)));
+  });
+  const panel = { shareable: { id: model.shareable.id, name: 'Câmara nas Redes | 49ª Semana - 2ª edição' },
+    navigationInfo: { navItems: [{ page: { pageId: 'quinta', displayName: 'Destaques' } }] },
+    page: [{ pageId: 'quinta', page: { attributeConfig: { pageAttribute: { width: 768 } },
+      propertyConfig: { pageProperty: { dateDuration: { startAnchor: '20261130', endAnchor: '20261202' } } },
+      componentConfig: components.reverse() } }] };
+  assert.deepEqual(planThursdayExtraction(panel), thursdayWeek49);
+  const payload = await scrapeReport(url, { fetcher: fixtureFetch([], panel) });
+  assert.equal(payload.report.details[3].title, 'IMPOSTO SOBRE LUCROS E DIVIDENDOS');
+  assert.equal(validateScrapedReport(payload, url, 'thursday').report.details[3].related, 'PL 5854/2026 e PL 5889/2026');
 });
 
 test('keeps the report filters, dates, comparisons and table limits in its queries', () => {

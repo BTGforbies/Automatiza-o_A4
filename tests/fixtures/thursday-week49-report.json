@@ -1,0 +1,64 @@
+{
+  "kind": "thursday",
+  "week": "49",
+  "edition": "2ª Edição",
+  "period": "30 de nov. de 2026 a 2 de dez. de 2026",
+  "overview": "A proposta de ampliar a fiscalização das grandes empresas de tecnologia foi a que mais mobilizou o público. A previsão de votação e os adiamentos deram força ao debate sobre concorrência e ao temor de censura entre os críticos. O calendário de votações também mobilizou quem defende 30 horas semanais para professores e deu força à discussão sobre julgar jovens de 16 anos como adultos. O anúncio de um pacote de cortes trouxe à conversa o imposto sobre lucros pagos a sócios e acionistas. A educação voltou ao debate com a proposta de deixar os sábados fora do calendário escolar. Juntos, os cinco temas responderam por mais da metade da participação na semana.",
+  "details": [
+    {
+      "title": "PL 4675/2025",
+      "description": "Amplia a atuação do Cade nos mercados digitais.",
+      "related": "",
+      "posts": 4399,
+      "engagement": 43029,
+      "percent": "14,6%",
+      "channel": "O X concentrou a maior parte dos pontos de engajamento da proposta. O Instagram também teve peso importante no resultado e ficou perto do X. O Facebook teve participação pequena e pouco influenciou o total.",
+      "mobilized": "A previsão de votação no Plenário da Câmara no começo de dezembro impulsionou a participação. Os adiamentos e a nova versão do parecer do relator renovaram o debate. No X, apoiadores fizeram campanha com hashtags e cobraram a votação. No Instagram, publicações contrárias de grande alcance ligaram o texto à censura. A enquete da Câmara também circulou como forma de pressão.",
+      "opinion": "A maioria das postagens apoia a proposta. Os autores defendem o combate ao abuso das grandes empresas de tecnologia, a livre concorrência e ganhos para consumidores e pequenos negócios. Os críticos são menos numerosos, mas alcançam mais pessoas. Eles veem risco de censura e excesso de poder do Estado. Poucas mensagens tratam de pontos técnicos, como os limites do órgão regulador."
+    },
+    {
+      "title": "PL 3674/2025",
+      "description": "Altera o piso salarial nacional e reduz a jornada máxima para 30 horas semanais para profissionais do magistério da educação básica.",
+      "related": "",
+      "posts": 30,
+      "engagement": 37794,
+      "percent": "12,8%",
+      "channel": "O Instagram concentrou quase todos os pontos de engajamento da proposta. O Facebook teve participação pequena, mas presente. O X (Twitter) teve papel mínimo. Assim, o debate ficou concentrado em um único canal e em um público já mobilizado pela causa.",
+      "mobilized": "A participação cresceu quando o projeto entrou na pauta da Comissão de Educação. A autora convocou seus apoiadores nas redes e pediu que enviassem mensagens aos deputados da comissão. O chamado ganhou força no Instagram, com reflexo menor no Facebook e no X. Sem votação no dia previsto, novos pedidos de retorno à pauta mantiveram o apoio ativo.",
+      "opinion": "A maioria das postagens apoia a redução da jornada dos professores para 30 horas, muitas vezes sem justificativa. Quem explica o apoio fala de cansaço, adoecimento e falta de tempo para planejar as aulas. Muitos também pedem 180 dias letivos. Surgem dúvidas sobre quem tem dois vínculos, e o público espera manter o piso integral. O custo para estados e municípios quase não aparece no debate."
+    },
+    {
+      "title": "PEC 32/2015",
+      "description": "Estabelece a plena maioridade civil e penal aos dezesseis anos de idade.",
+      "related": "",
+      "posts": 670,
+      "engagement": 36797,
+      "percent": "12,5%",
+      "channel": "Instagram concentrou a maior parte dos pontos de engajamento. O Facebook ficou em segundo lugar e também teve peso no resultado. O X teve participação pequena. O Bluesky quase não somou pontos de engajamento. Assim, a repercussão ficou concentrada em dois canais.",
+      "mobilized": "A participação cresceu depois que o parecer foi lido na comissão especial e a votação foi adiada. O vídeo de adolescentes que maltrataram um animal no Rio de Janeiro também gerou reação. A divisão entre governo e oposição sobre o alcance da medida e a carta de juízes contra o texto ampliaram o debate. A maior repercussão ocorreu no Instagram e no Facebook.",
+      "opinion": "As postagens mais informam do que opinam. O ponto mais citado é a redução da idade penal para todos os crimes. Logo depois vem a pena cumprida em locais separados dos adultos. Quem apoia fala em responsabilizar o autor e fazer justiça às vítimas. Quem critica teme mais jovens presos sem queda da violência. O alcance da medida divide governo e oposição."
+    },
+    {
+      "title": "IMPOSTO SOBRE LUCROS E DIVIDENDOS",
+      "description": "Regulamenta a tributação do Imposto de Renda sobre lucros e dividendos distribuídos por empresas.",
+      "related": "PL 5854/2026 e PL 5889/2026",
+      "posts": 271,
+      "engagement": 22974,
+      "percent": "7,8%",
+      "channel": "A proposta teve mais destaque no Facebook, canal que reuniu a maior parte dos pontos de engajamento. O Instagram também contribuiu de forma importante para o resultado. O X (Twitter) teve participação pequena, com uma conversa curta e mais técnica. Assim, o debate ficou concentrado nas duas primeiras redes.",
+      "mobilized": "A participação cresceu após a bancada do partido do governo anunciar um pacote fiscal de até 1 trilhão de reais. O anúncio saiu logo depois de a Câmara aprovar o ajuste do governo. No Facebook e no Instagram, a maioria reagiu aos cortes em supersalários, emendas e pensões de militares. No X, a conversa foi curta e tratou dos detalhes da cobrança.",
+      "opinion": "A maioria dos participantes apoia a proposta, mas sem explicar o motivo. Muitos comentam o pacote fiscal como um todo, e poucos falam da taxação de lucros e dividendos. Parte do público duvida que o Congresso aprove a medida, e alguns a veem como jogada política. As críticas técnicas são raras e citam o aumento de impostos e a falta de faixa de isenção."
+    },
+    {
+      "title": "PL 6023/2026",
+      "description": "Determina que atividades escolares ocorram apenas em dias úteis.",
+      "related": "",
+      "posts": 45,
+      "engagement": 13205,
+      "percent": "4,5%",
+      "channel": "O Instagram concentrou a maior parte dos pontos de engajamento e foi o principal espaço de debate sobre a proposta. O Facebook teve participação menor, mas ainda relevante para ampliar o alcance. No X, os pontos de engajamento foram baixos.",
+      "mobilized": "O debate cresceu depois que um perfil popular divulgou o tema no Instagram. O anúncio ligou o assunto ao fim da escala 6x1, que já estava em discussão no país. Muitos entenderam que o projeto criaria aulas aos sábados, e isso gerou críticas. Professores e pais responderam com relatos da rotina nas escolas. No Facebook e no X, a repercussão ficou restrita às notícias.",
+      "opinion": "A maioria rejeita a proposta por entender que ela reduz o tempo de estudo e estimula a preguiça, embora o texto mantenha os 200 dias letivos. Professores e pais defendem a mudança e citam cansaço, baixa presença de alunos e trabalho sem pagamento extra. Há quem alerte que, sem os sábados, o ano letivo pode se estender e as férias encolherem. Outros pedem prioridade para salários melhores."
+    }
+  ]
+}

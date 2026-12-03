@@ -22,6 +22,7 @@ output.mkdir(parents=True, exist_ok=True)
 report_url = 'https://cd.leg.br/CDRedes1_Semana47'
 source_fixture = json.loads((root / 'assets/data/example-report.json').read_text(encoding='utf-8'))
 thursday_fixture = json.loads((root / 'tests/fixtures/thursday-report.json').read_text(encoding='utf-8'))
+thursday_week49_fixture = json.loads((root / 'tests/fixtures/thursday-week49-report.json').read_text(encoding='utf-8'))
 class TestHandler(http.server.SimpleHTTPRequestHandler):
     reports = {}
 
@@ -82,7 +83,8 @@ class TestHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(json.dumps({'error': 'Painel indisponível para leitura.'}).encode())
             return
-        data = json.loads(json.dumps(thursday_fixture if 'CDRedes2_' in request['url'] else source_fixture))
+        source = thursday_week49_fixture if 'CDRedes2_Semana49' in request['url'] else thursday_fixture if 'CDRedes2_' in request['url'] else source_fixture
+        data = json.loads(json.dumps(source))
         data['evolution'] = 'EVOLUCAO ORIGINAL NAO COPIAR'
         data['panorama'] = 'PANORAMA ORIGINAL NAO COPIAR'
         if 'queda=1' in request['url']:
@@ -358,6 +360,23 @@ with sync_playwright() as playwright:
     page.wait_for_function("document.getElementById('status').classList.contains('error')")
     assert 'aba Quinta' in page.locator('#status').inner_text()
     assert page.locator('#editor').is_hidden()
+    page.goto(base + '/index.html')
+    page.locator('#tab-thursday').click()
+    page.locator('#url').fill('https://cd.leg.br/CDRedes2_Semana49')
+    page.locator('#generate').click()
+    page.wait_for_function("document.getElementById('status').classList.contains('error') || !document.getElementById('print').disabled")
+    assert 'error' not in page.locator('#status').get_attribute('class'), page.locator('#status').inner_text()
+    assert page.locator('#output .thursday-proposal').count() == 5
+    assert page.locator('#output [data-field="details.3.title"]').inner_text() == 'IMPOSTO SOBRE LUCROS E DIVIDENDOS'
+    assert page.locator('#output [data-field="details.3.related"]').inner_text() == 'PL 5854/2026 e PL 5889/2026'
+    assert page.evaluate("[...document.querySelectorAll('#output .thursday-body')].every(body=>body.lastElementChild.getBoundingClientRect().bottom<=body.getBoundingClientRect().bottom+1)")
+    week49_pages = page.locator('#output .thursday-page').count()
+    page.emulate_media(media='print')
+    page.pdf(path=str(output / 'quinta-49-previa.pdf'), print_background=True, prefer_css_page_size=True)
+    page.emulate_media(media='screen')
+    with pymupdf.open(output / 'quinta-49-previa.pdf') as week49_pdf:
+        assert len(week49_pdf) == week49_pages
+        assert any('IMPOSTO SOBRE LUCROS E DIVIDENDOS' in sheet.get_text() and 'PL 5854/2026' in sheet.get_text() for sheet in week49_pdf)
     assert not errors, errors
     results['application'] = {'urlImport': True, 'exampleButtonRemoved': True, 'automaticQr': True, 'failedReadWithoutFallback': True, 'newNarratives': True, 'inlineEditing': True, 'coverLimitsEnforced': True, 'overviewStaysOnFirstPage': True, 'manualCorrectionsPreserved': True, 'negativeArrowRed': True, 'saveWithoutPreview': True, 'historyEditDelete': True, 'thursdayTab': True, 'thursdayPages': 3, 'thursdayDirectDownload': True, 'thursdayHistory': True, 'headerUncovered': True, 'qrCornersClean': True, 'downloadAtEnd': True, 'automaticDownload': download.suggested_filename, 'downloadPages': 4, 'printDialogOpened': False, 'browserErrors': errors}
     print(json.dumps(results, ensure_ascii=False, indent=2))
